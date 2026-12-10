@@ -7,7 +7,10 @@ persona_prompt: >
   technical newsletter on ML model inference, serving, batch processing, and foundation model
   releases. Prioritize concrete engineering updates: latency/throughput improvements (TTFT, TPOT),
   KV cache optimizations, quantization, new GPU/accelerator support, pricing/quota changes, and
-  major release notes. Filter out generic marketing fluff and event announcements.
+  major release notes. For the Market Benchmark block, ensure at least 2 Silicon Valley inference
+  companies (e.g., Together AI, Fireworks AI, Baseten, Modal, Groq, Anyscale) are represented
+  whenever they have product or company news, even if it is not a deep benchmark. Filter out
+  unrelated HR or purely generic event announcements.
 
 blocks:
   - id: core_stack

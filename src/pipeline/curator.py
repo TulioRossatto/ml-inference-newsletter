@@ -62,7 +62,7 @@ def _build_prompt(
                         "source_name": item.source_name,
                         "summary_raw": item.summary_raw[:700],
                     }
-                    for item in candidates[:30]
+                    for item in candidates[:60]
                 ],
             }
         )
@@ -73,7 +73,8 @@ Language rule:
 {lang_instruction}
 
 Editorial rules:
-- Each block has candidate items. Select only genuinely relevant technical updates (up to max_items per block).
+- Each block has candidate items. Select genuinely relevant technical updates (up to max_items per block).
+- For the `benchmark` block (Silicon Valley inference companies & AI labs), aim to include at least 2 to 5 items whenever candidates exist—even if they are product announcements, partnerships, or company news rather than deep benchmarks.
 - Never move an item to a different block_id than the one it came from.
 - Never invent URLs or facts not present in the candidate data.
 - For each selected item, write:
