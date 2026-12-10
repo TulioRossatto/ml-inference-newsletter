@@ -178,7 +178,7 @@ def curate_edition(
 
     api_key = os.getenv("LLM_API_KEY", "").strip()
     provider = os.getenv("LLM_PROVIDER", "gemini").strip()
-    model = os.getenv("LLM_MODEL", "gemini-2.5-flash").strip()
+    model = os.getenv("LLM_MODEL", "gemini-3.5-flash-lite").strip()
 
     llm_data: dict[str, Any] | None = None
     if use_llm and api_key and items:

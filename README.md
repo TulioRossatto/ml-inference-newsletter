@@ -55,7 +55,7 @@ Adicione os seguintes **Secrets** em *Settings → Secrets and variables → Act
 
 Variáveis opcionais em *Variables*:
 - `LLM_PROVIDER`: `gemini` *(padrão)* | `openai` | `anthropic`
-- `LLM_MODEL`: `gemini-2.5-flash` *(padrão)*
+- `LLM_MODEL`: `gemini-3.5-flash-lite` *(padrão)*
 - `EMAIL_PROVIDER`: `resend` *(padrão)* | `smtp`
 
 ---
