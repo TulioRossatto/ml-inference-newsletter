@@ -1,0 +1,116 @@
+{
+  "theme_id": "ml-inference",
+  "title": "ML Inference Weekly",
+  "subtitle": "AWS SageMaker, Databricks & the Frontier of Model Serving",
+  "edition_date": "2026-12-10",
+  "language_mode": "pt-br",
+  "intro_note": "Esta edição traz atualizações essenciais sobre otimizações de inference engines, novos recursos de Model Serving na AWS e benchmarks de performance com foco em latência. Destacam-se as novas versões do vLLM e SGLang voltadas para eficiência em larga escala.",
+  "blocks": [
+    {
+      "id": "core_stack",
+      "title": "Core Stack Spotlight: AWS & Databricks",
+      "description": "Daily-driver platforms — SageMaker, AWS Batch, Neuron/Bedrock, and Databricks Model Serving / Mosaic AI.",
+      "featured": true,
+      "empty_message": "No major AWS or Databricks inference updates detected this week.",
+      "items": [
+        {
+          "title": "Odyssey e a migração para NVIDIA B200 em instâncias EC2 P6-B200",
+          "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Acelera a inference de world models em tempo real reduzindo drasticamente a latência de hardware.",
+          "summary": "A Odyssey migrou a inference de seus world models de NVIDIA H100 para instâncias NVIDIA B200 na AWS. A transição elevou o ganho de performance do Blackwell sobre o Hopper de 1.6x para 2.1x, viabilizando requisitos estritos de latência.",
+          "tags": [
+            "AWS",
+            "Hardware",
+            "Latency"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Como usar Prompt Caching para LLMs no Amazon SageMaker AI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Reduz o TTFT e os custos operacionais em pipelines de chat e agentes através do prefix caching.",
+          "summary": "O artigo demonstra como habilitar o SGLang prefix caching para LLMs open-weight no Amazon SageMaker AI. A abordagem otimiza o motor de inferência para reutilizar estados computados do KV cache, melhorando o Time-to-First-Token e aumentando o throughput geral.",
+          "tags": [
+            "Amazon SageMaker",
+            "KV Cache",
+            "TTFT"
+          ],
+          "relevance_score": 9
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Market Benchmark: Inference Unicorns & AI Labs",
+      "description": "Product launches, benchmarks, and release notes from leading Silicon Valley inference platforms and foundation model labs.",
+      "featured": false,
+      "empty_message": "No notable benchmark or lab announcements this week.",
+      "items": [
+        {
+          "title": "Benchmarks de inference em larga escala para agentes de código",
+          "url": "https://www.together.ai/blog/coding-agent-benchmarks",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Comprova ganhos expressivos de vazão de tokens e redução de latência em cenários de alta concorrência.",
+          "summary": "Novos benchmarks de inference para agentes de codificação demonstram 31% mais TPS que o TensorRT-LLM e latência TTFT 2x melhor sob saturação. Os testes evidenciam a eficiência em cargas de trabalho longas de agentes baseados em modelos open-weight.",
+          "tags": [
+            "Benchmark",
+            "Throughput",
+            "TTFT"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "opensource",
+      "title": "Open-Source Inference Engines",
+      "description": "Notable releases from core serving frameworks and runtimes.",
+      "featured": false,
+      "empty_message": "No major open-source engine releases this week.",
+      "items": [
+        {
+          "title": "vLLM Releases: v0.35.0",
+          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+          "source_name": "vLLM Releases",
+          "why_it_matters": "Expande o suporte nativo a novas arquiteturas de hardware e otimizações avançadas de decodificação.",
+          "summary": "A versão 0.35.0 traz suporte expandido para novos modelos de grande escala em hardwares como NVIDIA Blackwell e AMD MI355X. A release inclui melhorias significativas em Model Serving, suporte a decodificação especulativa e arquiteturas de disagregação de pré-preenchimento.",
+          "tags": [
+            "vLLM",
+            "Model Serving",
+            "Quantization"
+          ],
+          "relevance_score": 10
+        },
+        {
+          "title": "SGLang Releases: v1.0.0",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+          "source_name": "SGLang Releases",
+          "why_it_matters": "Consolida uma stack de serving mais rigorosa e veloz baseada em Rust.",
+          "summary": "O SGLang 1.0 inicia uma nova linha de desenvolvimento focada em estabilidade, regras rígidas de compatibilidade e remoção de opções depreciadas. A introdução do sgl-router e da stack de serving em Rust garante maior confiabilidade e performance para endpoints de alta escala.",
+          "tags": [
+            "SGLang",
+            "Model Serving",
+            "Rust"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "NVIDIA TensorRT-LLM Releases: v1.4.0rc6",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
+          "source_name": "NVIDIA TensorRT-LLM Releases",
+          "why_it_matters": "Identifica limites críticos de memória e estabilidade no gerenciamento do KV cache para modelos massivos.",
+          "summary": "Esta release candidate destaca pontos de atenção importantes para ambientes de produção, incluindo possíveis instabilidades no gerenciamento do KV Cache Manager V2 sob chunked prefill. Também aponta restrições de consumo de memória em GPUs de 80GB para modelos com vocabulários extensos.",
+          "tags": [
+            "TensorRT-LLM",
+            "KV Cache",
+            "GPU"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-10T04:51:27.955370Z"
+}

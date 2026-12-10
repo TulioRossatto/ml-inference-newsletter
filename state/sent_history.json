@@ -1,3 +1,34 @@
 {
-  "sent": {}
+  "sent": {
+    "aa09e4830182a400b8348229272ff17c82ce8d07abae4aaabf1e2ac350b1a3f7": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T04:51:28.166946+00:00"
+    },
+    "a5d50d19e9540f4c9cd0da97fac2529ba0ac3f344ed1464d832f963d70087f34": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T04:51:28.166946+00:00"
+    },
+    "2db059e354491f3e59c405d21f4bba2a23de1c21e511256aa196e4fccddf89b3": {
+      "url": "https://www.together.ai/blog/coding-agent-benchmarks",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T04:51:28.166946+00:00"
+    },
+    "63cc90e121952431e31d8c91e9377d22f1d750cebf329bf3bd3d71d45217488f": {
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.35.0",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T04:51:28.166946+00:00"
+    },
+    "fd9f9562ecf164b968996f355e1cd793cf8d7ba46462c6592d0448f6ad272f66": {
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.0",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T04:51:28.166946+00:00"
+    },
+    "5c51852f39960a8ddbd3373b903ef0761f720fbaa382b49894e0b33b1f28e6ef": {
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T04:51:28.166946+00:00"
+    }
+  }
 }

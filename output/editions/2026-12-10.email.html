@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Inference Weekly - 2026-12-10</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2937;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f5f7;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="max-width:640px;width:100%;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#0f172a,#1e293b);padding:28px 32px;color:#ffffff;">
+              <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#38bdf8;font-weight:600;">
+                Weekly Edition • 2026-12-10
+              </p>
+              <h1 style="margin:0;font-size:26px;line-height:1.25;font-weight:700;color:#ffffff;">
+                ML Inference Weekly
+              </h1>
+              
+              <p style="margin:8px 0 0 0;font-size:14px;color:#cbd5e1;">
+                AWS SageMaker, Databricks & the Frontier of Model Serving
+              </p>
+              
+            </td>
+          </tr>
+
+          <!-- Intro -->
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              <p style="margin:0;font-size:15px;line-height:1.6;color:#374151;background-color:#f8fafc;border-left:4px solid #0284c7;padding:12px 16px;border-radius:4px;">
+                Esta edição traz atualizações essenciais sobre otimizações de inference engines, novos recursos de Model Serving na AWS e benchmarks de performance com foco em latência. Destacam-se as novas versões do vLLM e SGLang voltadas para eficiência em larga escala.
+              </p>
+            </td>
+          </tr>
+          
+
+          <!-- Blocks -->
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              
+              <div style="background-color:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #f59e0b;border-radius:8px;padding:18px 20px;">
+                <p style="margin:0 0 4px 0;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b45309;">
+                  ★ Core Stack Spotlight
+                </p>
+                <h2 style="margin:0 0 6px 0;font-size:19px;color:#111827;">Core Stack Spotlight: AWS & Databricks</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;">Daily-driver platforms — SageMaker, AWS Batch, Neuron/Bedrock, and Databricks Model Serving / Mosaic AI.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Odyssey e a migração para NVIDIA B200 em instâncias EC2 P6-B200
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS Machine Learning Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">AWS</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Hardware</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Latency</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A Odyssey migrou a inference de seus world models de NVIDIA H100 para instâncias NVIDIA B200 na AWS. A transição elevou o ganho de performance do Blackwell sobre o Hopper de 1.6x para 2.1x, viabilizando requisitos estritos de latência.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Acelera a inference de world models em tempo real reduzindo drasticamente a latência de hardware.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Como usar Prompt Caching para LLMs no Amazon SageMaker AI
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS Machine Learning Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Amazon SageMaker</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">KV Cache</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TTFT</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      O artigo demonstra como habilitar o SGLang prefix caching para LLMs open-weight no Amazon SageMaker AI. A abordagem otimiza o motor de inferência para reutilizar estados computados do KV cache, melhorando o Time-to-First-Token e aumentando o throughput geral.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Reduz o TTFT e os custos operacionais em pipelines de chat e agentes através do prefix caching.
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              
+              <div style="border-top:1px solid #e5e7eb;padding-top:18px;">
+                <h2 style="margin:0 0 6px 0;font-size:19px;color:#111827;">Market Benchmark: Inference Unicorns & AI Labs</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;">Product launches, benchmarks, and release notes from leading Silicon Valley inference platforms and foundation model labs.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://www.together.ai/blog/coding-agent-benchmarks" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Benchmarks de inference em larga escala para agentes de código
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Together AI Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Benchmark</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Throughput</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TTFT</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      Novos benchmarks de inference para agentes de codificação demonstram 31% mais TPS que o TensorRT-LLM e latência TTFT 2x melhor sob saturação. Os testes evidenciam a eficiência em cargas de trabalho longas de agentes baseados em modelos open-weight.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Comprova ganhos expressivos de vazão de tokens e redução de latência em cenários de alta concorrência.
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              
+              <div style="border-top:1px solid #e5e7eb;padding-top:18px;">
+                <h2 style="margin:0 0 6px 0;font-size:19px;color:#111827;">Open-Source Inference Engines</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;">Notable releases from core serving frameworks and runtimes.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      vLLM Releases: v0.35.0
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      vLLM Releases
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">vLLM</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Quantization</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A versão 0.35.0 traz suporte expandido para novos modelos de grande escala em hardwares como NVIDIA Blackwell e AMD MI355X. A release inclui melhorias significativas em Model Serving, suporte a decodificação especulativa e arquiteturas de disagregação de pré-preenchimento.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Expande o suporte nativo a novas arquiteturas de hardware e otimizações avançadas de decodificação.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      SGLang Releases: v1.0.0
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      SGLang Releases
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">SGLang</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Rust</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      O SGLang 1.0 inicia uma nova linha de desenvolvimento focada em estabilidade, regras rígidas de compatibilidade e remoção de opções depreciadas. A introdução do sgl-router e da stack de serving em Rust garante maior confiabilidade e performance para endpoints de alta escala.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Consolida uma stack de serving mais rigorosa e veloz baseada em Rust.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      NVIDIA TensorRT-LLM Releases: v1.4.0rc6
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      NVIDIA TensorRT-LLM Releases
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TensorRT-LLM</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">KV Cache</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">GPU</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      Esta release candidate destaca pontos de atenção importantes para ambientes de produção, incluindo possíveis instabilidades no gerenciamento do KV Cache Manager V2 sob chunked prefill. Também aponta restrições de consumo de memória em GPUs de 80GB para modelos com vocabulários extensos.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Identifica limites críticos de memória e estabilidade no gerenciamento do KV cache para modelos massivos.
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:20px 32px 28px 32px;background-color:#f8fafc;border-top:1px solid #e5e7eb;text-align:center;">
+              <p style="margin:0;font-size:12px;color:#6b7280;">
+                Generated by <strong>ML Inference Weekly</strong> • OTuliaO
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
