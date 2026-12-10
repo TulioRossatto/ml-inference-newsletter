@@ -32,7 +32,7 @@
           <tr>
             <td style="padding:20px 32px 8px 32px;">
               <p style="margin:0;font-size:15px;line-height:1.6;color:#374151;background-color:#f8fafc;border-left:4px solid #0284c7;padding:12px 16px;border-radius:4px;">
-                Esta edição traz atualizações essenciais sobre otimizações de inference engines, novos recursos de Model Serving na AWS e benchmarks de performance com foco em latência. Destacam-se as novas versões do vLLM e SGLang voltadas para eficiência em larga escala.
+                Esta edição traz atualizações essenciais sobre otimizações de infraestrutura em nuvem, novos recursos de Model Serving na AWS e Databricks, e avanços em motores de inferência de código aberto. Destacam-se também importantes lançamentos e atualizações de produtos de empresas líderes em IA e inferência.
               </p>
             </td>
           </tr>
@@ -56,46 +56,90 @@
                 
                   
                   <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
-                    <a href="https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
-                      Odyssey e a migração para NVIDIA B200 em instâncias EC2 P6-B200
+                    <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      GLM 5.4 by Z.ai is now generally available on Amazon Bedrock
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS What's New
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Amazon Bedrock</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Loop Transformer</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      O Amazon Bedrock agora oferece suporte geral ao modelo GLM 5.4 da Z.ai, expandindo capacidades para código, criação de jogos e modelagem 3D. O modelo combina uma arquitetura Loop Transformer e uma janela de contexto de 1 milhão de tokens.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Permite raciocínio profundo e geração complexa em escala de 750B utilizando uma arquitetura Loop Transformer sem adicionar parâmetros adicionais.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio
                     </a>
                     <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
                       AWS Machine Learning Blog
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">AWS</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">AWS SageMaker</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Hardware</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Kubernetes</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Latency</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Observability</span>
                       
                     </p>
                     <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
-                      A Odyssey migrou a inference de seus world models de NVIDIA H100 para instâncias NVIDIA B200 na AWS. A transição elevou o ganho de performance do Blackwell sobre o Hopper de 1.6x para 2.1x, viabilizando requisitos estritos de latência.
+                      O Amazon SageMaker HyperPod integrou submissão de jobs de treinamento, deploy de modelos e observabilidade diretamente no SageMaker Studio. Cientistas de dados podem executar cargas de trabalho PyTorch e Ray utilizando interfaces simplificadas.
                     </p>
                     <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
-                      <strong>Why it matters:</strong> Acelera a inference de world models em tempo real reduzindo drasticamente a latência de hardware.
+                      <strong>Why it matters:</strong> Elimina a necessidade de gerenciar manifests complexos do Kubernetes para submissão de jobs em clusters de treinamento e inferência.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.32.0" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      AWS SageMaker Python SDK: v3.32.0
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS SageMaker Python SDK
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">AWS SageMaker</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TEI</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Python SDK</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A versão v3.32.0 do SDK traz configs atualizadas para imagens do Text Embeddings Inference (TEI) 1.9 e corrige o versionamento padrão para manter a autodetecção operacional. Também foram adicionados controles de orçamento para jobs de treinamento e AgentRFT.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Garante estabilidade no deploy automático de Text Embeddings Inference (TEI) e adiciona novos controles de orçamento para pipelines.
                     </p>
                   </div>
                   
                   <div style="margin-bottom:16px;padding-bottom:14px;">
-                    <a href="https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
-                      Como usar Prompt Caching para LLMs no Amazon SageMaker AI
+                    <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#rtx-pro-6000-gpus-are-generally-available-on-ai-runtime" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      RTX PRO 6000 GPUs are generally available on AI Runtime
                     </a>
                     <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
-                      AWS Machine Learning Blog
+                      Databricks Release Notes
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Amazon SageMaker</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Databricks</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">KV Cache</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">GPU</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TTFT</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
                       
                     </p>
                     <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
-                      O artigo demonstra como habilitar o SGLang prefix caching para LLMs open-weight no Amazon SageMaker AI. A abordagem otimiza o motor de inferência para reutilizar estados computados do KV cache, melhorando o Time-to-First-Token e aumentando o throughput geral.
+                      As GPUs RTX PRO 6000 estão agora disponíveis de forma geral no AI Runtime da Databricks. Essa adição expande a capacidade de computação para processamento acelerado e Model Serving.
                     </p>
                     <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
-                      <strong>Why it matters:</strong> Reduz o TTFT e os custos operacionais em pipelines de chat e agentes através do prefix caching.
+                      <strong>Why it matters:</strong> Oferece nova opção de hardware acelerado para cargas de trabalho de inferência e notebooks gerenciados diretamente na plataforma.
                     </p>
                   </div>
                   
@@ -116,25 +160,91 @@
 
                 
                   
-                  <div style="margin-bottom:16px;padding-bottom:14px;">
-                    <a href="https://www.together.ai/blog/coding-agent-benchmarks" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
-                      Benchmarks de inference em larga escala para agentes de código
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://www.together.ai/blog/kimi-k3-guide" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Model Library Kimi K3: the complete developer guide Kimi K3 is the first open 3T-class model. See how it benchmarks, what it costs, and how to call it on the Together AI API, with copy-paste code examples.
                     </a>
                     <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
                       Together AI Blog
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Benchmark</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Together AI</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Throughput</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TTFT</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Open-Weight</span>
                       
                     </p>
                     <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
-                      Novos benchmarks de inference para agentes de codificação demonstram 31% mais TPS que o TensorRT-LLM e latência TTFT 2x melhor sob saturação. Os testes evidenciam a eficiência em cargas de trabalho longas de agentes baseados em modelos open-weight.
+                      A Together AI publicou um guia completo para desenvolvedores sobre o Kimi K3, o primeiro modelo open-weight da classe de 3T parâmetros. O material inclui benchmarks de performance, custos de API e exemplos de código prontos.
                     </p>
                     <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
-                      <strong>Why it matters:</strong> Comprova ganhos expressivos de vazão de tokens e redução de latência em cenários de alta concorrência.
+                      <strong>Why it matters:</strong> Facilita a adoção em produção de modelos open-weight na classe de 3T parâmetros com exemplos prontos de integração via API.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://www.anthropic.com/claude-haiku-5-5" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Introducing Claude Haiku 5.5 Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use.
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Anthropic News
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Anthropic</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Latency</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Release</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A Anthropic lançou o Claude Haiku 5.5, focado em tarefas de alta volumetria como sumarização e execução de subagentes. O modelo foi otimizado para entregar alta performance com latência reduzida.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Aumenta a eficiência para fluxos de trabalho de alto volume onde TTFT e throughput por dólar são métricas críticas.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://www.together.ai/blog/kimi-k3-1-pro-api" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code Kimi K3.1 Pro API on Together AI: $2.00 per 1M input tokens, $10.00 per 1M output, 1M-token context. Job costs, tested API code and fine-tuning options.
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Together AI Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Together AI</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Pricing</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Fine-Tuning</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A Together AI detalhou os custos e opções de fine-tuning para a API do Kimi K3.1 Pro, estabelecendo preços por token e suportando uma janela de contexto de 1M de tokens para cargas de trabalho complexas.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Apresenta métricas de precificação competitivas para inferência de modelos com suporte a janelas massivas de 1 milhão de tokens.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Partnership Meta's Muse Spark open-weight release is now in limited preview on GroqCloud October 15, 2026
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Groq Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Groq</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">LPU</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Inference</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A Groq anunciou o lançamento do modelo open-weight Muse Spark da Meta em preview limitado na plataforma GroqCloud. A integração visa otimizar a velocidade de inferência para aplicações em tempo real.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Demonstra a capacidade de entrega de baixíssima latência para novos modelos open-weight utilizando hardware LPU especializado.
                     </p>
                   </div>
                   
@@ -155,69 +265,25 @@
 
                 
                   
-                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
-                    <a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
-                      vLLM Releases: v0.35.0
-                    </a>
-                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
-                      vLLM Releases
-                      
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">vLLM</span>
-                      
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
-                      
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Quantization</span>
-                      
-                    </p>
-                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
-                      A versão 0.35.0 traz suporte expandido para novos modelos de grande escala em hardwares como NVIDIA Blackwell e AMD MI355X. A release inclui melhorias significativas em Model Serving, suporte a decodificação especulativa e arquiteturas de disagregação de pré-preenchimento.
-                    </p>
-                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
-                      <strong>Why it matters:</strong> Expande o suporte nativo a novas arquiteturas de hardware e otimizações avançadas de decodificação.
-                    </p>
-                  </div>
-                  
-                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
-                    <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
-                      SGLang Releases: v1.0.0
-                    </a>
-                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
-                      SGLang Releases
-                      
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">SGLang</span>
-                      
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
-                      
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Rust</span>
-                      
-                    </p>
-                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
-                      O SGLang 1.0 inicia uma nova linha de desenvolvimento focada em estabilidade, regras rígidas de compatibilidade e remoção de opções depreciadas. A introdução do sgl-router e da stack de serving em Rust garante maior confiabilidade e performance para endpoints de alta escala.
-                    </p>
-                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
-                      <strong>Why it matters:</strong> Consolida uma stack de serving mais rigorosa e veloz baseada em Rust.
-                    </p>
-                  </div>
-                  
                   <div style="margin-bottom:16px;padding-bottom:14px;">
-                    <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
-                      NVIDIA TensorRT-LLM Releases: v1.4.0rc6
+                    <a href="https://github.com/ray-project/ray/releases/tag/ray-2.61.0" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Ray Releases: Ray-2.61.0
                     </a>
                     <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
-                      NVIDIA TensorRT-LLM Releases
+                      Ray Releases
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TensorRT-LLM</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Ray</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">KV Cache</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Batch Processing</span>
                       
-                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">GPU</span>
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Security</span>
                       
                     </p>
                     <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
-                      Esta release candidate destaca pontos de atenção importantes para ambientes de produção, incluindo possíveis instabilidades no gerenciamento do KV Cache Manager V2 sob chunked prefill. Também aponta restrições de consumo de memória em GPUs de 80GB para modelos com vocabulários extensos.
+                      O Ray lançou a versão 2.61.0 ativando autenticação por token por padrão em novos clusters e endpoints de métricas Prometheus. Além disso, a atualização traz recursos experimentais de reconstrução de linhagem para o Ray Data.
                     </p>
                     <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
-                      <strong>Why it matters:</strong> Identifica limites críticos de memória e estabilidade no gerenciamento do KV cache para modelos massivos.
+                      <strong>Why it matters:</strong> Reforça a segurança padrão em clusters distribuídos e introduz recuperação de linhagem experimental para pipelines de dados em larga escala.
                     </p>
                   </div>
                   

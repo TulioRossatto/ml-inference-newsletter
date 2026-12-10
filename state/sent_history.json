@@ -29,6 +29,51 @@
       "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6",
       "edition_date": "2026-12-10",
       "recorded_at": "2026-12-10T04:51:28.166946+00:00"
+    },
+    "14af9ec6c0699ee293ea8e5fb94746fc1226df90bdbcf9c80063cc93967cbd63": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "483bcfaa2ccaca1f83316237f826860b9ded085a94344b767abb696d04ea1212": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "2794f587ef4a764b0ad1c95609497f7340363af8a10153443d4188ac58f7d732": {
+      "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.32.0",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "ac8b0bf3fdb5c300bf66dbae1fe61128e1266c2076057cc293d53d85dcf25aa2": {
+      "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "0e9ac5bce6f0e6e83ad19ea2a9168e3a301ae7019e1f2189b70683016435655b": {
+      "url": "https://www.together.ai/blog/kimi-k3-guide",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "cdb1d51fae0431106fedcd9b04b5f3c39e2b73ba97f1a80fa573c763d8f96f73": {
+      "url": "https://www.anthropic.com/claude-haiku-5-5",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "428d8dfc95fc7f9404c7925ff3f572a9f415e2c1710444f7bb89599c7a147083": {
+      "url": "https://www.together.ai/blog/kimi-k3-1-pro-api",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "28190cbcfc36a5051443c0790b51b468b32e8ab21b460bcff62b9729430d62fe": {
+      "url": "https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "26347acd1a649e53a0d03ae33d5966ae3581198ad503c5af3e4c9aca8ce54dfe": {
+      "url": "https://github.com/ray-project/ray/releases/tag/ray-2.61.0",
+      "edition_date": "2026-12-10",
+      "recorded_at": "2026-12-10T17:59:05.535475+00:00"
     }
   }
 }

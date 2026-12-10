@@ -102,7 +102,7 @@
     </header>
 
     
-    <div class="intro">Esta edição traz atualizações essenciais sobre otimizações de inference engines, novos recursos de Model Serving na AWS e benchmarks de performance com foco em latência. Destacam-se as novas versões do vLLM e SGLang voltadas para eficiência em larga escala.</div>
+    <div class="intro">Esta edição traz atualizações essenciais sobre otimizações de infraestrutura em nuvem, novos recursos de Model Serving na AWS e Databricks, e avanços em motores de inferência de código aberto. Destacam-se também importantes lançamentos e atualizações de produtos de empresas líderes em IA e inferência.</div>
     
 
     
@@ -114,23 +114,43 @@
       
         
         <article class="item">
-          <a href="https://aws.amazon.com/blogs/machine-learning/odysseys-path-to-real-time-world-model-inference-on-amazon-ec2-p6-b200/" target="_blank" rel="noopener noreferrer">Odyssey e a migração para NVIDIA B200 em instâncias EC2 P6-B200</a>
+          <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/" target="_blank" rel="noopener noreferrer">GLM 5.4 by Z.ai is now generally available on Amazon Bedrock</a>
           <div class="source">
-            AWS Machine Learning Blog
-            <span class="tag">AWS</span><span class="tag">Hardware</span><span class="tag">Latency</span>
+            AWS What's New
+            <span class="tag">Amazon Bedrock</span><span class="tag">Model Serving</span><span class="tag">Loop Transformer</span>
           </div>
-          <p>A Odyssey migrou a inference de seus world models de NVIDIA H100 para instâncias NVIDIA B200 na AWS. A transição elevou o ganho de performance do Blackwell sobre o Hopper de 1.6x para 2.1x, viabilizando requisitos estritos de latência.</p>
-          <p><strong>Why it matters:</strong> Acelera a inference de world models em tempo real reduzindo drasticamente a latência de hardware.</p>
+          <p>O Amazon Bedrock agora oferece suporte geral ao modelo GLM 5.4 da Z.ai, expandindo capacidades para código, criação de jogos e modelagem 3D. O modelo combina uma arquitetura Loop Transformer e uma janela de contexto de 1 milhão de tokens.</p>
+          <p><strong>Why it matters:</strong> Permite raciocínio profundo e geração complexa em escala de 750B utilizando uma arquitetura Loop Transformer sem adicionar parâmetros adicionais.</p>
         </article>
         
         <article class="item">
-          <a href="https://aws.amazon.com/blogs/machine-learning/how-to-use-prompt-caching-for-llms-on-amazon-sagemaker-ai/" target="_blank" rel="noopener noreferrer">Como usar Prompt Caching para LLMs no Amazon SageMaker AI</a>
+          <a href="https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/" target="_blank" rel="noopener noreferrer">Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio</a>
           <div class="source">
             AWS Machine Learning Blog
-            <span class="tag">Amazon SageMaker</span><span class="tag">KV Cache</span><span class="tag">TTFT</span>
+            <span class="tag">AWS SageMaker</span><span class="tag">Kubernetes</span><span class="tag">Observability</span>
           </div>
-          <p>O artigo demonstra como habilitar o SGLang prefix caching para LLMs open-weight no Amazon SageMaker AI. A abordagem otimiza o motor de inferência para reutilizar estados computados do KV cache, melhorando o Time-to-First-Token e aumentando o throughput geral.</p>
-          <p><strong>Why it matters:</strong> Reduz o TTFT e os custos operacionais em pipelines de chat e agentes através do prefix caching.</p>
+          <p>O Amazon SageMaker HyperPod integrou submissão de jobs de treinamento, deploy de modelos e observabilidade diretamente no SageMaker Studio. Cientistas de dados podem executar cargas de trabalho PyTorch e Ray utilizando interfaces simplificadas.</p>
+          <p><strong>Why it matters:</strong> Elimina a necessidade de gerenciar manifests complexos do Kubernetes para submissão de jobs em clusters de treinamento e inferência.</p>
+        </article>
+        
+        <article class="item">
+          <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.32.0" target="_blank" rel="noopener noreferrer">AWS SageMaker Python SDK: v3.32.0</a>
+          <div class="source">
+            AWS SageMaker Python SDK
+            <span class="tag">AWS SageMaker</span><span class="tag">TEI</span><span class="tag">Python SDK</span>
+          </div>
+          <p>A versão v3.32.0 do SDK traz configs atualizadas para imagens do Text Embeddings Inference (TEI) 1.9 e corrige o versionamento padrão para manter a autodetecção operacional. Também foram adicionados controles de orçamento para jobs de treinamento e AgentRFT.</p>
+          <p><strong>Why it matters:</strong> Garante estabilidade no deploy automático de Text Embeddings Inference (TEI) e adiciona novos controles de orçamento para pipelines.</p>
+        </article>
+        
+        <article class="item">
+          <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#rtx-pro-6000-gpus-are-generally-available-on-ai-runtime" target="_blank" rel="noopener noreferrer">RTX PRO 6000 GPUs are generally available on AI Runtime</a>
+          <div class="source">
+            Databricks Release Notes
+            <span class="tag">Databricks</span><span class="tag">GPU</span><span class="tag">Model Serving</span>
+          </div>
+          <p>As GPUs RTX PRO 6000 estão agora disponíveis de forma geral no AI Runtime da Databricks. Essa adição expande a capacidade de computação para processamento acelerado e Model Serving.</p>
+          <p><strong>Why it matters:</strong> Oferece nova opção de hardware acelerado para cargas de trabalho de inferência e notebooks gerenciados diretamente na plataforma.</p>
         </article>
         
       
@@ -144,13 +164,43 @@
       
         
         <article class="item">
-          <a href="https://www.together.ai/blog/coding-agent-benchmarks" target="_blank" rel="noopener noreferrer">Benchmarks de inference em larga escala para agentes de código</a>
+          <a href="https://www.together.ai/blog/kimi-k3-guide" target="_blank" rel="noopener noreferrer">Model Library Kimi K3: the complete developer guide Kimi K3 is the first open 3T-class model. See how it benchmarks, what it costs, and how to call it on the Together AI API, with copy-paste code examples.</a>
           <div class="source">
             Together AI Blog
-            <span class="tag">Benchmark</span><span class="tag">Throughput</span><span class="tag">TTFT</span>
+            <span class="tag">Together AI</span><span class="tag">Model Serving</span><span class="tag">Open-Weight</span>
           </div>
-          <p>Novos benchmarks de inference para agentes de codificação demonstram 31% mais TPS que o TensorRT-LLM e latência TTFT 2x melhor sob saturação. Os testes evidenciam a eficiência em cargas de trabalho longas de agentes baseados em modelos open-weight.</p>
-          <p><strong>Why it matters:</strong> Comprova ganhos expressivos de vazão de tokens e redução de latência em cenários de alta concorrência.</p>
+          <p>A Together AI publicou um guia completo para desenvolvedores sobre o Kimi K3, o primeiro modelo open-weight da classe de 3T parâmetros. O material inclui benchmarks de performance, custos de API e exemplos de código prontos.</p>
+          <p><strong>Why it matters:</strong> Facilita a adoção em produção de modelos open-weight na classe de 3T parâmetros com exemplos prontos de integração via API.</p>
+        </article>
+        
+        <article class="item">
+          <a href="https://www.anthropic.com/claude-haiku-5-5" target="_blank" rel="noopener noreferrer">Introducing Claude Haiku 5.5 Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use.</a>
+          <div class="source">
+            Anthropic News
+            <span class="tag">Anthropic</span><span class="tag">Latency</span><span class="tag">Model Release</span>
+          </div>
+          <p>A Anthropic lançou o Claude Haiku 5.5, focado em tarefas de alta volumetria como sumarização e execução de subagentes. O modelo foi otimizado para entregar alta performance com latência reduzida.</p>
+          <p><strong>Why it matters:</strong> Aumenta a eficiência para fluxos de trabalho de alto volume onde TTFT e throughput por dólar são métricas críticas.</p>
+        </article>
+        
+        <article class="item">
+          <a href="https://www.together.ai/blog/kimi-k3-1-pro-api" target="_blank" rel="noopener noreferrer">Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code Kimi K3.1 Pro API on Together AI: $2.00 per 1M input tokens, $10.00 per 1M output, 1M-token context. Job costs, tested API code and fine-tuning options.</a>
+          <div class="source">
+            Together AI Blog
+            <span class="tag">Together AI</span><span class="tag">Pricing</span><span class="tag">Fine-Tuning</span>
+          </div>
+          <p>A Together AI detalhou os custos e opções de fine-tuning para a API do Kimi K3.1 Pro, estabelecendo preços por token e suportando uma janela de contexto de 1M de tokens para cargas de trabalho complexas.</p>
+          <p><strong>Why it matters:</strong> Apresenta métricas de precificação competitivas para inferência de modelos com suporte a janelas massivas de 1 milhão de tokens.</p>
+        </article>
+        
+        <article class="item">
+          <a href="https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud" target="_blank" rel="noopener noreferrer">Partnership Meta's Muse Spark open-weight release is now in limited preview on GroqCloud October 15, 2026</a>
+          <div class="source">
+            Groq Blog
+            <span class="tag">Groq</span><span class="tag">LPU</span><span class="tag">Inference</span>
+          </div>
+          <p>A Groq anunciou o lançamento do modelo open-weight Muse Spark da Meta em preview limitado na plataforma GroqCloud. A integração visa otimizar a velocidade de inferência para aplicações em tempo real.</p>
+          <p><strong>Why it matters:</strong> Demonstra a capacidade de entrega de baixíssima latência para novos modelos open-weight utilizando hardware LPU especializado.</p>
         </article>
         
       
@@ -164,33 +214,13 @@
       
         
         <article class="item">
-          <a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0" target="_blank" rel="noopener noreferrer">vLLM Releases: v0.35.0</a>
+          <a href="https://github.com/ray-project/ray/releases/tag/ray-2.61.0" target="_blank" rel="noopener noreferrer">Ray Releases: Ray-2.61.0</a>
           <div class="source">
-            vLLM Releases
-            <span class="tag">vLLM</span><span class="tag">Model Serving</span><span class="tag">Quantization</span>
+            Ray Releases
+            <span class="tag">Ray</span><span class="tag">Batch Processing</span><span class="tag">Security</span>
           </div>
-          <p>A versão 0.35.0 traz suporte expandido para novos modelos de grande escala em hardwares como NVIDIA Blackwell e AMD MI355X. A release inclui melhorias significativas em Model Serving, suporte a decodificação especulativa e arquiteturas de disagregação de pré-preenchimento.</p>
-          <p><strong>Why it matters:</strong> Expande o suporte nativo a novas arquiteturas de hardware e otimizações avançadas de decodificação.</p>
-        </article>
-        
-        <article class="item">
-          <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">SGLang Releases: v1.0.0</a>
-          <div class="source">
-            SGLang Releases
-            <span class="tag">SGLang</span><span class="tag">Model Serving</span><span class="tag">Rust</span>
-          </div>
-          <p>O SGLang 1.0 inicia uma nova linha de desenvolvimento focada em estabilidade, regras rígidas de compatibilidade e remoção de opções depreciadas. A introdução do sgl-router e da stack de serving em Rust garante maior confiabilidade e performance para endpoints de alta escala.</p>
-          <p><strong>Why it matters:</strong> Consolida uma stack de serving mais rigorosa e veloz baseada em Rust.</p>
-        </article>
-        
-        <article class="item">
-          <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc6" target="_blank" rel="noopener noreferrer">NVIDIA TensorRT-LLM Releases: v1.4.0rc6</a>
-          <div class="source">
-            NVIDIA TensorRT-LLM Releases
-            <span class="tag">TensorRT-LLM</span><span class="tag">KV Cache</span><span class="tag">GPU</span>
-          </div>
-          <p>Esta release candidate destaca pontos de atenção importantes para ambientes de produção, incluindo possíveis instabilidades no gerenciamento do KV Cache Manager V2 sob chunked prefill. Também aponta restrições de consumo de memória em GPUs de 80GB para modelos com vocabulários extensos.</p>
-          <p><strong>Why it matters:</strong> Identifica limites críticos de memória e estabilidade no gerenciamento do KV cache para modelos massivos.</p>
+          <p>O Ray lançou a versão 2.61.0 ativando autenticação por token por padrão em novos clusters e endpoints de métricas Prometheus. Além disso, a atualização traz recursos experimentais de reconstrução de linhagem para o Ray Data.</p>
+          <p><strong>Why it matters:</strong> Reforça a segurança padrão em clusters distribuídos e introduz recuperação de linhagem experimental para pipelines de dados em larga escala.</p>
         </article>
         
       
