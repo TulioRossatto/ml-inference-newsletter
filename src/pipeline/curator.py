@@ -10,11 +10,26 @@ from typing import Any
 import httpx
 from google import genai
 from google.genai import types
+from pydantic import BaseModel
 
 from src.config_loader import ThemeConfig
 from src.models import CuratedBlock, CuratedItem, NewsletterEdition, RawItem
 
 logger = logging.getLogger(__name__)
+
+
+class CuratedBlockPayload(BaseModel):
+    """Structured block payload returned by the LLM."""
+
+    block_id: str
+    items: list[CuratedItem]
+
+
+class CuratedPayload(BaseModel):
+    """Structured edition payload returned by the LLM."""
+
+    intro_note: str
+    blocks: list[CuratedBlockPayload]
 
 
 def _build_prompt(
@@ -71,19 +86,22 @@ Editorial rules:
 Return ONLY valid JSON matching this exact schema:
 {{
   "intro_note": "string",
-  "blocks": {{
-    "<block_id>": [
-      {{
-        "title": "string",
-        "url": "string",
-        "source_name": "string",
-        "summary": "string",
-        "why_it_matters": "string",
-        "tags": ["string"],
-        "relevance_score": 8
-      }}
-    ]
-  }}
+  "blocks": [
+    {{
+      "block_id": "<block_id>",
+      "items": [
+        {{
+          "title": "string",
+          "url": "string",
+          "source_name": "string",
+          "summary": "string",
+          "why_it_matters": "string",
+          "tags": ["string"],
+          "relevance_score": 8
+        }}
+      ]
+    }}
+  ]
 }}
 
 Input blocks and candidates:
@@ -107,6 +125,7 @@ def _call_gemini(prompt: str, model: str, api_key: str) -> str:
         contents=prompt,
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
+            response_schema=CuratedPayload,
             temperature=0.2,
         ),
     )
@@ -150,15 +169,23 @@ def _call_anthropic(prompt: str, model: str, api_key: str) -> str:
 
 def _call_llm(prompt: str, provider: str, model: str, api_key: str) -> dict[str, Any]:
     provider_norm = provider.lower().strip()
-    if provider_norm == "gemini":
-        raw = _call_gemini(prompt, model, api_key)
-    elif provider_norm == "openai":
-        raw = _call_openai(prompt, model, api_key)
-    elif provider_norm == "anthropic":
-        raw = _call_anthropic(prompt, model, api_key)
-    else:
-        raise ValueError(f"Unsupported LLM_PROVIDER: {provider}")
-    return _extract_json_payload(raw)
+    last_err: Exception | None = None
+    for attempt in range(2):
+        if provider_norm == "gemini":
+            raw = _call_gemini(prompt, model, api_key)
+        elif provider_norm == "openai":
+            raw = _call_openai(prompt, model, api_key)
+        elif provider_norm == "anthropic":
+            raw = _call_anthropic(prompt, model, api_key)
+        else:
+            raise ValueError(f"Unsupported LLM_PROVIDER: {provider}")
+        try:
+            return _extract_json_payload(raw)
+        except json.JSONDecodeError as exc:
+            last_err = exc
+            logger.warning("LLM returned malformed JSON (attempt %d/2): %s", attempt + 1, exc)
+    assert last_err is not None
+    raise last_err
 
 
 def curate_edition(
@@ -191,7 +218,15 @@ def curate_edition(
     curated_blocks: list[CuratedBlock] = []
     if llm_data is not None:
         intro_note = llm_data.get("intro_note", "")
-        blocks_payload = llm_data.get("blocks", {})
+        raw_blocks = llm_data.get("blocks", [])
+        if isinstance(raw_blocks, list):
+            blocks_payload = {
+                b["block_id"]: b.get("items", [])
+                for b in raw_blocks
+                if isinstance(b, dict) and "block_id" in b
+            }
+        else:
+            blocks_payload = raw_blocks
         for block_cfg in theme.blocks:
             raw_selected = blocks_payload.get(block_cfg.id, [])[:max_items_per_block]
             curated_items = [CuratedItem(**entry) for entry in raw_selected]
