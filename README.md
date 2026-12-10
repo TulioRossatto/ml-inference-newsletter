@@ -4,6 +4,8 @@ Sistema modular em Python para gerar, revisar e enviar uma newsletter semanal so
 
 Construído com arquitetura **Theme-as-Config**: para mudar de tema ou fazer fork para outra newsletter, basta editar ou duplicar um arquivo YAML em `config/themes/`.
 
+> **Documentação detalhada:** veja [docs/OPERACAO_E_PARAMETROS.md](docs/OPERACAO_E_PARAMETROS.md) para o guia completo de funcionamento do pipeline, parâmetros e valores permitidos.
+
 ---
 
 ## Principais Recursos
