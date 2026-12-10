@@ -18,7 +18,7 @@ from src.pipeline.deduplicator import SentHistoryStore, canonicalize_url, dedupl
 def test_default_settings_and_theme_validate() -> None:
     settings = load_settings("config/settings.yaml")
     assert settings.active_theme == "ml-inference"
-    assert settings.preview_mode is True
+    assert settings.preview_mode is False
     assert settings.language_mode == "original"
 
     theme = load_theme(settings.active_theme)
