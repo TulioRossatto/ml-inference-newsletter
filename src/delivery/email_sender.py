@@ -74,7 +74,9 @@ def send_newsletter_email(subject: str, html_body: str) -> None:
     """Dispatch the newsletter email using the configured EMAIL_PROVIDER."""
     provider = os.getenv("EMAIL_PROVIDER", "resend").lower().strip()
     from_addr = os.getenv("EMAIL_FROM", "").strip()
-    to_raw = os.getenv("NEWSLETTER_TO_EMAILS", "").strip()
+    to_raw = (
+        os.getenv("NEWSLETTER_TO_EMAILS") or os.getenv("NEWSLETTER_TO_EMAIL") or ""
+    ).strip()
     to_addrs = _parse_recipients(to_raw)
 
     if not from_addr:

@@ -47,7 +47,7 @@ jobs:
           EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'resend' }}
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
-          NEWSLETTER_TO_EMAILS: ${{ secrets.NEWSLETTER_TO_EMAILS }}
+          NEWSLETTER_TO_EMAILS: ${{ secrets.NEWSLETTER_TO_EMAILS || secrets.NEWSLETTER_TO_EMAIL }}
           SMTP_HOST: ${{ secrets.SMTP_HOST }}
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
