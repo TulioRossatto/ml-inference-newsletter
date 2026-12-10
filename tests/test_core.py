@@ -19,7 +19,7 @@ def test_default_settings_and_theme_validate() -> None:
     settings = load_settings("config/settings.yaml")
     assert settings.active_theme == "ml-inference"
     assert settings.preview_mode is False
-    assert settings.language_mode == "original"
+    assert settings.language_mode == "pt-br"
 
     theme = load_theme(settings.active_theme)
     assert theme.blocks[0].id == "core_stack"

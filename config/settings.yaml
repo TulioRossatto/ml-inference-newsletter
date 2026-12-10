@@ -3,7 +3,7 @@ active_theme: ml-inference
 
 # Feature toggles
 preview_mode: false         # true = generate draft/PR for review before sending; false = auto-send
-language_mode: original     # original = keep source language (EN); pt-br = translate & adapt to Portuguese
+language_mode: pt-br        # original = keep source language (EN); pt-br = translate & adapt to Portuguese
 
 # Collection & curation window
 lookback_days: 7
