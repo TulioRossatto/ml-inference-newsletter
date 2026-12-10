@@ -75,3 +75,6 @@ class CollectionReport(BaseModel):
     raw_items_count: int = 0
     deduped_items_count: int = 0
     selected_items_count: int = 0
+    input_tokens: int = 0
+    output_tokens: int = 0
+    total_tokens: int = 0

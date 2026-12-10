@@ -88,6 +88,7 @@ def render_pr_markdown(
                 f"- Raw items collected: {report.raw_items_count}",
                 f"- After deduplication: {report.deduped_items_count}",
                 f"- Selected for edition: {report.selected_items_count}",
+                f"- LLM tokens: {report.total_tokens} (input: {report.input_tokens}, output: {report.output_tokens})",
             ]
         )
         if report.failed_sources:

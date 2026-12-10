@@ -13,7 +13,7 @@ from google.genai import types
 from pydantic import BaseModel
 
 from src.config_loader import ThemeConfig
-from src.models import CuratedBlock, CuratedItem, NewsletterEdition, RawItem
+from src.models import CollectionReport, CuratedBlock, CuratedItem, NewsletterEdition, RawItem
 
 logger = logging.getLogger(__name__)
 
@@ -119,7 +119,7 @@ def _extract_json_payload(raw_text: str) -> dict[str, Any]:
     return json.loads(cleaned)
 
 
-def _call_gemini(prompt: str, model: str, api_key: str) -> str:
+def _call_gemini(prompt: str, model: str, api_key: str) -> tuple[str, dict[str, int]]:
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
         model=model,
@@ -130,10 +130,16 @@ def _call_gemini(prompt: str, model: str, api_key: str) -> str:
             temperature=0.2,
         ),
     )
-    return response.text or "{}"
+    meta = getattr(response, "usage_metadata", None)
+    usage = {
+        "input_tokens": int(getattr(meta, "prompt_token_count", 0) or 0),
+        "output_tokens": int(getattr(meta, "candidates_token_count", 0) or 0),
+        "total_tokens": int(getattr(meta, "total_token_count", 0) or 0),
+    }
+    return response.text or "{}", usage
 
 
-def _call_openai(prompt: str, model: str, api_key: str) -> str:
+def _call_openai(prompt: str, model: str, api_key: str) -> tuple[str, dict[str, int]]:
     resp = httpx.post(
         "https://api.openai.com/v1/chat/completions",
         headers={"Authorization": f"Bearer {api_key}"},
@@ -146,10 +152,17 @@ def _call_openai(prompt: str, model: str, api_key: str) -> str:
         timeout=90,
     )
     resp.raise_for_status()
-    return resp.json()["choices"][0]["message"]["content"]
+    data = resp.json()
+    raw_usage = data.get("usage", {})
+    usage = {
+        "input_tokens": int(raw_usage.get("prompt_tokens", 0)),
+        "output_tokens": int(raw_usage.get("completion_tokens", 0)),
+        "total_tokens": int(raw_usage.get("total_tokens", 0)),
+    }
+    return data["choices"][0]["message"]["content"], usage
 
 
-def _call_anthropic(prompt: str, model: str, api_key: str) -> str:
+def _call_anthropic(prompt: str, model: str, api_key: str) -> tuple[str, dict[str, int]]:
     resp = httpx.post(
         "https://api.anthropic.com/v1/messages",
         headers={
@@ -165,23 +178,34 @@ def _call_anthropic(prompt: str, model: str, api_key: str) -> str:
         timeout=90,
     )
     resp.raise_for_status()
-    return resp.json()["content"][0]["text"]
+    data = resp.json()
+    raw_usage = data.get("usage", {})
+    in_tok = int(raw_usage.get("input_tokens", 0))
+    out_tok = int(raw_usage.get("output_tokens", 0))
+    usage = {
+        "input_tokens": in_tok,
+        "output_tokens": out_tok,
+        "total_tokens": in_tok + out_tok,
+    }
+    return data["content"][0]["text"], usage
 
 
-def _call_llm(prompt: str, provider: str, model: str, api_key: str) -> dict[str, Any]:
+def _call_llm(
+    prompt: str, provider: str, model: str, api_key: str
+) -> tuple[dict[str, Any], dict[str, int]]:
     provider_norm = provider.lower().strip()
     last_err: Exception | None = None
     for attempt in range(2):
         if provider_norm == "gemini":
-            raw = _call_gemini(prompt, model, api_key)
+            raw, usage = _call_gemini(prompt, model, api_key)
         elif provider_norm == "openai":
-            raw = _call_openai(prompt, model, api_key)
+            raw, usage = _call_openai(prompt, model, api_key)
         elif provider_norm == "anthropic":
-            raw = _call_anthropic(prompt, model, api_key)
+            raw, usage = _call_anthropic(prompt, model, api_key)
         else:
             raise ValueError(f"Unsupported LLM_PROVIDER: {provider}")
         try:
-            return _extract_json_payload(raw)
+            return _extract_json_payload(raw), usage
         except json.JSONDecodeError as exc:
             last_err = exc
             logger.warning("LLM returned malformed JSON (attempt %d/2): %s", attempt + 1, exc)
@@ -196,6 +220,7 @@ def curate_edition(
     max_items_per_block: int = 8,
     use_llm: bool = True,
     edition_date: str | None = None,
+    report: CollectionReport | None = None,
 ) -> NewsletterEdition:
     """Group items by block and curate/summarize them using the configured LLM."""
     today_str = edition_date or date.today().isoformat()
@@ -212,7 +237,17 @@ def curate_edition(
     if use_llm and api_key and items:
         prompt = _build_prompt(theme, items_by_block, language_mode, max_items_per_block)
         logger.info("Curating %d items using %s/%s", len(items), provider, model)
-        llm_data = _call_llm(prompt, provider, model, api_key)
+        llm_data, usage = _call_llm(prompt, provider, model, api_key)
+        logger.info(
+            "LLM tokens: input=%d | output=%d | total=%d",
+            usage["input_tokens"],
+            usage["output_tokens"],
+            usage["total_tokens"],
+        )
+        if report is not None:
+            report.input_tokens += usage["input_tokens"]
+            report.output_tokens += usage["output_tokens"]
+            report.total_tokens += usage["total_tokens"]
     elif use_llm and not api_key:
         logger.warning("LLM_API_KEY not set; falling back to non-LLM raw curation.")
 

@@ -70,6 +70,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         language_mode=language_mode,
         max_items_per_block=settings.max_items_per_block,
         use_llm=not args.no_llm,
+        report=report,
     )
     report.selected_items_count = len(edition.all_urls)
 
@@ -80,12 +81,15 @@ def _cmd_run(args: argparse.Namespace) -> int:
     )
 
     logger.info(
-        "Report: sources=%d/%d | raw=%d | deduped=%d | selected=%d",
+        "Report: sources=%d/%d | raw=%d | deduped=%d | selected=%d | tokens=%d (in=%d, out=%d)",
         report.succeeded_sources,
         report.total_sources,
         report.raw_items_count,
         report.deduped_items_count,
         report.selected_items_count,
+        report.total_tokens,
+        report.input_tokens,
+        report.output_tokens,
     )
     logger.info("Generated static files: %s", artifacts["web_html"])
 
