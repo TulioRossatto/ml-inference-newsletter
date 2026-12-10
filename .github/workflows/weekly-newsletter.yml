@@ -1,0 +1,117 @@
+name: Weekly Newsletter
+
+on:
+  schedule:
+    - cron: "0 8 * * 1" # Every Monday at 08:00 UTC
+  workflow_dispatch:
+    inputs:
+      preview_mode:
+        description: "Override preview_mode (leave 'settings' to use config/settings.yaml)"
+        required: false
+        default: "settings"
+        type: choice
+        options: ["settings", "true", "false"]
+      language_mode:
+        description: "Override language_mode"
+        required: false
+        default: "settings"
+        type: choice
+        options: ["settings", "original", "pt-br"]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install .
+
+      - name: Determine effective flags
+        id: flags
+        run: |
+          PREVIEW=$(python -c "from src.config_loader import load_settings; s = load_settings(); print(str(s.preview_mode).lower())")
+          if [ "${{ inputs.preview_mode }}" = "true" ] || [ "${{ inputs.preview_mode }}" = "false" ]; then
+            PREVIEW="${{ inputs.preview_mode }}"
+          fi
+          echo "preview=$PREVIEW" >> "$GITHUB_OUTPUT"
+
+          ARGS=""
+          if [ "$PREVIEW" = "true" ]; then
+            ARGS="$ARGS --preview"
+          else
+            ARGS="$ARGS --no-preview"
+          fi
+          if [ "${{ inputs.language_mode }}" = "original" ] || [ "${{ inputs.language_mode }}" = "pt-br" ]; then
+            ARGS="$ARGS --language ${{ inputs.language_mode }}"
+          fi
+          echo "cli_args=$ARGS" >> "$GITHUB_OUTPUT"
+          echo "edition_date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Run newsletter pipeline
+        env:
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'gemini' }}
+          LLM_MODEL: ${{ vars.LLM_MODEL || 'gemini-2.5-flash' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          EMAIL_PROVIDER: ${{ vars.EMAIL_PROVIDER || 'resend' }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          NEWSLETTER_TO_EMAILS: ${{ secrets.NEWSLETTER_TO_EMAILS }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+        run: python -m src.main run ${{ steps.flags.outputs.cli_args }}
+
+      - name: Upload edition HTML artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: newsletter-${{ steps.flags.outputs.edition_date }}
+          path: output/editions/${{ steps.flags.outputs.edition_date }}.*
+
+      - name: Open Preview Pull Request
+        if: steps.flags.outputs.preview == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          DATE="${{ steps.flags.outputs.edition_date }}"
+          BRANCH="preview/$DATE"
+          git config user.name "newsletter-bot"
+          git config user.email "newsletter-bot@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add output/
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(newsletter): preview edition $DATE"
+          git push -u origin "$BRANCH" --force
+          gh pr create \
+            --title "Newsletter Preview: $DATE" \
+            --body-file "output/editions/$DATE.md" \
+            --base main \
+            --head "$BRANCH" || echo "PR already exists for $BRANCH"
+
+      - name: Commit published state & static archive
+        if: steps.flags.outputs.preview == 'false'
+        run: |
+          DATE="${{ steps.flags.outputs.edition_date }}"
+          git config user.name "newsletter-bot"
+          git config user.email "newsletter-bot@users.noreply.github.com"
+          git add output/ state/sent_history.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(newsletter): publish edition $DATE"
+          git push

@@ -1,0 +1,43 @@
+# Template for creating a new newsletter theme or forking this repository.
+# Copy this file to config/themes/<your-theme>.yaml and set `active_theme: <your-theme>` in config/settings.yaml.
+
+theme_id: example-theme
+title: "My Weekly Tech Digest"
+subtitle: "Curated updates on <Your Domain>"
+
+persona_prompt: >
+  You are a senior engineer curating a concise, high-signal weekly newsletter on <Your Domain>.
+  Prioritize concrete technical releases, benchmarks, and architectural insights.
+  Ignore generic marketing announcements.
+
+blocks:
+  - id: spotlight
+    title: "Spotlight: Core Tools"
+    description: "Primary tools and platforms used daily."
+    featured: true
+    empty_message: "No spotlight updates this week."
+
+  - id: ecosystem
+    title: "Ecosystem & Trends"
+    description: "Broader industry news and benchmarks."
+    featured: false
+    empty_message: "No ecosystem updates this week."
+
+sources:
+  - name: "Example RSS Feed"
+    block: spotlight
+    type: rss
+    url: "https://example.com/feed.xml"
+    keywords: ["keyword1", "keyword2"]
+
+  - name: "Example GitHub Repo"
+    block: ecosystem
+    type: github_releases
+    url: "https://github.com/owner/repo"
+    keywords: []
+
+  - name: "Example Changelog Page"
+    block: ecosystem
+    type: web_changelog
+    url: "https://example.com/changelog"
+    keywords: ["release", "launch"]

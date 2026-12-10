@@ -1,0 +1,141 @@
+theme_id: ml-inference
+title: "ML Inference Weekly"
+subtitle: "AWS SageMaker, Databricks & the Frontier of Model Serving"
+
+persona_prompt: >
+  You are a principal ML Infrastructure & MLOps engineer curating a high-signal weekly
+  technical newsletter on ML model inference, serving, batch processing, and foundation model
+  releases. Prioritize concrete engineering updates: latency/throughput improvements (TTFT, TPOT),
+  KV cache optimizations, quantization, new GPU/accelerator support, pricing/quota changes, and
+  major release notes. Filter out generic marketing fluff and event announcements.
+
+blocks:
+  - id: core_stack
+    title: "Core Stack Spotlight: AWS & Databricks"
+    description: "Daily-driver platforms — SageMaker, AWS Batch, Neuron/Bedrock, and Databricks Model Serving / Mosaic AI."
+    featured: true
+    empty_message: "No major AWS or Databricks inference updates detected this week."
+
+  - id: benchmark
+    title: "Market Benchmark: Inference Unicorns & AI Labs"
+    description: "Product launches, benchmarks, and release notes from leading Silicon Valley inference platforms and foundation model labs."
+    featured: false
+    empty_message: "No notable benchmark or lab announcements this week."
+
+  - id: opensource
+    title: "Open-Source Inference Engines"
+    description: "Notable releases from core serving frameworks and runtimes."
+    featured: false
+    empty_message: "No major open-source engine releases this week."
+
+sources:
+  # --- CORE STACK: AWS & DATABRICKS ---
+  - name: "AWS What's New"
+    block: core_stack
+    type: rss
+    url: "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
+    keywords: ["sagemaker", "aws batch", "batch", "inferentia", "trainium", "neuron", "bedrock", "inference", "hyperpod"]
+
+  - name: "AWS Machine Learning Blog"
+    block: core_stack
+    type: rss
+    url: "https://aws.amazon.com/blogs/machine-learning/feed/"
+    keywords: ["sagemaker", "inference", "batch", "serving", "endpoint", "neuron", "vllm", "triton", "quantization"]
+
+  - name: "AWS SageMaker Python SDK"
+    block: core_stack
+    type: github_releases
+    url: "https://github.com/aws/sagemaker-python-sdk"
+    keywords: []
+
+  - name: "Databricks Blog"
+    block: core_stack
+    type: rss
+    url: "https://www.databricks.com/feed"
+    keywords: ["model serving", "mosaic ai", "inference", "gpu", "llm", "serving", "batch", "ai gateway", "foundation model"]
+
+  - name: "Databricks Release Notes"
+    block: core_stack
+    type: web_changelog
+    url: "https://docs.databricks.com/en/release-notes/product/index.html"
+    keywords: ["model serving", "mosaic ai", "inference", "gpu", "serving", "ai gateway"]
+
+  # --- BENCHMARK: UNICORNS & AI LABS ---
+  - name: "Fireworks AI Blog"
+    block: benchmark
+    type: web_changelog
+    url: "https://fireworks.ai/blog"
+    keywords: ["inference", "release", "launch", "model", "throughput", "latency", "fp8", "speculative"]
+
+  - name: "Together AI Blog"
+    block: benchmark
+    type: web_changelog
+    url: "https://www.together.ai/blog"
+    keywords: ["inference", "engine", "release", "launch", "model", "gpu", "throughput"]
+
+  - name: "Baseten Blog"
+    block: benchmark
+    type: web_changelog
+    url: "https://www.baseten.co/blog/"
+    keywords: ["inference", "truss", "cold start", "gpu", "serving", "latency", "release"]
+
+  - name: "Modal Blog"
+    block: benchmark
+    type: web_changelog
+    url: "https://modal.com/blog"
+    keywords: ["gpu", "inference", "serverless", "container", "cold start", "vllm", "release"]
+
+  - name: "Groq Blog"
+    block: benchmark
+    type: web_changelog
+    url: "https://groq.com/blog/"
+    keywords: ["lpu", "inference", "model", "release", "tokens", "latency", "api"]
+
+  - name: "Anyscale Blog"
+    block: benchmark
+    type: web_changelog
+    url: "https://www.anyscale.com/blog"
+    keywords: ["ray serve", "ray", "inference", "llm", "serving", "batch", "gpu"]
+
+  - name: "Hugging Face Blog"
+    block: benchmark
+    type: rss
+    url: "https://huggingface.co/blog/feed.xml"
+    keywords: ["inference", "tgi", "vllm", "quantization", "fp8", "gguf", "serving", "release", "transformers"]
+
+  - name: "OpenAI News"
+    block: benchmark
+    type: rss
+    url: "https://openai.com/news/rss.xml"
+    keywords: ["api", "batch", "model", "latency", "release", "realtime", "reasoning", "mini"]
+
+  - name: "Anthropic News"
+    block: benchmark
+    type: web_changelog
+    url: "https://www.anthropic.com/news"
+    keywords: ["claude", "api", "batch", "caching", "model", "release", "latency"]
+
+  # --- OPEN-SOURCE ENGINES ---
+  - name: "vLLM Releases"
+    block: opensource
+    type: github_releases
+    url: "https://github.com/vllm-project/vllm"
+    keywords: []
+
+  - name: "SGLang Releases"
+    block: opensource
+    type: github_releases
+    url: "https://github.com/sgl-project/sglang"
+    keywords: []
+
+  - name: "NVIDIA TensorRT-LLM Releases"
+    block: opensource
+    type: github_releases
+    url: "https://github.com/NVIDIA/TensorRT-LLM"
+    keywords: []
+
+  - name: "Ray Releases"
+    block: opensource
+    type: github_releases
+    url: "https://github.com/ray-project/ray"
+    keywords: ["serve", "llm", "inference"]

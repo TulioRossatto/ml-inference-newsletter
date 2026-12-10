@@ -1,0 +1,1 @@
+"""Newsletter processing pipeline package."""

@@ -1,0 +1,15 @@
+# Global application settings
+active_theme: ml-inference
+
+# Feature toggles
+preview_mode: true          # true = generate draft/PR for review before sending; false = auto-send
+language_mode: original     # original = keep source language (EN); pt-br = translate & adapt to Portuguese
+
+# Collection & curation window
+lookback_days: 7
+max_items_per_block: 8
+request_timeout_seconds: 15
+
+# Persistence & output paths
+state_file: state/sent_history.json
+output_dir: output
