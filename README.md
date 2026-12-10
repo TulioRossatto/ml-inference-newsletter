@@ -65,3 +65,12 @@ Variáveis opcionais em *Variables*:
 1. Copie `config/themes/_template.yaml` para `config/themes/meu-tema.yaml`.
 2. Edite `title`, `persona_prompt`, `blocks` e `sources`.
 3. Altere `active_theme: meu-tema` em `config/settings.yaml` (ou rode `python -m src.main run --theme meu-tema`).
+
+---
+
+## Débitos Técnicos & Melhorias Futuras
+
+- **Envio de e-mail para múltiplos destinatários (Resend vs SMTP):** Atualmente o disparo usa o remetente sandbox do Resend (`onboarding@resend.dev`), que restringe o envio apenas ao e-mail dono da conta. Para escalar ou enviar para uma lista de assinantes, é necessário:
+  - Verificar um domínio próprio (SPF/DKIM) no Resend para liberar `EMAIL_FROM` personalizado e múltiplos destinatários, **ou**
+  - Alternar `EMAIL_PROVIDER` para `smtp` (Gmail com Senha de App ou AWS SES).
+- **Gerenciamento de assinantes:** Quando houver múltiplos leitores, migrar `NEWSLETTER_TO_EMAILS` de GitHub Secrets para uma lista gerenciada (ex: Resend Audiences ou arquivo/banco privado).
