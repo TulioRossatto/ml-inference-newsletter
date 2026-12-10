@@ -37,6 +37,8 @@ def send_via_resend(
         },
         timeout=30,
     )
+    if not response.is_success:
+        logger.error("Resend API error %d: %s", response.status_code, response.text)
     response.raise_for_status()
     logger.info("Email sent via Resend to %d recipient(s).", len(to_addrs))
 
