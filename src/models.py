@@ -44,8 +44,10 @@ class NewsletterEdition(BaseModel):
     """Complete curated newsletter edition ready for rendering and delivery."""
 
     theme_id: str
+    brand_tag: str = "ML EM FOCO"
     title: str
     subtitle: str
+    disciplines: list[str] = Field(default_factory=list)
     edition_date: str
     language_mode: str
     intro_note: str = ""

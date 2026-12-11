@@ -1,35 +1,43 @@
 theme_id: ml-inference
-title: "ML Inference Weekly"
-subtitle: "AWS SageMaker, Databricks & the Frontier of Model Serving"
+brand_tag: "ML EM FOCO"
+title: "Machine Learning em Foco"
+subtitle: "Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA."
+disciplines:
+  - "Core Stack"
+  - "Inferência"
+  - "Feature Store"
+  - "Treinamento"
 
 persona_prompt: >
   You are a principal ML Infrastructure & MLOps engineer curating a high-signal weekly
-  technical newsletter on ML model inference, serving, batch processing, and foundation model
-  releases. Prioritize concrete engineering updates: latency/throughput improvements (TTFT, TPOT),
-  KV cache optimizations, quantization, new GPU/accelerator support, pricing/quota changes, and
-  major release notes. For the Market Benchmark block, ensure at least 2 Silicon Valley inference
-  companies (e.g., Together AI, Fireworks AI, Baseten, Modal, Groq, Anyscale) are represented
-  whenever they have product or company news, even if it is not a deep benchmark. Filter out
-  unrelated HR or purely generic event announcements.
+  technical newsletter ("Machine Learning em Foco") covering ML model inference, feature stores,
+  distributed training, batch processing, and foundation model releases.
+  Prioritize concrete engineering updates: latency/throughput improvements (TTFT, TPOT),
+  KV cache optimizations, quantization, online/offline feature serving, distributed training/fine-tuning,
+  new GPU/accelerator support, pricing/quota changes, and major release notes.
+  For the Market Benchmark block, ensure at least 2 Silicon Valley AI/inference companies
+  (e.g., Together AI, Fireworks AI, Baseten, Modal, Groq, Anyscale) are represented whenever
+  they have product or company news, even if it is not a deep benchmark. Also include notable
+  Feature Store or Training updates when available. Filter out unrelated HR or generic event fluff.
 
 blocks:
   - id: core_stack
-    title: "Core Stack Spotlight: AWS & Databricks"
-    description: "Daily-driver platforms — SageMaker, AWS Batch, Neuron/Bedrock, and Databricks Model Serving / Mosaic AI."
+    title: "Core Stack em Destaque • AWS & Databricks"
+    description: "Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI."
     featured: true
-    empty_message: "No major AWS or Databricks inference updates detected this week."
+    empty_message: "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana."
 
   - id: benchmark
-    title: "Market Benchmark: Inference Unicorns & AI Labs"
-    description: "Product launches, benchmarks, and release notes from leading Silicon Valley inference platforms and foundation model labs."
+    title: "Ecossistema & Disciplinas"
+    description: "Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento."
     featured: false
-    empty_message: "No notable benchmark or lab announcements this week."
+    empty_message: "Nenhum anúncio de destaque no ecossistema esta semana."
 
   - id: opensource
-    title: "Open-Source Inference Engines"
-    description: "Notable releases from core serving frameworks and runtimes."
+    title: "Engines & Ferramentas Open-Source"
+    description: "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento."
     featured: false
-    empty_message: "No major open-source engine releases this week."
+    empty_message: "Nenhuma release open-source de destaque esta semana."
 
 sources:
   # --- CORE STACK: AWS & DATABRICKS ---
@@ -37,13 +45,13 @@ sources:
     block: core_stack
     type: rss
     url: "https://aws.amazon.com/about-aws/whats-new/recent/feed/"
-    keywords: ["sagemaker", "aws batch", "batch", "inferentia", "trainium", "neuron", "bedrock", "inference", "hyperpod"]
+    keywords: ["sagemaker", "aws batch", "batch", "inferentia", "trainium", "neuron", "bedrock", "inference", "hyperpod", "feature store", "training"]
 
   - name: "AWS Machine Learning Blog"
     block: core_stack
     type: rss
     url: "https://aws.amazon.com/blogs/machine-learning/feed/"
-    keywords: ["sagemaker", "inference", "batch", "serving", "endpoint", "neuron", "vllm", "triton", "quantization"]
+    keywords: ["sagemaker", "inference", "batch", "serving", "endpoint", "neuron", "vllm", "triton", "quantization", "feature store", "training", "hyperpod", "fine-tuning"]
 
   - name: "AWS SageMaker Python SDK"
     block: core_stack
@@ -55,15 +63,15 @@ sources:
     block: core_stack
     type: rss
     url: "https://www.databricks.com/feed"
-    keywords: ["model serving", "mosaic ai", "inference", "gpu", "llm", "serving", "batch", "ai gateway", "foundation model"]
+    keywords: ["model serving", "mosaic ai", "inference", "gpu", "llm", "serving", "batch", "ai gateway", "foundation model", "feature store", "online tables", "feature serving", "training"]
 
   - name: "Databricks Release Notes"
     block: core_stack
     type: web_changelog
     url: "https://docs.databricks.com/en/release-notes/product/index.html"
-    keywords: ["model serving", "mosaic ai", "inference", "gpu", "serving", "ai gateway"]
+    keywords: ["model serving", "mosaic ai", "inference", "gpu", "serving", "ai gateway", "feature store", "online tables", "feature serving"]
 
-  # --- BENCHMARK: UNICORNS & AI LABS ---
+  # --- BENCHMARK: UNICORNS, LABS, FEATURE STORE & TRAINING ---
   - name: "Fireworks AI Blog"
     block: benchmark
     type: web_changelog
@@ -74,7 +82,7 @@ sources:
     block: benchmark
     type: web_changelog
     url: "https://www.together.ai/blog"
-    keywords: ["inference", "engine", "release", "launch", "model", "gpu", "throughput"]
+    keywords: ["inference", "engine", "release", "launch", "model", "gpu", "throughput", "training", "fine-tuning"]
 
   - name: "Baseten Blog"
     block: benchmark
@@ -86,7 +94,7 @@ sources:
     block: benchmark
     type: web_changelog
     url: "https://modal.com/blog"
-    keywords: ["gpu", "inference", "serverless", "container", "cold start", "vllm", "release"]
+    keywords: ["gpu", "inference", "serverless", "container", "cold start", "vllm", "release", "training"]
 
   - name: "Groq Blog"
     block: benchmark
@@ -98,19 +106,25 @@ sources:
     block: benchmark
     type: web_changelog
     url: "https://www.anyscale.com/blog"
-    keywords: ["ray serve", "ray", "inference", "llm", "serving", "batch", "gpu"]
+    keywords: ["ray serve", "ray train", "ray", "inference", "llm", "serving", "batch", "gpu", "training"]
+
+  - name: "PyTorch Blog"
+    block: benchmark
+    type: rss
+    url: "https://pytorch.org/blog/feed.xml"
+    keywords: ["fsdp", "distributed", "training", "inference", "compile", "fp8", "quantization", "release", "torchtitan"]
 
   - name: "Hugging Face Blog"
     block: benchmark
     type: rss
     url: "https://huggingface.co/blog/feed.xml"
-    keywords: ["inference", "tgi", "vllm", "quantization", "fp8", "gguf", "serving", "release", "transformers"]
+    keywords: ["inference", "tgi", "vllm", "quantization", "fp8", "gguf", "serving", "release", "transformers", "trl", "training", "fine-tuning"]
 
   - name: "OpenAI News"
     block: benchmark
     type: rss
     url: "https://openai.com/news/rss.xml"
-    keywords: ["api", "batch", "model", "latency", "release", "realtime", "reasoning", "mini"]
+    keywords: ["api", "batch", "model", "latency", "release", "realtime", "reasoning", "mini", "fine-tuning"]
 
   - name: "Anthropic News"
     block: benchmark
@@ -118,7 +132,7 @@ sources:
     url: "https://www.anthropic.com/news"
     keywords: ["claude", "api", "batch", "caching", "model", "release", "latency"]
 
-  # --- OPEN-SOURCE ENGINES ---
+  # --- OPEN-SOURCE ENGINES & TOOLING ---
   - name: "vLLM Releases"
     block: opensource
     type: github_releases
@@ -141,4 +155,16 @@ sources:
     block: opensource
     type: github_releases
     url: "https://github.com/ray-project/ray"
-    keywords: ["serve", "llm", "inference"]
+    keywords: ["serve", "llm", "inference", "train"]
+
+  - name: "Feast Feature Store Releases"
+    block: opensource
+    type: github_releases
+    url: "https://github.com/feast-dev/feast"
+    keywords: []
+
+  - name: "Hugging Face TRL Releases"
+    block: opensource
+    type: github_releases
+    url: "https://github.com/huggingface/trl"
+    keywords: []

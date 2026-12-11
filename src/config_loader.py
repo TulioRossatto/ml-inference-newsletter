@@ -45,8 +45,10 @@ class ThemeConfig(BaseModel):
     """Theme configuration loaded from config/themes/<theme>.yaml."""
 
     theme_id: str
+    brand_tag: str = "ML EM FOCO"
     title: str
     subtitle: str = ""
+    disciplines: list[str] = Field(default_factory=list)
     persona_prompt: str
     blocks: list[BlockConfig]
     sources: list[SourceConfig]

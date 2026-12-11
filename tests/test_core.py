@@ -164,7 +164,7 @@ def test_fallback_curation_and_static_publish(tmp_path: Path) -> None:
     edition = curate_edition(
         theme=theme,
         items=raw_items,
-        language_mode="original",
+        language_mode="pt-br",
         use_llm=False,
         edition_date="2026-12-10",
     )
@@ -174,4 +174,9 @@ def test_fallback_curation_and_static_publish(tmp_path: Path) -> None:
     assert paths["json"].exists()
     assert paths["markdown"].exists()
     assert paths["index_html"].exists()
-    assert "Databricks Model Serving" in paths["email_html"].read_text(encoding="utf-8")
+    email_html = paths["email_html"].read_text(encoding="utf-8")
+    assert "Databricks Model Serving" in email_html
+    assert "Machine Learning em Foco" in email_html
+    assert "ML EM FOCO" in email_html
+    assert "Nesta edição" in email_html
+    assert "OTuliaO" in email_html

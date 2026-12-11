@@ -307,8 +307,10 @@ def curate_edition(
 
     return NewsletterEdition(
         theme_id=theme.theme_id,
+        brand_tag=theme.brand_tag,
         title=theme.title,
         subtitle=theme.subtitle,
+        disciplines=theme.disciplines,
         edition_date=today_str,
         language_mode=language_mode,
         intro_note=intro_note,

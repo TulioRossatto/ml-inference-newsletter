@@ -2,8 +2,12 @@
 # Copy this file to config/themes/<your-theme>.yaml and set `active_theme: <your-theme>` in config/settings.yaml.
 
 theme_id: example-theme
+brand_tag: "TECH DIGEST"
 title: "My Weekly Tech Digest"
 subtitle: "Curated updates on <Your Domain>"
+disciplines:
+  - "Core Stack"
+  - "Ecosystem"
 
 persona_prompt: >
   You are a senior engineer curating a concise, high-signal weekly newsletter on <Your Domain>.
