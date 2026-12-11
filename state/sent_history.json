@@ -74,6 +74,46 @@
       "url": "https://github.com/ray-project/ray/releases/tag/ray-2.61.0",
       "edition_date": "2026-12-10",
       "recorded_at": "2026-12-10T17:59:05.535475+00:00"
+    },
+    "acd6f28f06dcfbbf4095a2695b07ef3d79ebd0aeacf05567f33a9d41d00a8560": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-new-console-runtime",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "30be5b3ba0db0a03a558be09e1ac6f04b66ca5c93223fcb1e3b8663a5a402659": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "32a30d193047d39f7f150e34ca0e588ca9046aedaf1c8b4bec3c58c0ea1071fa": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "551632e0f72aebf3273c3ab5a0770bc3d43af40e080260464ff63c37e2163072": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "13253073fa31491ad4e665dd19309ac0cb903ff016e9a1cfeac3873a2db886d6": {
+      "url": "https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "027a947042040b4f79579520b7bc6bf316edf09f0e575d377f58872d0d3a1d77": {
+      "url": "https://modal.com/blog/reprogramming-rubin",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "0dd3bed5c7dd1c272c8dd6d9d053b51af44b0d51adc15317494c3f0ee0081a56": {
+      "url": "https://www.anthropic.com/claude-opus-5-5",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "a989f1582084d0cf153c32d2fa32483a4ec12dee696b65f0f20a1d5ab4b8abfd": {
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "edition_date": "2026-12-11",
+      "recorded_at": "2026-12-11T04:00:15.897954+00:00"
     }
   }
 }

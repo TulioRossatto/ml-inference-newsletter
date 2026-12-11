@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ML Inference Weekly - 2026-12-11</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f4f5f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1f2937;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f4f5f7;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="max-width:640px;width:100%;background-color:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb;">
+          <!-- Header -->
+          <tr>
+            <td style="background:linear-gradient(135deg,#0f172a,#1e293b);padding:28px 32px;color:#ffffff;">
+              <p style="margin:0 0 6px 0;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#38bdf8;font-weight:600;">
+                Weekly Edition • 2026-12-11
+              </p>
+              <h1 style="margin:0;font-size:26px;line-height:1.25;font-weight:700;color:#ffffff;">
+                ML Inference Weekly
+              </h1>
+              
+              <p style="margin:8px 0 0 0;font-size:14px;color:#cbd5e1;">
+                AWS SageMaker, Databricks & the Frontier of Model Serving
+              </p>
+              
+            </td>
+          </tr>
+
+          <!-- Intro -->
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              <p style="margin:0;font-size:15px;line-height:1.6;color:#374151;background-color:#f8fafc;border-left:4px solid #0284c7;padding:12px 16px;border-radius:4px;">
+                Esta edição traz atualizações essenciais de infraestrutura de ML, destacando novos recursos de Model Serving na AWS e inovações em inference engines e otimizações de KV Cache no ecossistema de IA.
+              </p>
+            </td>
+          </tr>
+          
+
+          <!-- Blocks -->
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              
+              <div style="background-color:#fffbeb;border:1px solid #fcd34d;border-left:5px solid #f59e0b;border-radius:8px;padding:18px 20px;">
+                <p style="margin:0 0 4px 0;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b45309;">
+                  ★ Core Stack Spotlight
+                </p>
+                <h2 style="margin:0 0 6px 0;font-size:19px;color:#111827;">Core Stack Spotlight: AWS & Databricks</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;">Daily-driver platforms — SageMaker, AWS Batch, Neuron/Bedrock, and Databricks Model Serving / Mosaic AI.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-new-console-runtime/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Introducing the new Amazon Bedrock console
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS What's New
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Amazon Bedrock</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      O Amazon Bedrock lançou um console totalmente reformulado integrado ao endpoint bedrock-runtime. A nova interface simplifica a descoberta de modelos, testes no Workbench e acesso via API para acelerar ciclos de desenvolvimento.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> A unificação do fluxo de descoberta e testes agiliza a transição de protótipos para ambientes de produção em larga escala.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS What's New
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Throughput</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      O Claude Sonnet 5.5 da Anthropic passou a suportar inferência cross-Region utilizando as regiões de Tóquio e Osaka no Japão. O perfil geográfico direciona requisições automaticamente para manter o Throughput elevado durante picos de demanda.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Garante alta disponibilidade e balanceamento de carga para workloads reguladas sem violar restrições de residência de dados.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS What's New
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">AWS Bedrock</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Grounding</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A ferramenta de busca na web do Amazon Bedrock agora está disponível no endpoint bedrock-runtime para modelos GPT da OpenAI. Ela executa o rastreamento nativamente na AWS, garantindo isolamento e suporte a inferência cross-Region.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Permite adicionar grounding via web em tempo de execução sem alterar endpoints ou comprometer a residência de dados.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      AWS Machine Learning Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">SageMaker AI</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">MLOps</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      O Amazon SageMaker AI integrou-se ao AWS Glue Data Catalog e ao AWS Context. Com isso, equipes de engenharia podem gerenciar modelos, grupos de features e datasets sob o mesmo framework de governança e linhagem usado em análises.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Simplifica a governança de ativos de ML ao reutilizar permissões e catálogos analíticos existentes.
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              
+              <div style="border-top:1px solid #e5e7eb;padding-top:18px;">
+                <h2 style="margin:0 0 6px 0;font-size:19px;color:#111827;">Market Benchmark: Inference Unicorns & AI Labs</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;">Product launches, benchmarks, and release notes from leading Silicon Valley inference platforms and foundation model labs.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Inference Making open models work for long-horizon agentic workloads Every agent turn resends the full session. Together AI and Ollama break down how to protect the prefix cache, from the harness to the GPU.
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Together AI Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">KV Cache</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">TTFT</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      Together AI e Ollama detalham estratégias para otimizar e proteger o prefix cache em fluxos de agentes de longo prazo. A análise aborda desde a camada de orquestração até a otimização de memória na GPU.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Proteger o KV Cache em turnos longos de agentes reduz drasticamente a latência de TTFT em conversas complexas.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://modal.com/blog/reprogramming-rubin" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Reprogramming kernels for Rubin Rubin is here. Read what we learned optimizing LLM inference on it. Research
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Modal Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">GPU</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Quantization</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A Modal publicou análises sobre o processo de otimização de kernels de inferência para a nova arquitetura de hardware Rubin. O estudo aborda os desafios de reescrever operações de baixo nível para extrair o máximo desempenho computacional.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Otimizações precatas de kernels em novas arquiteturas de hardware desbloqueiam ganhos expressivos de eficiência na inferência de LLMs.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #e5e7eb;">
+                    <a href="https://www.anthropic.com/claude-opus-5-5" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Introducing Claude Opus 5.5 Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Anthropic News
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Batch Inference</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A Anthropic lançou o Claude Opus 5.5, focado em programação agêntica e tarefas de alta complexidade. O novo modelo oferece ganhos substanciais de performance reduzindo em 40% o custo de execução em relação à versão anterior.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Reduções expressivas no custo operacional por token viabilizam a implantação de agentes autônomos complexos em escala.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://www.anthropic.com/claude-fable-and-mythos-5-2" style="font-size:16px;font-weight:600;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Introducing Claude Fable 5.2 and Claude Mythos 5.2 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#6b7280;">
+                      Anthropic News
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Foundation Models</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 7px;border-radius:10px;font-size:11px;margin-left:4px;">Model Serving</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:14px;line-height:1.55;color:#374151;">
+                      A Anthropic anunciou o Claude Fable 5.2 e o Claude Mythos 5.2, projetados especificamente para lidar com demandas complexas nas áreas de engenharia de software, finanças e ciências avançadas.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#111827;">
+                      <strong>Why it matters:</strong> Novos modelos de fronteira ampliam os limites de capacidade em tarefas técnicas pesadas que exigem alta precisão de raciocínio.
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding:20px 32px 8px 32px;">
+              
+              <div style="border-top:1px solid #e5e7eb;padding-top:18px;">
+                <h2 style="margin:0 0 6px 0;font-size:19px;color:#111827;">Open-Source Inference Engines</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#6b7280;">Notable releases from core serving frameworks and runtimes.</p>
+                
+
+                
+                <p style="margin:8px 0 0 0;font-size:14px;color:#6b7280;font-style:italic;">No major open-source engine releases this week.</p>
+                
+              </div>
+            </td>
+          </tr>
+          
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:20px 32px 28px 32px;background-color:#f8fafc;border-top:1px solid #e5e7eb;text-align:center;">
+              <p style="margin:0;font-size:12px;color:#6b7280;">
+                Generated by <strong>ML Inference Weekly</strong> • OTuliaO
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

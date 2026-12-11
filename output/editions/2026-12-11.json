@@ -1,0 +1,133 @@
+{
+  "theme_id": "ml-inference",
+  "title": "ML Inference Weekly",
+  "subtitle": "AWS SageMaker, Databricks & the Frontier of Model Serving",
+  "edition_date": "2026-12-11",
+  "language_mode": "pt-br",
+  "intro_note": "Esta edição traz atualizações essenciais de infraestrutura de ML, destacando novos recursos de Model Serving na AWS e inovações em inference engines e otimizações de KV Cache no ecossistema de IA.",
+  "blocks": [
+    {
+      "id": "core_stack",
+      "title": "Core Stack Spotlight: AWS & Databricks",
+      "description": "Daily-driver platforms — SageMaker, AWS Batch, Neuron/Bedrock, and Databricks Model Serving / Mosaic AI.",
+      "featured": true,
+      "empty_message": "No major AWS or Databricks inference updates detected this week.",
+      "items": [
+        {
+          "title": "Introducing the new Amazon Bedrock console",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-new-console-runtime/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "A unificação do fluxo de descoberta e testes agiliza a transição de protótipos para ambientes de produção em larga escala.",
+          "summary": "O Amazon Bedrock lançou um console totalmente reformulado integrado ao endpoint bedrock-runtime. A nova interface simplifica a descoberta de modelos, testes no Workbench e acesso via API para acelerar ciclos de desenvolvimento.",
+          "tags": [
+            "Amazon Bedrock",
+            "Model Serving"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Garante alta disponibilidade e balanceamento de carga para workloads reguladas sem violar restrições de residência de dados.",
+          "summary": "O Claude Sonnet 5.5 da Anthropic passou a suportar inferência cross-Region utilizando as regiões de Tóquio e Osaka no Japão. O perfil geográfico direciona requisições automaticamente para manter o Throughput elevado durante picos de demanda.",
+          "tags": [
+            "Model Serving",
+            "Throughput"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Permite adicionar grounding via web em tempo de execução sem alterar endpoints ou comprometer a residência de dados.",
+          "summary": "A ferramenta de busca na web do Amazon Bedrock agora está disponível no endpoint bedrock-runtime para modelos GPT da OpenAI. Ela executa o rastreamento nativamente na AWS, garantindo isolamento e suporte a inferência cross-Region.",
+          "tags": [
+            "AWS Bedrock",
+            "Grounding"
+          ],
+          "relevance_score": 7
+        },
+        {
+          "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Simplifica a governança de ativos de ML ao reutilizar permissões e catálogos analíticos existentes.",
+          "summary": "O Amazon SageMaker AI integrou-se ao AWS Glue Data Catalog e ao AWS Context. Com isso, equipes de engenharia podem gerenciar modelos, grupos de features e datasets sob o mesmo framework de governança e linhagem usado em análises.",
+          "tags": [
+            "SageMaker AI",
+            "MLOps"
+          ],
+          "relevance_score": 7
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Market Benchmark: Inference Unicorns & AI Labs",
+      "description": "Product launches, benchmarks, and release notes from leading Silicon Valley inference platforms and foundation model labs.",
+      "featured": false,
+      "empty_message": "No notable benchmark or lab announcements this week.",
+      "items": [
+        {
+          "title": "Inference Making open models work for long-horizon agentic workloads Every agent turn resends the full session. Together AI and Ollama break down how to protect the prefix cache, from the harness to the GPU.",
+          "url": "https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Proteger o KV Cache em turnos longos de agentes reduz drasticamente a latência de TTFT em conversas complexas.",
+          "summary": "Together AI e Ollama detalham estratégias para otimizar e proteger o prefix cache em fluxos de agentes de longo prazo. A análise aborda desde a camada de orquestração até a otimização de memória na GPU.",
+          "tags": [
+            "KV Cache",
+            "TTFT"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Reprogramming kernels for Rubin Rubin is here. Read what we learned optimizing LLM inference on it. Research",
+          "url": "https://modal.com/blog/reprogramming-rubin",
+          "source_name": "Modal Blog",
+          "why_it_matters": "Otimizações precatas de kernels em novas arquiteturas de hardware desbloqueiam ganhos expressivos de eficiência na inferência de LLMs.",
+          "summary": "A Modal publicou análises sobre o processo de otimização de kernels de inferência para a nova arquitetura de hardware Rubin. O estudo aborda os desafios de reescrever operações de baixo nível para extrair o máximo desempenho computacional.",
+          "tags": [
+            "GPU",
+            "Quantization"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Introducing Claude Opus 5.5 Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.",
+          "url": "https://www.anthropic.com/claude-opus-5-5",
+          "source_name": "Anthropic News",
+          "why_it_matters": "Reduções expressivas no custo operacional por token viabilizam a implantação de agentes autônomos complexos em escala.",
+          "summary": "A Anthropic lançou o Claude Opus 5.5, focado em programação agêntica e tarefas de alta complexidade. O novo modelo oferece ganhos substanciais de performance reduzindo em 40% o custo de execução em relação à versão anterior.",
+          "tags": [
+            "Model Serving",
+            "Batch Inference"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
+          "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+          "source_name": "Anthropic News",
+          "why_it_matters": "Novos modelos de fronteira ampliam os limites de capacidade em tarefas técnicas pesadas que exigem alta precisão de raciocínio.",
+          "summary": "A Anthropic anunciou o Claude Fable 5.2 e o Claude Mythos 5.2, projetados especificamente para lidar com demandas complexas nas áreas de engenharia de software, finanças e ciências avançadas.",
+          "tags": [
+            "Foundation Models",
+            "Model Serving"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "opensource",
+      "title": "Open-Source Inference Engines",
+      "description": "Notable releases from core serving frameworks and runtimes.",
+      "featured": false,
+      "empty_message": "No major open-source engine releases this week.",
+      "items": []
+    }
+  ],
+  "generated_at": "2026-12-11T04:00:15.684663Z"
+}
