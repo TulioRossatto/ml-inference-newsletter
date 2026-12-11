@@ -2,7 +2,7 @@ name: Weekly Newsletter
 
 on:
   schedule:
-    - cron: "0 11 * * 4" # Every Thursday at 08:00 BRT (11:00 UTC)
+    - cron: "17 8 * * 4" # Every Thursday at 05:17 BRT (08:17 UTC), buffer before 08:00 BRT
   workflow_dispatch:
     inputs:
       preview_mode:
