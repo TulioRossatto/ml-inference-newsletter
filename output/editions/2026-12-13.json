@@ -1,0 +1,124 @@
+{
+  "theme_id": "ml-inference",
+  "brand_tag": "ML EM FOCO",
+  "title": "Machine Learning em Foco",
+  "subtitle": "Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.",
+  "disciplines": [
+    "Core Stack",
+    "Inferência",
+    "Feature Store",
+    "Treinamento"
+  ],
+  "edition_date": "2026-12-13",
+  "language_mode": "pt-br",
+  "intro_note": "Esta edição destaca avanços cruciais em infraestrutura de IA, com atualizações de peso em plataformas gerenciadas de nuvem e ferramentas para otimização de treinamento e inferência. Engenheiros encontram novidades importantes em instâncias de hardware acelerado, bibliotecas open-source e ecossistemas de provedores em nuvem.",
+  "blocks": [
+    {
+      "id": "core_stack",
+      "title": "Core Stack em Destaque • AWS & Databricks",
+      "description": "Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.",
+      "featured": true,
+      "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
+      "items": [
+        {
+          "title": "AWS HealthOmics now supports G7 and G7e instances",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/healthomics-g7-g7e-instances/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Aumenta drasticamente a performance em inferência biológica com GPUs NVIDIA Blackwell.",
+          "summary": "O AWS HealthOmics adicionou suporte às instâncias G7 e G7e equipadas com GPUs NVIDIA RTX PRO Blackwell. Essas instâncias entregam maior largura de banda de memória e desempenho de inferência substancialmente superior em relação à geração anterior para cargas de bioinformática.",
+          "tags": [
+            "AWS",
+            "GPU",
+            "Inferência"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
+          "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Agiliza o pipeline de preparação de dados com automação guiada por agentes.",
+          "summary": "O Amazon SageMaker AI optimizer introduz uma experiência guiada para acelerar a preparação de dados para treinamento. A ferramenta automatiza a geração de dados sintéticos, pontuação de qualidade e rotulagem para acelerar o ciclo de desenvolvimento de modelos.",
+          "tags": [
+            "Amazon SageMaker",
+            "Data Prep",
+            "Fine-Tuning"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Ecossistema & Disciplinas",
+      "description": "Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.",
+      "featured": false,
+      "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
+      "items": [
+        {
+          "title": "Inference Configuring Dedicated Model Inference",
+          "url": "https://www.together.ai/blog/configuring-dedicated-model-inference",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Garante maior previsibilidade de performance e controle de capacidade em produção.",
+          "summary": "A Together AI detalhou seu modelo de recursos de três partes para Model Serving dedicado, compreendendo endpoints, deployments e configurações. A arquitetura emprega roteamento ciente de capacidade para garantir SLOs rigorosos em ambientes de alta escala.",
+          "tags": [
+            "Together AI",
+            "Model Serving",
+            "Infraestrutura"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "Introducing our Training API Product Oct 22, 2026",
+          "url": "https://modal.com/blog/introducing-training-api",
+          "source_name": "Modal Blog",
+          "why_it_matters": "Simplifica a execução de cargas de treinamento distribuído em infraestrutura serverless.",
+          "summary": "A Modal lançou sua API dedicada de Training, facilitando a orquestração e execução de fluxos de treinamento e fine-tuning em sua nuvem serverless. A novidade elimina o overhead tradicional no gerenciamento de clusters de treinamento.",
+          "tags": [
+            "Modal",
+            "Distributed Training",
+            "Serverless"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "Audited zero data retention for inference",
+          "url": "https://www.baseten.co/blog/audited-zero-data-retention-for-inference/",
+          "source_name": "Baseten Blog",
+          "why_it_matters": "Assegura conformidade rigorosa e privacidade de dados em cargas de Model Serving empresarial.",
+          "summary": "A Baseten anunciou a disponibilidade de Zero Data Retention auditado para cargas de inferência. Essa funcionalidade garante que dados de requisições de clientes não sejam retidos após o processamento, atendendo a requisitos estritos de segurança corporativa.",
+          "tags": [
+            "Baseten",
+            "Security",
+            "Model Serving"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "opensource",
+      "title": "Engines & Ferramentas Open-Source",
+      "description": "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.",
+      "featured": false,
+      "empty_message": "Nenhuma release open-source de destaque esta semana.",
+      "items": [
+        {
+          "title": "Hugging Face TRL Releases: v1.20.0",
+          "url": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
+          "source_name": "Hugging Face TRL Releases",
+          "why_it_matters": "Acelera dramaticamente o treinamento de modelos MoE avançados através de novos kernels de atenção indexada.",
+          "summary": "A biblioteca TRL lançou a versão v1.20.0 com suporte a AsyncGRPO tree-packing para modelos como Qwen4 e Qwen3.8-Flash-Next. O uso de kernels Triton dedicados otimiza camadas indexadas e acelera consideravelmente o loop de treino em GPUs H100.",
+          "tags": [
+            "Hugging Face",
+            "TRL",
+            "Distributed Training",
+            "Triton"
+          ],
+          "relevance_score": 9
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-13T11:40:09.685497Z"
+}

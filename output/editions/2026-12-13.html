@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Learning em Foco — 2026-12-13</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0369a1;
+      --spotlight-bg: #fffbeb;
+      --spotlight-border: #f59e0b;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 36px 16px; }
+    .shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    header { padding: 28px 32px 22px; border-bottom: 1px solid var(--border); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; }
+    .brand-tag { color: var(--accent); font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+    .date-meta { color: var(--muted); }
+    h1 { margin: 10px 0 4px; font-size: 28px; letter-spacing: -0.4px; color: #020617; }
+    .subtitle { color: #475569; margin: 0; font-size: 15px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+    .in-this-edition {
+      padding: 20px 32px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .overview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .overview-card.featured { border-color: #fcd34d; }
+    .content { padding: 22px 32px; }
+    .block { margin-bottom: 24px; }
+    .block.featured {
+      background: var(--spotlight-bg);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--spotlight-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .item:last-child { border-bottom: none; padding-bottom: 0; }
+    .item a { color: var(--accent); font-size: 16px; font-weight: 700; text-decoration: none; }
+    .item a:hover { text-decoration: underline; }
+    .source { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
+    .tag {
+      background: #e0f2fe;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    footer {
+      padding: 18px 32px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../index.html">&larr; Todas as edições</a>
+    <div class="shell">
+      <header>
+        <div class="top-bar">
+          <span class="brand-tag">&#9679; ML EM FOCO</span>
+          <span class="date-meta">Edição Semanal • 2026-12-13</span>
+        </div>
+        <h1>Machine Learning em Foco</h1>
+        <p class="subtitle">Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.</p>
+        
+        <div class="pills">
+          <span class="pill">Core Stack</span><span class="pill">Inferência</span><span class="pill">Feature Store</span><span class="pill">Treinamento</span>
+        </div>
+        
+      </header>
+
+      <section class="in-this-edition">
+        <div class="section-eyebrow">Nesta edição</div>
+        <p style="margin:0;font-size:14px;color:#334155;">Esta edição destaca avanços cruciais em infraestrutura de IA, com atualizações de peso em plataformas gerenciadas de nuvem e ferramentas para otimização de treinamento e inferência. Engenheiros encontram novidades importantes em instâncias de hardware acelerado, bibliotecas open-source e ecossistemas de provedores em nuvem.</p>
+        <div class="overview-grid">
+          
+          <div class="overview-card featured">
+            <strong style="color:#92400e;">
+              &#9733; Core Stack em Destaque
+            </strong>
+            <div style="color:#64748b;margin-top:2px;">
+              2 destaque(s)
+            </div>
+          </div>
+          
+          <div class="overview-card ">
+            <strong style="color:#0f172a;">
+              Ecossistema & Disciplinas
+            </strong>
+            <div style="color:#64748b;margin-top:2px;">
+              3 destaque(s)
+            </div>
+          </div>
+          
+          <div class="overview-card ">
+            <strong style="color:#0f172a;">
+              Engines & Ferramentas Open-Source
+            </strong>
+            <div style="color:#64748b;margin-top:2px;">
+              1 destaque(s)
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <div class="content">
+        
+        <section class="block featured">
+          <div class="section-eyebrow" style="color:#b45309;">&#9733; Core Stack em Destaque</div>
+          <h2 style="margin:0 0 4px;font-size:19px;">Core Stack em Destaque • AWS & Databricks</h2>
+          <p class="subtitle" style="font-size:13px;margin-bottom:12px;">Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.</p>
+
+          
+            
+            <article class="item">
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/healthomics-g7-g7e-instances/" target="_blank" rel="noopener noreferrer">AWS HealthOmics now supports G7 and G7e instances &rarr;</a>
+              <div class="source">
+                AWS What's New
+                <span class="tag">AWS</span><span class="tag">GPU</span><span class="tag">Inferência</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">O AWS HealthOmics adicionou suporte às instâncias G7 e G7e equipadas com GPUs NVIDIA RTX PRO Blackwell. Essas instâncias entregam maior largura de banda de memória e desempenho de inferência substancialmente superior em relação à geração anterior para cargas de bioinformática.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Aumenta drasticamente a performance em inferência biológica com GPUs NVIDIA Blackwell.
+              </p>
+            </article>
+            
+            <article class="item">
+              <a href="https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/" target="_blank" rel="noopener noreferrer">Accelerate data preparation with the Amazon SageMaker AI optimizer &rarr;</a>
+              <div class="source">
+                AWS Machine Learning Blog
+                <span class="tag">Amazon SageMaker</span><span class="tag">Data Prep</span><span class="tag">Fine-Tuning</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">O Amazon SageMaker AI optimizer introduz uma experiência guiada para acelerar a preparação de dados para treinamento. A ferramenta automatiza a geração de dados sintéticos, pontuação de qualidade e rotulagem para acelerar o ciclo de desenvolvimento de modelos.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Agiliza o pipeline de preparação de dados com automação guiada por agentes.
+              </p>
+            </article>
+            
+          
+        </section>
+        
+        <section class="block ">
+          
+          <h2 style="margin:0 0 4px;font-size:19px;">Ecossistema & Disciplinas</h2>
+          <p class="subtitle" style="font-size:13px;margin-bottom:12px;">Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.</p>
+
+          
+            
+            <article class="item">
+              <a href="https://www.together.ai/blog/configuring-dedicated-model-inference" target="_blank" rel="noopener noreferrer">Inference Configuring Dedicated Model Inference &rarr;</a>
+              <div class="source">
+                Together AI Blog
+                <span class="tag">Together AI</span><span class="tag">Model Serving</span><span class="tag">Infraestrutura</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A Together AI detalhou seu modelo de recursos de três partes para Model Serving dedicado, compreendendo endpoints, deployments e configurações. A arquitetura emprega roteamento ciente de capacidade para garantir SLOs rigorosos em ambientes de alta escala.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Garante maior previsibilidade de performance e controle de capacidade em produção.
+              </p>
+            </article>
+            
+            <article class="item">
+              <a href="https://modal.com/blog/introducing-training-api" target="_blank" rel="noopener noreferrer">Introducing our Training API Product Oct 22, 2026 &rarr;</a>
+              <div class="source">
+                Modal Blog
+                <span class="tag">Modal</span><span class="tag">Distributed Training</span><span class="tag">Serverless</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A Modal lançou sua API dedicada de Training, facilitando a orquestração e execução de fluxos de treinamento e fine-tuning em sua nuvem serverless. A novidade elimina o overhead tradicional no gerenciamento de clusters de treinamento.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Simplifica a execução de cargas de treinamento distribuído em infraestrutura serverless.
+              </p>
+            </article>
+            
+            <article class="item">
+              <a href="https://www.baseten.co/blog/audited-zero-data-retention-for-inference/" target="_blank" rel="noopener noreferrer">Audited zero data retention for inference &rarr;</a>
+              <div class="source">
+                Baseten Blog
+                <span class="tag">Baseten</span><span class="tag">Security</span><span class="tag">Model Serving</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A Baseten anunciou a disponibilidade de Zero Data Retention auditado para cargas de inferência. Essa funcionalidade garante que dados de requisições de clientes não sejam retidos após o processamento, atendendo a requisitos estritos de segurança corporativa.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Assegura conformidade rigorosa e privacidade de dados em cargas de Model Serving empresarial.
+              </p>
+            </article>
+            
+          
+        </section>
+        
+        <section class="block ">
+          
+          <h2 style="margin:0 0 4px;font-size:19px;">Engines & Ferramentas Open-Source</h2>
+          <p class="subtitle" style="font-size:13px;margin-bottom:12px;">Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.</p>
+
+          
+            
+            <article class="item">
+              <a href="https://github.com/huggingface/trl/releases/tag/v1.20.0" target="_blank" rel="noopener noreferrer">Hugging Face TRL Releases: v1.20.0 &rarr;</a>
+              <div class="source">
+                Hugging Face TRL Releases
+                <span class="tag">Hugging Face</span><span class="tag">TRL</span><span class="tag">Distributed Training</span><span class="tag">Triton</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A biblioteca TRL lançou a versão v1.20.0 com suporte a AsyncGRPO tree-packing para modelos como Qwen4 e Qwen3.8-Flash-Next. O uso de kernels Triton dedicados otimiza camadas indexadas e acelera consideravelmente o loop de treino em GPUs H100.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Acelera dramaticamente o treinamento de modelos MoE avançados através de novos kernels de atenção indexada.
+              </p>
+            </article>
+            
+          
+        </section>
+        
+      </div>
+
+      <footer>
+        Generated by <strong>Machine Learning em Foco</strong> • OTuliaO
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

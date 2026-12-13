@@ -114,6 +114,36 @@
       "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "edition_date": "2026-12-11",
       "recorded_at": "2026-12-11T04:00:15.897954+00:00"
+    },
+    "9c22074edf09814693b711b230e0950eb29a16504eacbbb034e6059f9454e7d0": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/healthomics-g7-g7e-instances",
+      "edition_date": "2026-12-13",
+      "recorded_at": "2026-12-13T11:40:09.860554+00:00"
+    },
+    "585b0585129e8983686bf5bad8934b52c53a20ae09164ab8fa32fcdd3b412c6c": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer",
+      "edition_date": "2026-12-13",
+      "recorded_at": "2026-12-13T11:40:09.860554+00:00"
+    },
+    "4f79d1d276a7df16b91d3b689436d11f05b8c8b4ab610e261aa4e4c334e7f2f2": {
+      "url": "https://www.together.ai/blog/configuring-dedicated-model-inference",
+      "edition_date": "2026-12-13",
+      "recorded_at": "2026-12-13T11:40:09.860554+00:00"
+    },
+    "e64fdbe523e26c6e1a92ee2f6a4f3cdd18d583496bc509bca1760ec24667b493": {
+      "url": "https://modal.com/blog/introducing-training-api",
+      "edition_date": "2026-12-13",
+      "recorded_at": "2026-12-13T11:40:09.860554+00:00"
+    },
+    "4b3714b2b9eeeda685ee74174d2e385b6b3662f0172a9e17d8391d5e9e4f7520": {
+      "url": "https://www.baseten.co/blog/audited-zero-data-retention-for-inference",
+      "edition_date": "2026-12-13",
+      "recorded_at": "2026-12-13T11:40:09.860554+00:00"
+    },
+    "c520c8fd9ddc2956937f36e5e7f0d90a14215d1e258afc46d760def308e34e9c": {
+      "url": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
+      "edition_date": "2026-12-13",
+      "recorded_at": "2026-12-13T11:40:09.860554+00:00"
     }
   }
 }
