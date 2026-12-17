@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Learning em Foco — 2026-12-17</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #0369a1;
+      --spotlight-bg: #fffbeb;
+      --spotlight-border: #f59e0b;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .container { max-width: 760px; margin: 0 auto; padding: 36px 16px; }
+    .shell {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    header { padding: 28px 32px 22px; border-bottom: 1px solid var(--border); }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; }
+    .brand-tag { color: var(--accent); font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
+    .date-meta { color: var(--muted); }
+    h1 { margin: 10px 0 4px; font-size: 28px; letter-spacing: -0.4px; color: #020617; }
+    .subtitle { color: #475569; margin: 0; font-size: 15px; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid #cbd5e1;
+      color: #334155;
+    }
+    .in-this-edition {
+      padding: 20px 32px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .overview-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+    .overview-card.featured { border-color: #fcd34d; }
+    .content { padding: 22px 32px; }
+    .block { margin-bottom: 24px; }
+    .block.featured {
+      background: var(--spotlight-bg);
+      border: 1px solid #fcd34d;
+      border-left: 4px solid var(--spotlight-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+    .item { padding: 14px 0; border-bottom: 1px solid var(--border); }
+    .item:last-child { border-bottom: none; padding-bottom: 0; }
+    .item a { color: var(--accent); font-size: 16px; font-weight: 700; text-decoration: none; }
+    .item a:hover { text-decoration: underline; }
+    .source { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
+    .tag {
+      background: #e0f2fe;
+      color: var(--accent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    footer {
+      padding: 18px 32px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back" href="../index.html">&larr; Todas as edições</a>
+    <div class="shell">
+      <header>
+        <div class="top-bar">
+          <span class="brand-tag">&#9679; ML EM FOCO</span>
+          <span class="date-meta">Edição Semanal • 2026-12-17</span>
+        </div>
+        <h1>Machine Learning em Foco</h1>
+        <p class="subtitle">Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.</p>
+        
+        <div class="pills">
+          <span class="pill">Core Stack</span><span class="pill">Inferência</span><span class="pill">Feature Store</span><span class="pill">Treinamento</span>
+        </div>
+        
+      </header>
+
+      <section class="in-this-edition">
+        <div class="section-eyebrow">Nesta edição</div>
+        <p style="margin:0;font-size:14px;color:#334155;">Nesta edição, destacamos as novas capacidades de inferência e governança na AWS e Databricks, além de avanços cruciais em plataformas de Model Serving e infraestrutura de IA para engenharia de MLOps.</p>
+        <div class="overview-grid">
+          
+          <div class="overview-card featured">
+            <strong style="color:#92400e;">
+              &#9733; Core Stack em Destaque
+            </strong>
+            <div style="color:#64748b;margin-top:2px;">
+              3 destaque(s)
+            </div>
+          </div>
+          
+          <div class="overview-card ">
+            <strong style="color:#0f172a;">
+              Ecossistema & Disciplinas
+            </strong>
+            <div style="color:#64748b;margin-top:2px;">
+              3 destaque(s)
+            </div>
+          </div>
+          
+          <div class="overview-card ">
+            <strong style="color:#0f172a;">
+              Engines & Ferramentas Open-Source
+            </strong>
+            <div style="color:#64748b;margin-top:2px;">
+              1 destaque(s)
+            </div>
+          </div>
+          
+        </div>
+      </section>
+
+      <div class="content">
+        
+        <section class="block featured">
+          <div class="section-eyebrow" style="color:#b45309;">&#9733; Core Stack em Destaque</div>
+          <h2 style="margin:0 0 4px;font-size:19px;">Core Stack em Destaque • AWS & Databricks</h2>
+          <p class="subtitle" style="font-size:13px;margin-bottom:12px;">Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.</p>
+
+          
+            
+            <article class="item">
+              <a href="https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/" target="_blank" rel="noopener noreferrer">Monitoramento de modelos online com IA generativa no otimizador do SageMaker AI &rarr;</a>
+              <div class="source">
+                AWS Machine Learning Blog
+                <span class="tag">SageMaker AI</span><span class="tag">Model Monitoring</span><span class="tag">LLMOps</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">O monitoramento online de modelos do Amazon SageMaker AI pontua as respostas em tempo real contra uma barra de qualidade a cada poucos minutos. A configuração ponta a ponta identifica regressões em RAGs e avalia modelos mais baratos em shadow testing.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Automatiza a detecção de regressões em produção sem a necessidade de rótulos de ground-truth.
+              </p>
+            </article>
+            
+            <article class="item">
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">OpenAI GPT-6.3 Astra geralmente disponível no Amazon Bedrock &rarr;</a>
+              <div class="source">
+                AWS What's New
+                <span class="tag">Amazon Bedrock</span><span class="tag">OpenAI</span><span class="tag">Model Serving</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A AWS anunciou a disponibilidade geral do OpenAI GPT-6.3 Astra no Amazon Bedrock. O sucessor do GPT-6.2 Astra traz maior velocidade e capacidade de contexto estendido para tarefas de engenharia, análise de dados e design visual.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Disponibiliza o modelo carro-chefe da OpenAI para fluxos corporativos complexos diretamente na infraestrutura gerenciada do Bedrock.
+              </p>
+            </article>
+            
+            <article class="item">
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/" target="_blank" rel="noopener noreferrer">Amazon Bedrock agora suporta Claude Haiku 5.5 através de inferência cross-Region geográfica na Índia &rarr;</a>
+              <div class="source">
+                AWS What's New
+                <span class="tag">Amazon Bedrock</span><span class="tag">Inferência</span><span class="tag">Compliance</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">O Amazon Bedrock passou a oferecer o modelo Claude Haiku 5.5 utilizando inferência cross-Region nas regiões de Mumbai e Hyderabad. Essa atualização processa as requisições internamente no país, atendendo a indústrias reguladas e ao setor público.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Permite atender a rígidos requisitos de residência de dados locais para cargas de trabalho de alta vazão na Índia.
+              </p>
+            </article>
+            
+          
+        </section>
+        
+        <section class="block ">
+          
+          <h2 style="margin:0 0 4px;font-size:19px;">Ecossistema & Disciplinas</h2>
+          <p class="subtitle" style="font-size:13px;margin-bottom:12px;">Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.</p>
+
+          
+            
+            <article class="item">
+              <a href="https://www.together.ai/blog/mamba-3" target="_blank" rel="noopener noreferrer">Apresentando o Mamba-3: o SSM construído para inferência na Together AI &rarr;</a>
+              <div class="source">
+                Together AI Blog
+                <span class="tag">Together AI</span><span class="tag">Mamba-3</span><span class="tag">Inferência</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A Together AI lançou o Mamba-3, um State Space Model (SSM) desenvolvido especificamente para otimizar a inferência. O modelo promete desempenho superior na etapa de decode em comparação aos Transformers tradicionais.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Oferece uma alternativa aos Transformers com decodificação mais rápida e forte desempenho de inferência.
+              </p>
+            </article>
+            
+            <article class="item">
+              <a href="https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/" target="_blank" rel="noopener noreferrer">Meta e NVIDIA aceleram carga de trabalho de pré-treinamento Muse Spark com TorchTitan &rarr;</a>
+              <div class="source">
+                PyTorch Blog
+                <span class="tag">PyTorch</span><span class="tag">Distributed Training</span><span class="tag">NVIDIA</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A equipe do PyTorch da Meta e a NVIDIA otimizaram uma carga de trabalho baseada no Muse Spark Open pretraining. O uso do TorchTitan em conjunto com os nós Vera Rubin NVL72 entregou um ganho de desempenho de 4 vezes em relação à linha de base anterior.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Gera um ganho de 4x no throughput de pré-treinamento distribuído em hardware de última geração.
+              </p>
+            </article>
+            
+            <article class="item">
+              <a href="https://modal.com/blog/decagon-case-study" target="_blank" rel="noopener noreferrer">Como a Decagon implementou Voice AI em tempo real no Modal &rarr;</a>
+              <div class="source">
+                Modal Blog
+                <span class="tag">Modal</span><span class="tag">Voice AI</span><span class="tag">Serverless GPU</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">Um novo estudo de caso detalha como a Decagon utilizou a infraestrutura serverless do Modal para colocar em produção um sistema de inteligência artificial de voz em tempo real. A arquitetura permitiu escalar eficientemente cargas de trabalho de áudio sensíveis à latência.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Demonstra a viabilidade de arquiteturas serverless de alta performance para latências ultrabaixas em áudio.
+              </p>
+            </article>
+            
+          
+        </section>
+        
+        <section class="block ">
+          
+          <h2 style="margin:0 0 4px;font-size:19px;">Engines & Ferramentas Open-Source</h2>
+          <p class="subtitle" style="font-size:13px;margin-bottom:12px;">Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.</p>
+
+          
+            
+            <article class="item">
+              <a href="https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7" target="_blank" rel="noopener noreferrer">NVIDIA TensorRT-LLM Lança v1.4.0rc7 com Novas Correções e Alertas &rarr;</a>
+              <div class="source">
+                NVIDIA TensorRT-LLM Releases
+                <span class="tag">TensorRT-LLM</span><span class="tag">KV Cache</span><span class="tag">Quantization</span>
+              </div>
+              <p style="margin:0 0 6px;font-size:14px;color:#334155;">A versão v1.4.0rc7 do TensorRT-LLM traz atualizações importantes, destacando cuidados operacionais como o tempo de inicialização estendido do KV cache manager V2 em hardwares GB200 e ajustes de carregamento de pesos com NVFP4.</p>
+              <p style="margin:0;font-size:13px;">
+                <strong>Por que importa:</strong> Atenção a gargalos de inicialização e gerenciamento de KV Cache ao atualizar clusters com arquiteturas GB200.
+              </p>
+            </article>
+            
+          
+        </section>
+        
+      </div>
+
+      <footer>
+        Generated by <strong>Machine Learning em Foco</strong> • OTuliaO
+      </footer>
+    </div>
+  </div>
+</body>
+</html>

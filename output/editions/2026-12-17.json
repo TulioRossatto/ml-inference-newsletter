@@ -1,0 +1,136 @@
+{
+  "theme_id": "ml-inference",
+  "brand_tag": "ML EM FOCO",
+  "title": "Machine Learning em Foco",
+  "subtitle": "Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.",
+  "disciplines": [
+    "Core Stack",
+    "Inferência",
+    "Feature Store",
+    "Treinamento"
+  ],
+  "edition_date": "2026-12-17",
+  "language_mode": "pt-br",
+  "intro_note": "Nesta edição, destacamos as novas capacidades de inferência e governança na AWS e Databricks, além de avanços cruciais em plataformas de Model Serving e infraestrutura de IA para engenharia de MLOps.",
+  "blocks": [
+    {
+      "id": "core_stack",
+      "title": "Core Stack em Destaque • AWS & Databricks",
+      "description": "Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.",
+      "featured": true,
+      "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
+      "items": [
+        {
+          "title": "Monitoramento de modelos online com IA generativa no otimizador do SageMaker AI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Automatiza a detecção de regressões em produção sem a necessidade de rótulos de ground-truth.",
+          "summary": "O monitoramento online de modelos do Amazon SageMaker AI pontua as respostas em tempo real contra uma barra de qualidade a cada poucos minutos. A configuração ponta a ponta identifica regressões em RAGs e avalia modelos mais baratos em shadow testing.",
+          "tags": [
+            "SageMaker AI",
+            "Model Monitoring",
+            "LLMOps"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "OpenAI GPT-6.3 Astra geralmente disponível no Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Disponibiliza o modelo carro-chefe da OpenAI para fluxos corporativos complexos diretamente na infraestrutura gerenciada do Bedrock.",
+          "summary": "A AWS anunciou a disponibilidade geral do OpenAI GPT-6.3 Astra no Amazon Bedrock. O sucessor do GPT-6.2 Astra traz maior velocidade e capacidade de contexto estendido para tarefas de engenharia, análise de dados e design visual.",
+          "tags": [
+            "Amazon Bedrock",
+            "OpenAI",
+            "Model Serving"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Amazon Bedrock agora suporta Claude Haiku 5.5 através de inferência cross-Region geográfica na Índia",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Permite atender a rígidos requisitos de residência de dados locais para cargas de trabalho de alta vazão na Índia.",
+          "summary": "O Amazon Bedrock passou a oferecer o modelo Claude Haiku 5.5 utilizando inferência cross-Region nas regiões de Mumbai e Hyderabad. Essa atualização processa as requisições internamente no país, atendendo a indústrias reguladas e ao setor público.",
+          "tags": [
+            "Amazon Bedrock",
+            "Inferência",
+            "Compliance"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Ecossistema & Disciplinas",
+      "description": "Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.",
+      "featured": false,
+      "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
+      "items": [
+        {
+          "title": "Apresentando o Mamba-3: o SSM construído para inferência na Together AI",
+          "url": "https://www.together.ai/blog/mamba-3",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Oferece uma alternativa aos Transformers com decodificação mais rápida e forte desempenho de inferência.",
+          "summary": "A Together AI lançou o Mamba-3, um State Space Model (SSM) desenvolvido especificamente para otimizar a inferência. O modelo promete desempenho superior na etapa de decode em comparação aos Transformers tradicionais.",
+          "tags": [
+            "Together AI",
+            "Mamba-3",
+            "Inferência"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Meta e NVIDIA aceleram carga de trabalho de pré-treinamento Muse Spark com TorchTitan",
+          "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/",
+          "source_name": "PyTorch Blog",
+          "why_it_matters": "Gera um ganho de 4x no throughput de pré-treinamento distribuído em hardware de última geração.",
+          "summary": "A equipe do PyTorch da Meta e a NVIDIA otimizaram uma carga de trabalho baseada no Muse Spark Open pretraining. O uso do TorchTitan em conjunto com os nós Vera Rubin NVL72 entregou um ganho de desempenho de 4 vezes em relação à linha de base anterior.",
+          "tags": [
+            "PyTorch",
+            "Distributed Training",
+            "NVIDIA"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Como a Decagon implementou Voice AI em tempo real no Modal",
+          "url": "https://modal.com/blog/decagon-case-study",
+          "source_name": "Modal Blog",
+          "why_it_matters": "Demonstra a viabilidade de arquiteturas serverless de alta performance para latências ultrabaixas em áudio.",
+          "summary": "Um novo estudo de caso detalha como a Decagon utilizou a infraestrutura serverless do Modal para colocar em produção um sistema de inteligência artificial de voz em tempo real. A arquitetura permitiu escalar eficientemente cargas de trabalho de áudio sensíveis à latência.",
+          "tags": [
+            "Modal",
+            "Voice AI",
+            "Serverless GPU"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "opensource",
+      "title": "Engines & Ferramentas Open-Source",
+      "description": "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.",
+      "featured": false,
+      "empty_message": "Nenhuma release open-source de destaque esta semana.",
+      "items": [
+        {
+          "title": "NVIDIA TensorRT-LLM Lança v1.4.0rc7 com Novas Correções e Alertas",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
+          "source_name": "NVIDIA TensorRT-LLM Releases",
+          "why_it_matters": "Atenção a gargalos de inicialização e gerenciamento de KV Cache ao atualizar clusters com arquiteturas GB200.",
+          "summary": "A versão v1.4.0rc7 do TensorRT-LLM traz atualizações importantes, destacando cuidados operacionais como o tempo de inicialização estendido do KV cache manager V2 em hardwares GB200 e ajustes de carregamento de pesos com NVFP4.",
+          "tags": [
+            "TensorRT-LLM",
+            "KV Cache",
+            "Quantization"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-17T16:02:03.315483Z"
+}

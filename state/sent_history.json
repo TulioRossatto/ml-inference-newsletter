@@ -144,6 +144,41 @@
       "url": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
       "edition_date": "2026-12-13",
       "recorded_at": "2026-12-13T11:40:09.860554+00:00"
+    },
+    "f4a6c4cb88ef771000e83c45bfa98bef7ca33df0be28ced7f86f21968ef66002": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer",
+      "edition_date": "2026-12-17",
+      "recorded_at": "2026-12-17T16:02:03.529928+00:00"
+    },
+    "91b785aab1db8f55ead9060cfa99311f2203d5a1ed2e2ed7296927c0d895e330": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock",
+      "edition_date": "2026-12-17",
+      "recorded_at": "2026-12-17T16:02:03.529928+00:00"
+    },
+    "fe10309f11f61b9b4dc6e528b274ea52bea467b89c25047827763f7d27beeef2": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris",
+      "edition_date": "2026-12-17",
+      "recorded_at": "2026-12-17T16:02:03.529928+00:00"
+    },
+    "fff48d473e0da6dbcefddbe97859ee34bf5e84c086689c3e6f589c225211ead2": {
+      "url": "https://www.together.ai/blog/mamba-3",
+      "edition_date": "2026-12-17",
+      "recorded_at": "2026-12-17T16:02:03.529928+00:00"
+    },
+    "490e626b5cfe6b6168ed5149375b75c5163a536d0b4069ea2e48ab6d62fcbe8a": {
+      "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan",
+      "edition_date": "2026-12-17",
+      "recorded_at": "2026-12-17T16:02:03.529928+00:00"
+    },
+    "390e135b8d7205d03141cabba386e2e41589947997923aa41ca2ad0571bef245": {
+      "url": "https://modal.com/blog/decagon-case-study",
+      "edition_date": "2026-12-17",
+      "recorded_at": "2026-12-17T16:02:03.529928+00:00"
+    },
+    "81c9c349288282a3968890bef52689e9280e4e8ef458ee997ee32ae201219398": {
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
+      "edition_date": "2026-12-17",
+      "recorded_at": "2026-12-17T16:02:03.529928+00:00"
     }
   }
 }
