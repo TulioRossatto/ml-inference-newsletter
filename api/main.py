@@ -9,6 +9,7 @@ from datetime import UTC, datetime
 from typing import Protocol
 
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field
 
@@ -101,6 +102,20 @@ class FirestoreSubscriberRepository:
 def create_app(repo: SubscriberRepository | None = None) -> FastAPI:
     """Create the FastAPI application with an optional injected repository."""
     app = FastAPI(title="Machine Learning em Foco API", version="0.1.0")
+    allowed_origins = [
+        origin.strip()
+        for origin in os.getenv(
+            "CORS_ORIGINS",
+            "https://ml.otuliao.com.br,https://tuliorossatto.github.io",
+        ).split(",")
+        if origin.strip()
+    ]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=allowed_origins,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type"],
+    )
     collection_name = os.getenv("FIRESTORE_COLLECTION", "subscribers")
     store: SubscriberRepository | None = repo
 

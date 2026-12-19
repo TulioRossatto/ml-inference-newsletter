@@ -76,6 +76,10 @@ def publish_static_edition(
         encoding="utf-8",
     )
 
+    cname_path = out_root / "CNAME"
+    if not cname_path.exists():
+        cname_path.write_text("ml.otuliao.com.br\n", encoding="utf-8")
+
     return {
         "web_html": web_path,
         "email_html": email_path,
