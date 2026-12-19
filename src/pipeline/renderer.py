@@ -27,11 +27,17 @@ def render_email_html(
 def render_web_edition_html(
     edition: NewsletterEdition,
     templates_dir: Path | str = "templates",
+    editions_meta: list[dict[str, str]] | None = None,
+    is_index: bool = False,
 ) -> str:
     """Render the standalone static web edition HTML."""
     env = _get_env(templates_dir)
     template = env.get_template("web_edition.html.j2")
-    return template.render(edition=edition)
+    return template.render(
+        edition=edition,
+        editions_meta=editions_meta or [],
+        is_index=is_index,
+    )
 
 
 def render_web_index_html(

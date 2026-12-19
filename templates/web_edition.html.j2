@@ -4,252 +4,436 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{ edition.title }} — {{ edition.edition_date }}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'accent-sky': '#E7F2FF',
+            'accent-amber': '#FFEDE3',
+            'amber-border': '#FFB77D',
+            'light-primary': '#006194',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#E7F2FF',
+            'light-on-primary-container': '#003351',
+            'light-secondary': '#904D00',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FFEDE3',
+            'light-on-secondary-container': '#4D2600',
+            'light-tertiary': '#004B73',
+            'light-surface': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F8FAFC',
+            'light-surface-container': '#F1F5F9',
+            'light-on-surface': '#131B2E',
+            'light-on-surface-variant': '#3F4850',
+            'light-outline-variant': '#DCE3EC',
+          },
+          fontFamily: {
+            'display': ['"Wix Madefor Display"', 'sans-serif'],
+            'headline': ['"Wix Madefor Display"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --surface: #f8fafc;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #64748b;
-      --accent: #0369a1;
-      --spotlight-bg: #fffbeb;
-      --spotlight-border: #f59e0b;
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; vertical-align: middle;
     }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-    }
-    .container { max-width: 760px; margin: 0 auto; padding: 36px 16px; }
-    .shell {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-    }
-    header { padding: 28px 32px 22px; border-bottom: 1px solid var(--border); }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; }
-    .brand-tag { color: var(--accent); font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; }
-    .date-meta { color: var(--muted); }
-    h1 { margin: 10px 0 4px; font-size: 28px; letter-spacing: -0.4px; color: #020617; }
-    .subtitle { color: #475569; margin: 0; font-size: 15px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
-    .pill {
-      padding: 3px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid #cbd5e1;
-      color: #334155;
-    }
-    .in-this-edition {
-      padding: 20px 32px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-    }
-    .section-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    .overview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-    .overview-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 12px;
-    }
-    .overview-card.featured { border-color: #fcd34d; }
-    .content { padding: 22px 32px; }
-    .block { margin-bottom: 24px; }
-    .block.featured {
-      background: var(--spotlight-bg);
-      border: 1px solid #fcd34d;
-      border-left: 4px solid var(--spotlight-border);
-      border-radius: 10px;
-      padding: 18px 20px;
-    }
-    .item { padding: 14px 0; border-bottom: 1px solid var(--border); }
-    .item:last-child { border-bottom: none; padding-bottom: 0; }
-    .item a { color: var(--accent); font-size: 16px; font-weight: 700; text-decoration: none; }
-    .item a:hover { text-decoration: underline; }
-    .source { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
-    .tag {
-      background: #e0f2fe;
-      color: var(--accent);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 600;
-      margin-left: 6px;
-    }
-    .subscribe-box {
-      padding: 20px 32px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-    }
-    .subscribe-title { font-size: 14px; font-weight: 700; margin: 0 0 4px; }
-    .subscribe-desc { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
-    .subscribe-form { display: flex; flex-wrap: wrap; gap: 8px; }
-    .subscribe-form input[type="email"] {
-      flex: 1 1 240px;
-      padding: 10px 12px;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 14px;
-      background: #ffffff;
-      color: var(--text);
-    }
-    .subscribe-form button {
-      padding: 10px 18px;
-      border: none;
-      border-radius: 8px;
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .subscribe-form button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .subscribe-msg { font-size: 13px; margin: 8px 0 0; min-height: 18px; }
     .honeypot { position: absolute; left: -9999px; opacity: 0; }
-    footer {
-      padding: 18px 32px;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .back { display: inline-block; margin-bottom: 12px; color: var(--accent); text-decoration: none; font-size: 13px; font-weight: 600; }
+    [hidden] { display: none !important; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <a class="back" href="../index.html">&larr; {{ 'Todas as edições' if edition.language_mode == 'pt-br' else 'All Editions' }}</a>
-    <div class="shell">
-      <header>
-        <div class="top-bar">
-          <span class="brand-tag">&#9679; {{ edition.brand_tag }}</span>
-          <span class="date-meta">{{ 'Edição Semanal' if edition.language_mode == 'pt-br' else 'Weekly Edition' }} • {{ edition.edition_date }}</span>
-        </div>
-        <h1>{{ edition.title }}</h1>
-        {% if edition.subtitle %}<p class="subtitle">{{ edition.subtitle }}</p>{% endif %}
-        {% if edition.disciplines %}
-        <div class="pills">
-          {% for disc in edition.disciplines %}<span class="pill">{{ disc }}</span>{% endfor %}
-        </div>
-        {% endif %}
-      </header>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
 
-      <section class="in-this-edition">
-        <div class="section-eyebrow">{{ 'Nesta edição' if edition.language_mode == 'pt-br' else 'In this edition' }}</div>
-        {% if edition.intro_note %}<p style="margin:0;font-size:14px;color:#334155;">{{ edition.intro_note }}</p>{% endif %}
-        <div class="overview-grid">
-          {% for block in edition.blocks %}
-          <div class="overview-card {% if block.featured %}featured{% endif %}">
-            <strong style="color:{% if block.featured %}#92400e{% else %}#0f172a{% endif %};">
-              {% if block.featured %}&#9733; {% endif %}{{ block.title.split('•')[0].strip() }}
-            </strong>
-            <div style="color:#64748b;margin-top:2px;">
-              {{ block.items|length }} {{ 'destaque(s)' if edition.language_mode == 'pt-br' else 'item(s)' }}
-            </div>
+  <!-- 1. Top Company Bar -->
+  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-3 flex items-center gap-2 flex-wrap">
+      <span class="font-label text-label-sm text-light-on-surface-variant uppercase mr-1 whitespace-nowrap">Empresas:</span>
+
+      <!-- Spotlight: AWS & Databricks -->
+      <button type="button" data-company="AWS" data-spotlight="true"
+        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+        <span>AWS</span>
+        <span class="font-label text-label-sm opacity-80">Spotlight</span>
+      </button>
+
+      <button type="button" data-company="Databricks" data-spotlight="true"
+        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+        <span>Databricks</span>
+        <span class="font-label text-label-sm opacity-80">Spotlight</span>
+      </button>
+
+      <span class="h-4 w-px bg-light-outline-variant mx-1 hidden sm:inline-block" aria-hidden="true"></span>
+
+      {% for company in ["Together AI", "Fireworks AI", "Baseten", "Modal", "Groq", "Anyscale", "PyTorch", "Hugging Face", "OpenAI", "Anthropic", "vLLM", "SGLang", "Feast"] %}
+      <button type="button" data-company="{{ company }}"
+        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
+        <span>{{ company }}</span>
+      </button>
+      {% endfor %}
+    </div>
+  </nav>
+
+  <!-- 2. Brand Header & Subscribe Box -->
+  <header class="w-full border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <!-- Brand Identity -->
+      <div class="flex items-start sm:items-center gap-4">
+        <a href="{{ 'index.html' if is_index else '../index.html' }}" class="w-12 h-12 rounded-md border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center shrink-0" aria-label="{{ edition.title }}">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="9" height="9" rx="1.5" stroke="#006194" stroke-width="2"/>
+            <rect x="16" y="3" width="9" height="9" rx="1.5" fill="#006194"/>
+            <rect x="3" y="16" width="9" height="9" rx="1.5" fill="#D97707"/>
+            <path d="M16 20.5H25M20.5 16V25" stroke="#131B2E" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-3">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">&#9679; {{ edition.brand_tag }}</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">ml.otuliao.com.br</span>
           </div>
-          {% endfor %}
+          <h1 class="font-display text-display-lg text-light-on-surface">
+            {{ edition.title }}
+          </h1>
+          {% if edition.subtitle %}
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            {{ edition.subtitle }}
+          </p>
+          {% endif %}
         </div>
-      </section>
+      </div>
 
-      <div class="content">
-        {% for block in edition.blocks %}
-        <section class="block {% if block.featured %}featured{% endif %}">
-          {% if block.featured %}<div class="section-eyebrow" style="color:#b45309;">&#9733; Core Stack em Destaque</div>{% endif %}
-          <h2 style="margin:0 0 4px;font-size:19px;">{{ block.title }}</h2>
-          {% if block.description %}<p class="subtitle" style="font-size:13px;margin-bottom:12px;">{{ block.description }}</p>{% endif %}
+      <!-- Inline Email Subscription Form -->
+      <form id="subscribe-form" class="flex flex-col gap-2 p-4 rounded-md border border-light-outline-variant bg-light-surface-container-low w-full lg:w-auto lg:min-w-[390px]">
+        <label for="sub-email" class="font-label text-label-md text-light-on-surface">
+          {{ 'Receba Seg, Qua e Sex no seu e-mail' if edition.language_mode == 'pt-br' else 'Get Mon, Wed & Fri updates by email' }}
+        </label>
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+            <input id="sub-email" type="email" required placeholder="seu@email.com.br" inputmode="email"
+              class="w-full pl-9 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+            <input id="sub-website" type="text" class="honeypot" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" id="sub-btn"
+            class="inline-flex items-center justify-center px-5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-tertiary transition-colors cursor-pointer whitespace-nowrap">
+            <span>{{ 'Assinar' if edition.language_mode == 'pt-br' else 'Subscribe' }}</span>
+          </button>
+        </div>
+        <p id="sub-msg" class="font-body text-body-sm hidden"></p>
+      </form>
+    </div>
+  </header>
 
+  <!-- 3. 3-Column Editorial Body -->
+  <main class="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)_240px] gap-8 items-start">
+
+      <!-- Left Column: Sticky Discipline / Tag Menu -->
+      <aside aria-label="Menu de disciplinas" class="lg:sticky lg:top-6 flex flex-col gap-3">
+        <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase px-3">Disciplinas</h2>
+        <nav class="flex flex-row lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0" id="tag-menu">
+          {% set filter_tags = ["Todas", "Core Stack", "Inferência", "Treinamento", "Feature Store", "Open-Source"] %}
+          {% for tag in filter_tags %}
+          <button type="button" data-tag="{{ tag }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"
+            class="tag-btn flex items-center justify-between gap-2 px-3 py-2 rounded border font-body text-label-lg transition-colors cursor-pointer text-left whitespace-nowrap {{ 'border-light-primary bg-light-primary-container text-light-on-primary-container' if loop.first else 'border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface' }}">
+            <span>{{ tag }}</span>
+          </button>
+          {% endfor %}
+        </nav>
+
+        <div id="active-filter-bar" class="hidden mt-2 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Filtro ativo:</span>
+          <button type="button" id="clear-filters" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            <span id="active-filter-label">Limpar filtros</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
+      <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
+
+        <!-- Compact "Nesta edição" Summary Box -->
+        <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-primary uppercase">
+              {{ 'Nesta edição' if edition.language_mode == 'pt-br' else 'In this edition' }}
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">{{ edition.edition_date }}</span>
+          </div>
+          {% if edition.intro_note %}
+          <p class="font-body text-body-md text-light-on-surface">{{ edition.intro_note }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Core Stack Spotlight (Featured Block) -->
+        {% for block in edition.blocks if block.featured %}
+        <div class="p-5 rounded-md border border-amber-border bg-light-secondary-container flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-md text-light-on-secondary-container uppercase">{{ block.title }}</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-surface text-light-on-secondary-container border border-amber-border font-label text-label-sm">Spotlight</span>
+          </div>
           {% if not block.items %}
-            <p class="subtitle" style="font-size:13px;"><em>{{ block.empty_message }}</em></p>
+          <p class="font-body text-body-sm text-light-on-secondary-container italic">{{ block.empty_message }}</p>
           {% else %}
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             {% for item in block.items %}
-            <article class="item">
-              <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }} &rarr;</a>
-              <div class="source">
-                {{ item.source_name }}
-                {% for tag in item.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="{{ item.source_name }}"
+              data-tags="Core Stack,{{ item.tags|join(',') }}"
+              data-search="{{ (item.title ~ ' ' ~ item.source_name ~ ' ' ~ item.summary ~ ' ' ~ item.tags|join(' '))|lower }}">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">{{ item.source_name }}</span>
+                {% if item.tags %}
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">{{ item.tags[0] }}</span>
+                {% endif %}
               </div>
-              <p style="margin:0 0 6px;font-size:14px;color:#334155;">{{ item.summary }}</p>
-              <p style="margin:0;font-size:13px;">
+              <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                {{ item.title }} &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">{{ item.summary }}</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
                 <strong>{{ 'Por que importa:' if edition.language_mode == 'pt-br' else 'Why it matters:' }}</strong> {{ item.why_it_matters }}
               </p>
             </article>
             {% endfor %}
+          </div>
           {% endif %}
-        </section>
+        </div>
         {% endfor %}
-      </div>
 
-      <section class="subscribe-box">
-        <p class="subscribe-title">{{ 'Gostou desta edição? Receba toda quinta-feira no seu e-mail' if edition.language_mode == 'pt-br' else 'Enjoyed this edition? Get it every Thursday' }}</p>
-        <p class="subscribe-desc">{{ 'Curadoria semanal de AWS, Databricks, Inferência, Feature Store e Treinamento.' if edition.language_mode == 'pt-br' else 'Weekly curation on AWS, Databricks, Inference, Feature Store, and Training.' }}</p>
-        <form class="subscribe-form" id="subscribe-form">
-          <input type="email" id="sub-email" placeholder="seu@email.com" required />
-          <input type="text" id="sub-website" class="honeypot" tabindex="-1" autocomplete="off" />
-          <button type="submit" id="sub-btn">{{ 'Assinar' if edition.language_mode == 'pt-br' else 'Subscribe' }}</button>
-        </form>
-        <p class="subscribe-msg" id="sub-msg"></p>
+        <!-- Sequential News Cards for Non-Featured Blocks -->
+        <div id="news-feed" class="flex flex-col gap-4">
+          {% for block in edition.blocks if not block.featured %}
+            {% set block_tag = 'Open-Source' if block.id == 'opensource' else 'Ecossistema' %}
+            {% for item in block.items %}
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="{{ block_tag }}"
+              data-source="{{ item.source_name }}"
+              data-tags="{{ block_tag }},{{ item.tags|join(',') }}"
+              data-search="{{ (item.title ~ ' ' ~ item.source_name ~ ' ' ~ item.summary ~ ' ' ~ item.tags|join(' '))|lower }}">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">{{ item.source_name }} • {{ edition.edition_date }}</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    {% for tag in item.tags %}
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">{{ tag }}</span>
+                    {% endfor %}
+                  </div>
+                </div>
+                <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  {{ item.title }} &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">{{ item.summary }}</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">{{ 'Por que importa:' if edition.language_mode == 'pt-br' else 'Why it matters:' }}</strong> {{ item.why_it_matters }}
+                </p>
+              </div>
+            </article>
+            {% endfor %}
+          {% endfor %}
+
+          <div id="empty-filter-state" class="hidden p-8 rounded-md border border-light-outline-variant bg-light-surface text-center flex flex-col items-center gap-2">
+            <p class="font-title text-title-sm text-light-on-surface">Nenhuma notícia encontrada para este filtro nesta edição.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Tente selecionar outra disciplina ou limpar o filtro de empresa.</p>
+          </div>
+        </div>
       </section>
 
-      <footer>
-        Generated by <strong>{{ edition.title }}</strong> • OTuliaO
-      </footer>
+      <!-- Right Column: Edition Date Selector Sidebar -->
+      <aside aria-label="Seletor de edições" class="lg:sticky lg:top-6 flex flex-col gap-3">
+        <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase">Edições (Seg • Qua • Sex)</h2>
+        <div class="flex flex-col gap-2">
+          {% for ed in editions_meta %}
+          {% set href_prefix = 'editions/' if is_index else '' %}
+          {% set is_current = (ed.date == edition.edition_date) %}
+          <a href="{{ href_prefix }}{{ ed.filename }}"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors {{ 'border-light-primary bg-light-primary-container text-light-on-primary-container' if is_current else 'border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface' }}">
+            <span class="font-label text-label-md tabular-nums">{{ ed.date }}</span>
+            <span class="font-body text-body-sm opacity-80">
+              {{ 'Edição exibida' if is_current else 'Ler edição →' }}
+            </span>
+          </a>
+          {% else %}
+          <div class="p-3.5 rounded-md border border-light-primary bg-light-primary-container text-left flex flex-col gap-1">
+            <span class="font-label text-label-md tabular-nums">{{ edition.edition_date }}</span>
+            <span class="font-body text-body-sm opacity-80">Edição atual</span>
+          </div>
+          {% endfor %}
+        </div>
+      </aside>
+
     </div>
-  </div>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="w-full border-t border-light-outline-variant bg-light-surface mt-auto">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span class="font-label text-label-sm text-light-on-surface-variant">
+        Generated by <strong>{{ edition.title }}</strong> • OTuliaO
+      </span>
+      <span class="font-label text-label-sm text-light-on-surface-variant">
+        ml.otuliao.com.br • Seg, Qua e Sex
+      </span>
+    </div>
+  </footer>
+
   <script>
-    const form = document.getElementById('subscribe-form');
-    const emailInput = document.getElementById('sub-email');
-    const websiteInput = document.getElementById('sub-website');
-    const btn = document.getElementById('sub-btn');
-    const msg = document.getElementById('sub-msg');
-    if (form) {
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        btn.disabled = true;
-        msg.style.color = '#475569';
-        msg.textContent = 'Enviando...';
-        try {
-          const res = await fetch('/api/subscribe', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email: emailInput.value.trim(),
-              website: websiteInput.value.trim(),
-            }),
-          });
-          const data = await res.json();
-          if (!res.ok) throw new Error(data.detail || 'Erro ao inscrever.');
-          msg.style.color = '#047857';
-          msg.textContent = data.message;
-          emailInput.value = '';
-        } catch (err) {
-          msg.style.color = '#b91c1c';
-          msg.textContent = err.message || 'Erro ao enviar. Tente novamente.';
-        } finally {
-          btn.disabled = false;
+    (function () {
+      let currentTag = "Todas";
+      let currentCompany = null;
+
+      const cards = Array.from(document.querySelectorAll(".news-card"));
+      const emptyState = document.getElementById("empty-filter-state");
+      const filterBar = document.getElementById("active-filter-bar");
+      const filterLabel = document.getElementById("active-filter-label");
+
+      function applyFilters() {
+        let visibleCount = 0;
+        cards.forEach(function (card) {
+          const tags = (card.getAttribute("data-tags") || "").toLowerCase();
+          const search = card.getAttribute("data-search") || "";
+          const matchTag = currentTag === "Todas" || tags.indexOf(currentTag.toLowerCase()) !== -1;
+          const matchCompany = !currentCompany || search.indexOf(currentCompany.toLowerCase()) !== -1;
+          const show = matchTag && matchCompany;
+          card.hidden = !show;
+          if (show) visibleCount++;
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle("hidden", visibleCount > 0);
         }
+
+        if (currentTag !== "Todas" || currentCompany) {
+          filterBar.classList.remove("hidden");
+          const parts = [];
+          if (currentCompany) parts.push(currentCompany);
+          if (currentTag !== "Todas") parts.push(currentTag);
+          filterLabel.textContent = parts.join(" • ") + " (limpar)";
+        } else {
+          filterBar.classList.add("hidden");
+        }
+      }
+
+      document.querySelectorAll(".company-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const comp = btn.getAttribute("data-company");
+          currentCompany = (currentCompany === comp) ? null : comp;
+          document.querySelectorAll(".company-pill").forEach(function (b) {
+            const active = b.getAttribute("data-company") === currentCompany;
+            if (b.getAttribute("data-spotlight") === "true") {
+              b.classList.toggle("ring-2", active);
+              b.classList.toggle("ring-light-secondary", active);
+            } else {
+              b.classList.toggle("bg-light-primary-container", active);
+              b.classList.toggle("text-light-on-primary-container", active);
+              b.classList.toggle("border-light-primary", active);
+            }
+          });
+          applyFilters();
+        });
       });
-    }
+
+      document.querySelectorAll("#tag-menu .tag-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentTag = btn.getAttribute("data-tag");
+          document.querySelectorAll("#tag-menu .tag-btn").forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            b.classList.toggle("border-light-primary", active);
+            b.classList.toggle("bg-light-primary-container", active);
+            b.classList.toggle("text-light-on-primary-container", active);
+            b.classList.toggle("border-transparent", !active);
+            b.classList.toggle("text-light-on-surface-variant", !active);
+          });
+          applyFilters();
+        });
+      });
+
+      document.getElementById("clear-filters").addEventListener("click", function () {
+        currentCompany = null;
+        currentTag = "Todas";
+        document.querySelectorAll(".company-pill").forEach(function (b) {
+          b.classList.remove("ring-2", "ring-light-secondary", "bg-light-primary-container", "text-light-on-primary-container", "border-light-primary");
+        });
+        document.querySelectorAll("#tag-menu .tag-btn").forEach(function (b) {
+          const active = b.getAttribute("data-tag") === "Todas";
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.classList.toggle("border-light-primary", active);
+          b.classList.toggle("bg-light-primary-container", active);
+          b.classList.toggle("text-light-on-primary-container", active);
+          b.classList.toggle("border-transparent", !active);
+          b.classList.toggle("text-light-on-surface-variant", !active);
+        });
+        applyFilters();
+      });
+
+      const form = document.getElementById("subscribe-form");
+      const emailInput = document.getElementById("sub-email");
+      const websiteInput = document.getElementById("sub-website");
+      const subBtn = document.getElementById("sub-btn");
+      const subMsg = document.getElementById("sub-msg");
+
+      if (form) {
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          subBtn.disabled = true;
+          subMsg.classList.remove("hidden");
+          subMsg.style.color = "#475569";
+          subMsg.textContent = "Enviando...";
+          try {
+            const res = await fetch("/api/subscribe", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: emailInput.value.trim(),
+                website: websiteInput.value.trim(),
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Não foi possível concluir a inscrição.");
+            subMsg.style.color = "#047857";
+            subMsg.textContent = data.message;
+            emailInput.value = "";
+          } catch (err) {
+            subMsg.style.color = "#BA1A1A";
+            subMsg.textContent = err.message || "Erro ao enviar. Tente novamente.";
+          } finally {
+            subBtn.disabled = false;
+          }
+        });
+      }
+    })();
   </script>
 </body>
 </html>

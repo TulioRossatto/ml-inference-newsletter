@@ -7,7 +7,6 @@ from src.pipeline.renderer import (
     render_email_html,
     render_pr_markdown,
     render_web_edition_html,
-    render_web_index_html,
 )
 
 
@@ -28,8 +27,29 @@ def publish_static_edition(
     json_path = editions_dir / f"{stem}.json"
     md_path = editions_dir / f"{stem}.md"
 
+    edition_files = sorted(
+        [
+            p
+            for p in list(editions_dir.glob("*.html")) + [web_path]
+            if not p.name.endswith(".email.html")
+        ],
+        key=lambda p: p.stem,
+        reverse=True,
+    )
+    seen_dates: set[str] = set()
+    editions_meta: list[dict[str, str]] = []
+    for p in edition_files:
+        if p.stem not in seen_dates:
+            seen_dates.add(p.stem)
+            editions_meta.append({"date": p.stem, "filename": p.name})
+
     web_path.write_text(
-        render_web_edition_html(edition, templates_dir=templates_dir),
+        render_web_edition_html(
+            edition,
+            templates_dir=templates_dir,
+            editions_meta=editions_meta,
+            is_index=False,
+        ),
         encoding="utf-8",
     )
     email_path.write_text(
@@ -45,19 +65,13 @@ def publish_static_edition(
         encoding="utf-8",
     )
 
-    edition_files = sorted(
-        [p for p in editions_dir.glob("*.html") if not p.name.endswith(".email.html")],
-        key=lambda p: p.stem,
-        reverse=True,
-    )
-    editions_meta = [{"date": p.stem, "filename": p.name} for p in edition_files]
     index_path = out_root / "index.html"
     index_path.write_text(
-        render_web_index_html(
-            editions=editions_meta,
-            title=edition.title,
-            subtitle=edition.subtitle,
+        render_web_edition_html(
+            edition,
             templates_dir=templates_dir,
+            editions_meta=editions_meta,
+            is_index=True,
         ),
         encoding="utf-8",
     )
