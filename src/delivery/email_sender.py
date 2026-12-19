@@ -8,6 +8,8 @@ from email.mime.text import MIMEText
 
 import httpx
 
+from src.delivery.subscriber_store import Subscriber
+
 logger = logging.getLogger(__name__)
 
 
@@ -72,26 +74,56 @@ def send_via_smtp(
     logger.info("Email sent via SMTP (%s) to %d recipient(s).", host, len(to_addrs))
 
 
-def send_newsletter_email(subject: str, html_body: str) -> None:
+def _inject_unsubscribe(html_body: str, token: str, portal_base_url: str) -> str:
+    if not token or not portal_base_url:
+        return html_body
+    unsub_url = f"{portal_base_url.rstrip('/')}/api/unsubscribe?token={token}"
+    snippet = (
+        f' &bull; <a href="{unsub_url}" style="color:#64748b;text-decoration:underline;">'
+        "Cancelar inscrição</a>"
+    )
+    return html_body.replace("<!--UNSUBSCRIBE_LINK-->", snippet)
+
+
+def send_newsletter_email(
+    subject: str,
+    html_body: str,
+    subscribers: list[Subscriber] | None = None,
+    portal_base_url: str = "",
+) -> None:
     """Dispatch the newsletter email using the configured EMAIL_PROVIDER."""
     provider = os.getenv("EMAIL_PROVIDER", "resend").lower().strip()
     from_addr = os.getenv("EMAIL_FROM", "").strip()
-    to_raw = (
-        os.getenv("NEWSLETTER_TO_EMAILS") or os.getenv("NEWSLETTER_TO_EMAIL") or ""
-    ).strip()
-    to_addrs = _parse_recipients(to_raw)
-
     if not from_addr:
         raise ValueError("EMAIL_FROM environment variable is required.")
-    if not to_addrs:
-        raise ValueError("NEWSLETTER_TO_EMAILS environment variable is required.")
 
-    if provider == "resend":
-        api_key = os.getenv("RESEND_API_KEY", "").strip()
-        if not api_key:
-            raise ValueError("RESEND_API_KEY is required when EMAIL_PROVIDER=resend.")
-        send_via_resend(subject, html_body, from_addr, to_addrs, api_key)
-    elif provider == "smtp":
-        send_via_smtp(subject, html_body, from_addr, to_addrs)
+    if subscribers is None:
+        to_raw = (
+            os.getenv("NEWSLETTER_TO_EMAILS") or os.getenv("NEWSLETTER_TO_EMAIL") or ""
+        ).strip()
+        subscribers = [Subscriber(email=addr) for addr in _parse_recipients(to_raw)]
+
+    if not subscribers:
+        raise ValueError("No active recipients found for newsletter delivery.")
+
+    has_tokens = any(sub.unsubscribe_token for sub in subscribers) and bool(portal_base_url)
+
+    def _dispatch(body: str, recipients: list[str]) -> None:
+        if provider == "resend":
+            api_key = os.getenv("RESEND_API_KEY", "").strip()
+            if not api_key:
+                raise ValueError("RESEND_API_KEY is required when EMAIL_PROVIDER=resend.")
+            send_via_resend(subject, body, from_addr, recipients, api_key)
+        elif provider == "smtp":
+            send_via_smtp(subject, body, from_addr, recipients)
+        else:
+            raise ValueError(f"Unsupported EMAIL_PROVIDER: {provider}")
+
+    if has_tokens:
+        for sub in subscribers:
+            personalized_body = _inject_unsubscribe(
+                html_body, sub.unsubscribe_token, portal_base_url
+            )
+            _dispatch(personalized_body, [sub.email])
     else:
-        raise ValueError(f"Unsupported EMAIL_PROVIDER: {provider}")
+        _dispatch(html_body, [sub.email for sub in subscribers])

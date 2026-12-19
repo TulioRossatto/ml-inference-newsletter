@@ -20,3 +20,9 @@ venv/
 # Local preview / temporary files
 .DS_Store
 Thumbs.db
+
+# Terraform
+infra/.terraform/
+infra/*.tfstate
+infra/*.tfstate.*
+infra/terraform.tfvars

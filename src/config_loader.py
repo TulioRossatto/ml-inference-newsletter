@@ -18,6 +18,8 @@ class GlobalSettings(BaseModel):
     request_timeout_seconds: int = Field(default=15, ge=3, le=120)
     state_file: str = "state/sent_history.json"
     output_dir: str = "output"
+    portal_base_url: str = "https://ml.otuliao.com.br"
+    subscriber_source: Literal["env", "firestore"] = "env"
 
 
 class BlockConfig(BaseModel):

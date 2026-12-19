@@ -21,6 +21,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  id-token: write
 
 jobs:
   generate:
@@ -35,7 +36,23 @@ jobs:
           python-version: "3.12"
 
       - name: Install dependencies
-        run: pip install .
+        run: |
+          if [ "${{ vars.SUBSCRIBER_SOURCE }}" = "firestore" ]; then
+            pip install ".[gcp]"
+          else
+            pip install .
+          fi
+
+      - name: Authenticate to Google Cloud (optional)
+        if: vars.GCP_WIF_PROVIDER != ''
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Set up Cloud SDK (optional)
+        if: vars.GCP_STATIC_BUCKET != ''
+        uses: google-github-actions/setup-gcloud@v2
 
       - name: Determine effective flags
         id: flags
@@ -71,6 +88,7 @@ jobs:
           SMTP_PORT: ${{ secrets.SMTP_PORT }}
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SUBSCRIBER_SOURCE: ${{ vars.SUBSCRIBER_SOURCE || 'env' }}
         run: python -m src.main run ${{ steps.flags.outputs.cli_args }}
 
       - name: Upload edition HTML artifact
@@ -115,3 +133,9 @@ jobs:
           fi
           git commit -m "chore(newsletter): publish edition $DATE"
           git push
+
+      - name: Sync static portal to GCS & invalidate CDN (optional)
+        if: steps.flags.outputs.preview == 'false' && vars.GCP_STATIC_BUCKET != ''
+        run: |
+          gcloud storage rsync output/ "gs://${{ vars.GCP_STATIC_BUCKET }}" --recursive --delete-unmatched-destination-objects
+          gcloud compute url-maps invalidate-cdn-cache ml-em-foco-url-map --path="/index.html" --async || true

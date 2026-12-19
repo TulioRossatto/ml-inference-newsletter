@@ -1,0 +1,4 @@
+project_id        = "seu-gcp-project-id"
+region            = "southamerica-east1"
+domain_name       = "ml.otuliao.com.br"
+github_repository = "TulioRossatto/ml-inference-newsletter"

@@ -13,3 +13,7 @@ request_timeout_seconds: 15
 # Persistence & output paths
 state_file: state/sent_history.json
 output_dir: output
+
+# Web portal & subscribers (env | firestore)
+portal_base_url: "https://ml.otuliao.com.br"
+subscriber_source: env

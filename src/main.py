@@ -11,6 +11,7 @@ from src.collectors import collect_all_sources
 from src.config_loader import load_settings, load_theme
 from src.delivery.email_sender import send_newsletter_email
 from src.delivery.static_publisher import publish_static_edition
+from src.delivery.subscriber_store import load_subscribers
 from src.models import NewsletterEdition
 from src.pipeline.curator import curate_edition
 from src.pipeline.deduplicator import SentHistoryStore, deduplicate_items
@@ -103,7 +104,13 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
     email_html = artifacts["email_html"].read_text(encoding="utf-8")
     subject = f"{edition.title} — {edition.edition_date}"
-    send_newsletter_email(subject=subject, html_body=email_html)
+    subscribers = load_subscribers(source_mode=settings.subscriber_source)
+    send_newsletter_email(
+        subject=subject,
+        html_body=email_html,
+        subscribers=subscribers,
+        portal_base_url=settings.portal_base_url,
+    )
     history.mark_sent(edition.all_urls, edition.edition_date)
     logger.info("Edition published and recorded in %s.", settings.state_file)
     return 0
@@ -123,7 +130,13 @@ def _cmd_publish(args: argparse.Namespace) -> int:
         logger.info("Dry-run publish: would send '%s' (%d items).", subject, len(edition.all_urls))
         return 0
 
-    send_newsletter_email(subject=subject, html_body=email_html)
+    subscribers = load_subscribers(source_mode=settings.subscriber_source)
+    send_newsletter_email(
+        subject=subject,
+        html_body=email_html,
+        subscribers=subscribers,
+        portal_base_url=settings.portal_base_url,
+    )
     history = SentHistoryStore(settings.state_file)
     history.mark_sent(edition.all_urls, edition.edition_date)
     logger.info("Published approved edition '%s' and updated %s.", edition.edition_date, settings.state_file)
