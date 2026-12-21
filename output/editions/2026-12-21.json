@@ -1,0 +1,123 @@
+{
+  "theme_id": "ml-inference",
+  "brand_tag": "ML EM FOCO",
+  "title": "Machine Learning em Foco",
+  "subtitle": "Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.",
+  "disciplines": [
+    "Core Stack",
+    "Inferência",
+    "Feature Store",
+    "Treinamento"
+  ],
+  "edition_date": "2026-12-21",
+  "language_mode": "pt-br",
+  "intro_note": "Esta edição traz atualizações essenciais sobre infraestrutura de IA, destacando novas instâncias de GPU otimizadas para inference em nuvem e avanços em ferramentas open-source para model serving. Engenheiros podem conferir melhorias significativas em performance de hardware e gerenciamento de recursos.",
+  "blocks": [
+    {
+      "id": "core_stack",
+      "title": "Core Stack em Destaque • AWS & Databricks",
+      "description": "Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.",
+      "featured": true,
+      "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
+      "items": [
+        {
+          "title": "Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Aumenta drasticamente a performance de Model Serving e workloads de inferência em ambientes regulados.",
+          "summary": "As instâncias Amazon EC2 G7, equipadas com GPUs NVIDIA RTX PRO 4500 Blackwell Server Edition, foram lançadas na região AWS GovCloud (US-West). Elas entregam até 4,6x mais performance em inferência de IA e melhorias em análises de dados e processamento gráfico comparadas às instâncias G6.",
+          "tags": [
+            "AWS",
+            "GPU",
+            "Model Serving"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Amazon SageMaker Flexible Training Plans now support training and inference on same capacity",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Otimiza o aproveitamento financeiro do cluster de GPUs ao unificar o ciclo de vida de desenvolvimento e serving.",
+          "summary": "Os planos flexíveis de treinamento do SageMaker AI passaram a suportar múltiplos tipos de recursos na mesma capacidade reservada. Agora é possível realizar Distributed Training, HyperPod e endpoints de Model Serving utilizando a mesma reserva de hardware.",
+          "tags": [
+            "AWS SageMaker",
+            "Distributed Training",
+            "Model Serving"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Permite alinhar rigorosamente os custos de infraestrutura aos SLAs de latência e throughput necessários em produção.",
+          "summary": "O Amazon SageMaker AI Inference Recommendations agora permite configurar metas numéricas específicas de performance, como TTFT máximo ou custo por milhão de tokens. O sistema avalia e classifica as melhores configurações de infraestrutura com base nesses limites exatos.",
+          "tags": [
+            "AWS SageMaker",
+            "Latency",
+            "Throughput"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Ecossistema & Disciplinas",
+      "description": "Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.",
+      "featured": false,
+      "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
+      "items": [
+        {
+          "title": "Any Image, Any GPU, One Command",
+          "url": "https://modal.com/blog/any-image-any-gpu",
+          "source_name": "Modal Blog",
+          "why_it_matters": "Reduz drasticamente o atrito no provisionamento de ambientes heterogêneos para cargas de trabalho em nuvem.",
+          "summary": "A Modal lançou recursos simplificados para execução de imagens arbitrárias em qualquer tipo de GPU utilizando comandos unificados. A inovação agiliza o ciclo de desenvolvimento e implantação de pipelines de machine learning em infraestruturas elásticas.",
+          "tags": [
+            "Modal",
+            "GPU",
+            "Cloud Infrastructure"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "StepFun Step 5 API: pricing, context window and code",
+          "url": "https://www.together.ai/blog/step-5-api",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Oferece novas opções de modelos com janelas de contexto estendidas para arquiteturas de alta escala.",
+          "summary": "A Together AI disponibilizou a API do StepFun Step 5 oferecendo uma janela de contexto de 1 milhão de tokens com custos competitivos por token de entrada e saída. A integração traz facilidade de uso para aplicações que lidam com grandes volumes de dados textuais.",
+          "tags": [
+            "Together AI",
+            "Model Serving",
+            "Context Window"
+          ],
+          "relevance_score": 7
+        }
+      ]
+    },
+    {
+      "id": "opensource",
+      "title": "Engines & Ferramentas Open-Source",
+      "description": "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.",
+      "featured": false,
+      "empty_message": "Nenhuma release open-source de destaque esta semana.",
+      "items": [
+        {
+          "title": "NVIDIA TensorRT-LLM Releases: v1.4.0rc8",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8",
+          "source_name": "NVIDIA TensorRT-LLM Releases",
+          "why_it_matters": "Atualiza ferramentas críticas de otimização de inferência e gestão de KV Cache para placas NVIDIA.",
+          "summary": "A versão v1.4.0rc8 do TensorRT-LLM traz correções importantes e alertas sobre o gerenciador de KV Cache V2 e estratégias de offloading. Desenvolvedores devem revisar comportamentos de chunked prefill e decodificação especulativa antes de atualizar ambientes de produção.",
+          "tags": [
+            "TensorRT-LLM",
+            "KV Cache",
+            "Quantization"
+          ],
+          "relevance_score": 9
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-21T17:58:34.093735Z"
+}

@@ -179,6 +179,36 @@
       "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
       "edition_date": "2026-12-17",
       "recorded_at": "2026-12-17T16:02:03.529928+00:00"
+    },
+    "bfd6b058ee903d71bb4f7c9ba80a0eee1f13d2990b888cbe9f52f2625c216369": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west",
+      "edition_date": "2026-12-21",
+      "recorded_at": "2026-12-21T17:58:34.515727+00:00"
+    },
+    "215ef83307a5aaedb1b0ea54c427392a6f7c6c1c96271c869e1c96ccd9b63a20": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility",
+      "edition_date": "2026-12-21",
+      "recorded_at": "2026-12-21T17:58:34.515727+00:00"
+    },
+    "5aa9039ebeb0add62ed89d8c83c8352c7accbb97a0a835fd436e4872a1fb8837": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets",
+      "edition_date": "2026-12-21",
+      "recorded_at": "2026-12-21T17:58:34.515727+00:00"
+    },
+    "bea2ab4950f89ed24504b515b56d2ce2eb0e8176b1bf69afef35d757ea0dc419": {
+      "url": "https://modal.com/blog/any-image-any-gpu",
+      "edition_date": "2026-12-21",
+      "recorded_at": "2026-12-21T17:58:34.515727+00:00"
+    },
+    "45584c001d9b008f852be7a29358771909c5f9616bf162c8992eb509a7b9c22f": {
+      "url": "https://www.together.ai/blog/step-5-api",
+      "edition_date": "2026-12-21",
+      "recorded_at": "2026-12-21T17:58:34.515727+00:00"
+    },
+    "7345ee421070f4145f3a640823e10be80fe36d4360dee23fbaa2320acce1ff5a": {
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8",
+      "edition_date": "2026-12-21",
+      "recorded_at": "2026-12-21T17:58:34.515727+00:00"
     }
   }
 }
