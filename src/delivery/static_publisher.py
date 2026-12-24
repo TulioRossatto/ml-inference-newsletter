@@ -2,16 +2,18 @@
 
 import json
 import logging
+import shutil
 from pathlib import Path
 
 from src.models import CollectionReport, NewsletterEdition
-
-logger = logging.getLogger(__name__)
 from src.pipeline.renderer import (
+    render_404_html,
     render_email_html,
     render_pr_markdown,
     render_web_edition_html,
 )
+
+logger = logging.getLogger(__name__)
 
 
 def publish_static_edition(
@@ -124,6 +126,17 @@ def publish_static_edition(
     if not cname_path.exists():
         cname_path.write_text("ml.otuliao.com.br\n", encoding="utf-8")
 
+    not_found_path = out_root / "404.html"
+    not_found_path.write_text(
+        render_404_html(title=edition.title, templates_dir=templates_dir),
+        encoding="utf-8",
+    )
+
+    assets_src = Path(templates_dir) / "assets"
+    if assets_src.is_dir():
+        assets_dst = out_root / "assets"
+        shutil.copytree(assets_src, assets_dst, dirs_exist_ok=True)
+
     return {
         "web_html": web_path,
         "email_html": email_path,
@@ -131,4 +144,5 @@ def publish_static_edition(
         "archive_json": archive_path,
         "markdown": md_path,
         "index_html": index_path,
+        "not_found_html": not_found_path,
     }

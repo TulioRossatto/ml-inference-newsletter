@@ -54,6 +54,16 @@ def render_web_index_html(
     return template.render(editions=editions, title=title, subtitle=subtitle)
 
 
+def render_404_html(
+    title: str,
+    templates_dir: Path | str = "templates",
+) -> str:
+    """Render the custom 404.html page for GitHub Pages."""
+    env = _get_env(templates_dir)
+    template = env.get_template("404.html.j2")
+    return template.render(title=title)
+
+
 def render_pr_markdown(
     edition: NewsletterEdition,
     report: CollectionReport | None = None,
