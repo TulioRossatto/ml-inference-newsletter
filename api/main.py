@@ -106,7 +106,7 @@ def create_app(repo: SubscriberRepository | None = None) -> FastAPI:
         origin.strip()
         for origin in os.getenv(
             "CORS_ORIGINS",
-            "https://ml.otuliao.com.br,https://tuliorossatto.github.io",
+            "https://ml.otuliao.com.br,http://ml.otuliao.com.br,https://tuliorossatto.github.io",
         ).split(",")
         if origin.strip()
     ]
@@ -114,7 +114,7 @@ def create_app(repo: SubscriberRepository | None = None) -> FastAPI:
         CORSMiddleware,
         allow_origins=allowed_origins,
         allow_methods=["GET", "POST", "OPTIONS"],
-        allow_headers=["Content-Type"],
+        allow_headers=["*"],
     )
     collection_name = os.getenv("FIRESTORE_COLLECTION", "subscribers")
     store: SubscriberRepository | None = repo
