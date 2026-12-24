@@ -135,7 +135,7 @@ def create_app(repo: SubscriberRepository | None = None) -> FastAPI:
             # Silently accept honeypot submissions to avoid tipping off bots.
             return SubscribeResponse(
                 status="ok",
-                message="Inscrição confirmada! Você receberá a próxima edição na quinta-feira.",
+                message="Inscrição confirmada! Você receberá a próxima edição (Seg, Qua ou Sex).",
             )
 
         email_norm = payload.email.strip().lower()
@@ -150,7 +150,7 @@ def create_app(repo: SubscriberRepository | None = None) -> FastAPI:
             )
         return SubscribeResponse(
             status=outcome,
-            message="Inscrição confirmada! Você receberá a próxima edição na quinta-feira.",
+            message="Inscrição confirmada! Você receberá a próxima edição (Seg, Qua ou Sex).",
         )
 
     @app.get("/api/unsubscribe", response_class=HTMLResponse)

@@ -172,8 +172,10 @@ def test_fallback_curation_and_static_publish(tmp_path: Path) -> None:
     assert paths["web_html"].exists()
     assert paths["email_html"].exists()
     assert paths["json"].exists()
+    assert paths["archive_json"].exists()
     assert paths["markdown"].exists()
     assert paths["index_html"].exists()
+    assert "Databricks Model Serving" in paths["archive_json"].read_text(encoding="utf-8")
     email_html = paths["email_html"].read_text(encoding="utf-8")
     assert "Databricks Model Serving" in email_html
     assert "Machine Learning em Foco" in email_html

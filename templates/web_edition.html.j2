@@ -177,6 +177,31 @@
       <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
       <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
 
+        <!-- Cross-Edition Filtered Results (10 per page, newest first) -->
+        <div id="archive-results" class="hidden flex flex-col gap-4">
+          <div class="p-4 rounded-md border border-light-primary bg-light-primary-container flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-label text-label-md text-light-on-primary-container uppercase" id="archive-heading">Todas as edições</span>
+              <p class="font-body text-body-sm text-light-on-primary-container opacity-90" id="archive-count"></p>
+            </div>
+            <button type="button" id="archive-reset-btn" class="px-3 py-1 rounded border border-light-primary bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer">
+              Voltar à edição
+            </button>
+          </div>
+          <div id="archive-cards" class="flex flex-col gap-4"></div>
+          <div id="archive-pagination" class="hidden flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+            <button type="button" id="prev-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              &larr; Anterior
+            </button>
+            <span id="page-indicator" class="font-label text-label-sm text-light-on-surface-variant tabular-nums"></span>
+            <button type="button" id="next-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              Próxima &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div id="edition-default-view" class="flex flex-col gap-6">
+
         <!-- Compact "Nesta edição" Summary Box -->
         <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2">
@@ -268,6 +293,7 @@
             <p class="font-body text-body-sm text-light-on-surface-variant">Tente selecionar outra disciplina ou limpar o filtro de empresa.</p>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- Right Column: Edition Date Selector Sidebar -->
@@ -313,35 +339,132 @@
       let currentTag = "Todas";
       let currentCompany = null;
 
+      const PAGE_SIZE = 10;
+      const ARCHIVE_URL = "{{ 'editions/archive.json' if is_index else 'archive.json' }}";
+      let currentPage = 1;
+      let archiveCache = null;
+
       const cards = Array.from(document.querySelectorAll(".news-card"));
-      const emptyState = document.getElementById("empty-filter-state");
+      const defaultView = document.getElementById("edition-default-view");
+      const archiveResults = document.getElementById("archive-results");
+      const archiveCards = document.getElementById("archive-cards");
+      const archiveHeading = document.getElementById("archive-heading");
+      const archiveCount = document.getElementById("archive-count");
+      const paginationEl = document.getElementById("archive-pagination");
+      const prevBtn = document.getElementById("prev-page-btn");
+      const nextBtn = document.getElementById("next-page-btn");
+      const pageIndicator = document.getElementById("page-indicator");
       const filterBar = document.getElementById("active-filter-bar");
       const filterLabel = document.getElementById("active-filter-label");
 
-      function applyFilters() {
-        let visibleCount = 0;
-        cards.forEach(function (card) {
-          const tags = (card.getAttribute("data-tags") || "").toLowerCase();
-          const search = card.getAttribute("data-search") || "";
-          const matchTag = currentTag === "Todas" || tags.indexOf(currentTag.toLowerCase()) !== -1;
-          const matchCompany = !currentCompany || search.indexOf(currentCompany.toLowerCase()) !== -1;
-          const show = matchTag && matchCompany;
-          card.hidden = !show;
-          if (show) visibleCount++;
-        });
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-        if (emptyState) {
-          emptyState.classList.toggle("hidden", visibleCount > 0);
+      async function loadArchiveItems() {
+        if (archiveCache !== null) return archiveCache;
+        try {
+          const res = await fetch(ARCHIVE_URL);
+          if (!res.ok) throw new Error("archive fetch failed");
+          const data = await res.json();
+          archiveCache = data.items || [];
+        } catch (_err) {
+          archiveCache = cards.map(function (c) {
+            return {
+              edition_date: "{{ edition.edition_date }}",
+              block_tag: c.getAttribute("data-block") || "",
+              title: (c.querySelector("a") ? c.querySelector("a").textContent.replace(/\s*→\s*$/, "") : ""),
+              url: (c.querySelector("a") ? c.querySelector("a").getAttribute("href") : "#"),
+              source_name: c.getAttribute("data-source") || "",
+              summary: "",
+              why_it_matters: "",
+              tags: (c.getAttribute("data-tags") || "").split(",").filter(Boolean),
+              _search: c.getAttribute("data-search") || "",
+            };
+          });
+        }
+        return archiveCache;
+      }
+
+      async function applyFilters() {
+        const hasFilter = currentTag !== "Todas" || currentCompany !== null;
+
+        if (!hasFilter) {
+          defaultView.classList.remove("hidden");
+          archiveResults.classList.add("hidden");
+          filterBar.classList.add("hidden");
+          return;
         }
 
-        if (currentTag !== "Todas" || currentCompany) {
-          filterBar.classList.remove("hidden");
-          const parts = [];
-          if (currentCompany) parts.push(currentCompany);
-          if (currentTag !== "Todas") parts.push(currentTag);
-          filterLabel.textContent = parts.join(" • ") + " (limpar)";
+        defaultView.classList.add("hidden");
+        archiveResults.classList.remove("hidden");
+        filterBar.classList.remove("hidden");
+
+        const parts = [];
+        if (currentCompany) parts.push(currentCompany);
+        if (currentTag !== "Todas") parts.push(currentTag);
+        const label = parts.join(" • ");
+        filterLabel.textContent = label + " (limpar)";
+        archiveHeading.textContent = "Todas as edições • " + label;
+
+        const allItems = await loadArchiveItems();
+        const filtered = allItems.filter(function (item) {
+          const tagsStr = ([item.block_tag || ""].concat(item.tags || [])).join(",").toLowerCase();
+          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.tags || []).join(" "))).toLowerCase();
+          const matchTag = currentTag === "Todas" || tagsStr.indexOf(currentTag.toLowerCase()) !== -1;
+          const matchCompany = !currentCompany || searchStr.indexOf(currentCompany.toLowerCase()) !== -1;
+          return matchTag && matchCompany;
+        });
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        archiveCount.textContent = total === 0
+          ? "Nenhuma notícia encontrada em todo o histórico."
+          : "Mostrando " + (start + 1) + "–" + (start + pageItems.length) + " de " + total + " notícia(s) (mais recentes primeiro)";
+
+        if (pageItems.length === 0) {
+          archiveCards.innerHTML =
+            '<div class="p-8 rounded-md border border-light-outline-variant bg-light-surface text-center">' +
+            '<p class="font-title text-title-sm text-light-on-surface">Nenhuma notícia encontrada para este filtro.</p>' +
+            '</div>';
         } else {
-          filterBar.classList.add("hidden");
+          archiveCards.innerHTML = pageItems.map(function (item) {
+            const badges = (item.tags || []).map(function (t) {
+              return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">' + escapeHtml(t) + '</span>';
+            }).join(" ");
+            return (
+              '<article class="p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors">' +
+                '<div class="flex items-center justify-between gap-3 flex-wrap">' +
+                  '<span class="font-label text-label-md text-light-on-surface-variant">' + escapeHtml(item.source_name) + ' • ' + escapeHtml(item.edition_date) + '</span>' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' + badges + '</div>' +
+                '</div>' +
+                '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">' +
+                  escapeHtml(item.title) + ' &rarr;' +
+                '</a>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(item.summary) + '</p>' +
+                '<p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">' +
+                  '<strong class="font-semibold text-light-primary">Por que importa:</strong> ' + escapeHtml(item.why_it_matters) +
+                '</p>' +
+              '</article>'
+            );
+          }).join("");
+        }
+
+        if (total > PAGE_SIZE) {
+          paginationEl.classList.remove("hidden");
+          prevBtn.disabled = currentPage <= 1;
+          nextBtn.disabled = currentPage >= totalPages;
+          pageIndicator.textContent = "Página " + currentPage + " de " + totalPages;
+        } else {
+          paginationEl.classList.add("hidden");
         }
       }
 
@@ -349,6 +472,7 @@
         btn.addEventListener("click", function () {
           const comp = btn.getAttribute("data-company");
           currentCompany = (currentCompany === comp) ? null : comp;
+          currentPage = 1;
           document.querySelectorAll(".company-pill").forEach(function (b) {
             const active = b.getAttribute("data-company") === currentCompany;
             if (b.getAttribute("data-spotlight") === "true") {
@@ -367,6 +491,7 @@
       document.querySelectorAll("#tag-menu .tag-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           currentTag = btn.getAttribute("data-tag");
+          currentPage = 1;
           document.querySelectorAll("#tag-menu .tag-btn").forEach(function (b) {
             const active = b === btn;
             b.setAttribute("aria-pressed", active ? "true" : "false");
@@ -380,9 +505,10 @@
         });
       });
 
-      document.getElementById("clear-filters").addEventListener("click", function () {
+      function resetAllFilters() {
         currentCompany = null;
         currentTag = "Todas";
+        currentPage = 1;
         document.querySelectorAll(".company-pill").forEach(function (b) {
           b.classList.remove("ring-2", "ring-light-secondary", "bg-light-primary-container", "text-light-on-primary-container", "border-light-primary");
         });
@@ -396,6 +522,21 @@
           b.classList.toggle("text-light-on-surface-variant", !active);
         });
         applyFilters();
+      }
+
+      document.getElementById("clear-filters").addEventListener("click", resetAllFilters);
+      document.getElementById("archive-reset-btn").addEventListener("click", resetAllFilters);
+      prevBtn.addEventListener("click", function () {
+        if (currentPage > 1) {
+          currentPage--;
+          applyFilters();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      nextBtn.addEventListener("click", function () {
+        currentPage++;
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       const form = document.getElementById("subscribe-form");
