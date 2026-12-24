@@ -11,7 +11,7 @@
   ],
   "edition_date": "2026-12-24",
   "language_mode": "pt-br",
-  "intro_note": "Esta edição destaca as principais novidades em infraestrutura de ML, incluindo a expansão de instâncias otimizadas e modelos de ponta em provedores de nuvem, além de atualizações importantes em ecossistemas de inferência e LLMs.",
+  "intro_note": "Esta edição destaca as mais recentes inovações em infraestrutura de ML, incluindo instâncias otimizadas da AWS com Graviton5 e novas atualizações de inferência para Model Serving.",
   "blocks": [
     {
       "id": "core_stack",
@@ -21,41 +21,28 @@
       "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
       "items": [
         {
-          "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/",
-          "source_name": "AWS What's New",
-          "why_it_matters": "Garante residência de dados na Europa para cargas de trabalho reguladas sem comprometer a capacidade de inferência.",
-          "summary": "A Anthropic disponibilizou os modelos Claude Fable 5.2 e Claude Mythos 5.2 no Amazon Bedrock com suporte a cross-Region inference na União Europeia. O recurso direciona requisições exclusivamente para regiões europeias, atendendo a requisitos rígidos de conformidade e soberania de dados.",
+          "title": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs",
+          "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
+          "source_name": "Databricks Blog",
+          "why_it_matters": "Reduz drasticamente os custos e a latência de Model Serving para aplicações corporativas em larga escala.",
+          "summary": "A Databricks liberou a API Decisions em GA, trazendo ganhos expressivos de performance e eficiência econômica para serviços de IA baseados em grandes modelos.",
           "tags": [
-            "AWS Bedrock",
+            "Databricks",
             "Model Serving",
-            "Compliance"
+            "Latency"
           ],
           "relevance_score": 9
         },
         {
-          "title": "Amazon EC2 G7 instances now available in additional Regions",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/",
+          "title": "Amazon EC2 M9gd instances are now available in Europe (Stockholm)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/",
           "source_name": "AWS What's New",
-          "why_it_matters": "Acelera dramaticamente a inferência de IA e tarefas gráficas pesadas em múltiplas regiões geográficas adicionais.",
-          "summary": "As instâncias Amazon EC2 G7, equipadas com GPUs NVIDIA RTX PRO 4500 Blackwell Server Edition, foram expandidas para novos data centers da AWS. Elas proporcionam saltos consideráveis de performance em inferência de modelos e renderização em tempo real.",
+          "why_it_matters": "Melhora a relação preço-performance e acelera workloads de Batch Inference que exigem armazenamento local de baixa latência.",
+          "summary": "A AWS anunciou a disponibilidade das instâncias EC2 M9gd equipadas com processadores Graviton5 na região da Suécia. Elas oferecem armazenamento NVMe integrado e entregam até 25% mais performance de computação em comparação à geração anterior.",
           "tags": [
-            "GPU",
-            "NVIDIA Blackwell",
-            "Inference"
-          ],
-          "relevance_score": 9
-        },
-        {
-          "title": "Amazon EC2 C9gd instances are now available in Europe (Stockholm)",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/",
-          "source_name": "AWS What's New",
-          "why_it_matters": "Oferece ganhos expressivos de performance e eficiência de custos para aplicações web e processamento de dados baseados em CPU.",
-          "summary": "A AWS lançou as instâncias Amazon EC2 C9gd na região de Estocolmo, impulsionadas pelos processadores AWS Graviton5. Elas entregam até 35% mais velocidade para aplicações web e machine learning, contando também com a tecnologia Nitro Isolation Engine para maior segurança.",
-          "tags": [
-            "AWS EC2",
-            "Graviton5",
-            "Hardware"
+            "AWS",
+            "Batch Inference",
+            "Graviton5"
           ],
           "relevance_score": 8
         }
@@ -69,54 +56,28 @@
       "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
       "items": [
         {
-          "title": "Inside the Together AI kernels team",
-          "url": "https://www.together.ai/blog/inside-the-together-ai-kernels-team",
-          "source_name": "Together AI Blog",
-          "why_it_matters": "Otimizações de kernel em baixo nível reduzem drasticamente a latência e aumentam o throughput em produção.",
-          "summary": "Um olhar detalhado sobre o trabalho da equipe de engenharia por trás do FlashAttention e ThunderKittens na Together AI. O artigo explora como o desenvolvimento de kernels customizados fecha a lacuna entre o hardware de GPU bruto e a eficiência em escala de produção.",
+          "title": "Fundraising Groq raises $650M to scale its AI inference cloud business June 22, 2026",
+          "url": "https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business",
+          "source_name": "Groq Blog",
+          "why_it_matters": "Injeta capital crítico para expansão global de datacenters focados em aceleradores LPU de baixa latência.",
+          "summary": "A Groq concluiu uma rodada de financiamento de US$ 650 milhões destinada a expandir sua nuvem de inferência de IA baseada em aceleradores de hardware dedicados.",
           "tags": [
-            "Kernels",
-            "FlashAttention",
-            "Performance"
+            "Groq",
+            "Infraestrutura",
+            "LPU"
           ],
           "relevance_score": 9
         },
         {
-          "title": "From better models to faster inference with Etched",
-          "url": "https://openai.com/index/faster-inference-with-etched",
-          "source_name": "OpenAI News",
-          "why_it_matters": "Acelera drasticamente a execução de modelos avançados em hardware especializado fora do ecossistema tradicional de GPUs.",
-          "summary": "A OpenAI colaborou com a Etched para acelerar a inferência de seus modelos em silício dedicado, construindo e otimizando um kernel Kimi-K3 em poucas horas. A iniciativa alcançou quase a totalidade da capacidade máxima de performance estimada para o chip.",
-          "tags": [
-            "Hardware",
-            "Inference",
-            "Optimization"
-          ],
-          "relevance_score": 9
-        },
-        {
-          "title": "Multi-cluster is where you start, not where you end up",
-          "url": "https://www.together.ai/blog/multi-cluster-fine-tuning",
-          "source_name": "Together AI Blog",
-          "why_it_matters": "Estabelece arquiteturas resilientes e portáveis para lidar com picos de demanda em cargas de fine-tuning distribuído.",
-          "summary": "A Together AI detalha a arquitetura de sua infraestrutura de fine-tuning baseada em múltiplos clusters desde o primeiro dia. O design utiliza um data plane portátil e clusters isolados por workload para escalar dinamicamente de acordo com a fila de tarefas.",
-          "tags": [
-            "Distributed Training",
-            "Fine-Tuning",
-            "Infrastructure"
-          ],
-          "relevance_score": 8
-        },
-        {
-          "title": "How Decagon shipped real-time voice AI on Modal",
-          "url": "https://modal.com/customers/decagon-case-study",
+          "title": "Runway chooses Modal to power real-time inference for Runway Characters",
+          "url": "https://modal.com/customers/runway-chooses-modal-to-power-real-time-inference-for-runway-characters",
           "source_name": "Modal Blog",
-          "why_it_matters": "Elimina gargalos de infraestrutura e latência em aplicações de IA conversacional em tempo real.",
-          "summary": "Este estudo de caso demonstra como a Decagon utilizou a infraestrutura serverless da Modal para colocar em produção capacidades de voz em tempo real. A arquitetura permitiu lidar com picos de requisições de forma elástica sem gerenciar instâncias de servidores.",
+          "why_it_matters": "Demonstra a viabilidade de servidores serverless para atender requisitos estritos de latência em Model Serving de vídeo em tempo real.",
+          "summary": "A Runway selecionou a infraestrutura da Modal para escalar a inferência em tempo real de seus modelos de personagens criativos. A parceria foca em lidar com picos de tráfego sem degradação de performance.",
           "tags": [
-            "Serverless",
-            "Voice AI",
-            "Model Serving"
+            "Modal",
+            "Model Serving",
+            "Serverless GPU"
           ],
           "relevance_score": 8
         }
@@ -131,5 +92,5 @@
       "items": []
     }
   ],
-  "generated_at": "2026-12-24T03:39:37.518169Z"
+  "generated_at": "2026-12-24T03:55:45.262813Z"
 }

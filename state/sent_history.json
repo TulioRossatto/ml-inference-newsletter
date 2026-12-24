@@ -304,6 +304,26 @@
       "url": "https://modal.com/customers/decagon-case-study",
       "edition_date": "2026-12-24",
       "recorded_at": "2026-12-24T03:39:39.078122+00:00"
+    },
+    "87966717d272e9e6c299e18215a6f736e01055b046e5ad30552730358097393a": {
+      "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:55:47.444367+00:00"
+    },
+    "faaee551eed15c842eb8b3211a31c39a12ada43c71c4d834a76fb4655d061b94": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:55:47.444367+00:00"
+    },
+    "c46abe65803d163438166e76a3cec2720632e9c596563e831085ac76f70aae59": {
+      "url": "https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:55:47.444367+00:00"
+    },
+    "90cab0d21cbd6fe8248a2a22788717b3fdedb4fce6ab2fa0a6f67b8c4d0a5b6b": {
+      "url": "https://modal.com/customers/runway-chooses-modal-to-power-real-time-inference-for-runway-characters",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:55:47.444367+00:00"
     }
   }
 }

@@ -66,94 +66,134 @@
 </head>
 <body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
 
-  <!-- 1. Top Company Bar -->
-  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-3 flex items-center gap-2 flex-wrap">
-      <span class="font-label text-label-sm text-light-on-surface-variant uppercase mr-1 whitespace-nowrap">Empresas:</span>
+  <!-- 1. Top Company Bar (Single-line Spotlight + Overflow Menu) -->
+  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface relative z-30">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 flex-nowrap">
+      <div class="flex items-center gap-2 flex-nowrap min-w-0">
+        <!-- Fixed Spotlight: AWS & Databricks -->
+        <button type="button" data-company="AWS" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>AWS</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-      <!-- Spotlight: AWS & Databricks -->
-      <button type="button" data-company="AWS" data-spotlight="true"
-        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
-        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
-        <span>AWS</span>
-        <span class="font-label text-label-sm opacity-80">Spotlight</span>
-      </button>
+        <button type="button" data-company="Databricks" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>Databricks</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-      <button type="button" data-company="Databricks" data-spotlight="true"
-        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
-        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
-        <span>Databricks</span>
-        <span class="font-label text-label-sm opacity-80">Spotlight</span>
-      </button>
+        <!-- Primary ecosystem chips on desktop (single line) -->
+        <span class="hidden lg:inline-block h-4 w-px bg-light-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
+        
+        <button type="button" data-company="Together AI"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Together AI</span>
+        </button>
+        
+        <button type="button" data-company="Fireworks AI"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Fireworks AI</span>
+        </button>
+        
+        <button type="button" data-company="Baseten"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Baseten</span>
+        </button>
+        
+        <button type="button" data-company="Modal"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Modal</span>
+        </button>
+        
+        <button type="button" data-company="Groq"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Groq</span>
+        </button>
+        
+      </div>
 
-      <span class="h-4 w-px bg-light-outline-variant mx-1 hidden sm:inline-block" aria-hidden="true"></span>
+      <!-- Overflow / Mobile Company Menu -->
+      <div class="relative shrink-0">
+        <button type="button" id="company-menu-btn" aria-expanded="false" aria-haspopup="true"
+          class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
+          <span id="company-menu-label" class="lg:hidden">Mais empresas</span>
+          <span id="company-menu-label-desktop" class="hidden lg:inline">Mais</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+        </button>
 
-      
-      <button type="button" data-company="Together AI"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Together AI</span>
-      </button>
-      
-      <button type="button" data-company="Fireworks AI"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Fireworks AI</span>
-      </button>
-      
-      <button type="button" data-company="Baseten"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Baseten</span>
-      </button>
-      
-      <button type="button" data-company="Modal"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Modal</span>
-      </button>
-      
-      <button type="button" data-company="Groq"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Groq</span>
-      </button>
-      
-      <button type="button" data-company="Anyscale"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Anyscale</span>
-      </button>
-      
-      <button type="button" data-company="PyTorch"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>PyTorch</span>
-      </button>
-      
-      <button type="button" data-company="Hugging Face"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Hugging Face</span>
-      </button>
-      
-      <button type="button" data-company="OpenAI"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>OpenAI</span>
-      </button>
-      
-      <button type="button" data-company="Anthropic"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Anthropic</span>
-      </button>
-      
-      <button type="button" data-company="vLLM"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>vLLM</span>
-      </button>
-      
-      <button type="button" data-company="SGLang"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>SGLang</span>
-      </button>
-      
-      <button type="button" data-company="Feast"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Feast</span>
-      </button>
-      
+        <div id="company-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md border border-light-outline-variant bg-light-surface shadow-lg py-1.5 z-40 max-h-80 overflow-y-auto">
+          
+          <button type="button" data-company="Together AI"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Together AI
+          </button>
+          
+          <button type="button" data-company="Fireworks AI"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Fireworks AI
+          </button>
+          
+          <button type="button" data-company="Baseten"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Baseten
+          </button>
+          
+          <button type="button" data-company="Modal"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Modal
+          </button>
+          
+          <button type="button" data-company="Groq"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Groq
+          </button>
+          
+          
+          <button type="button" data-company="Anyscale"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Anyscale
+          </button>
+          
+          <button type="button" data-company="PyTorch"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            PyTorch
+          </button>
+          
+          <button type="button" data-company="Hugging Face"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Hugging Face
+          </button>
+          
+          <button type="button" data-company="OpenAI"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            OpenAI
+          </button>
+          
+          <button type="button" data-company="Anthropic"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Anthropic
+          </button>
+          
+          <button type="button" data-company="vLLM"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            vLLM
+          </button>
+          
+          <button type="button" data-company="SGLang"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            SGLang
+          </button>
+          
+          <button type="button" data-company="Feast"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Feast
+          </button>
+          
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -296,7 +336,7 @@
             <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026-12-24</span>
           </div>
           
-          <p class="font-body text-body-md text-light-on-surface">Esta edição destaca as principais novidades em infraestrutura de ML, incluindo a expansão de instâncias otimizadas e modelos de ponta em provedores de nuvem, além de atualizações importantes em ecossistemas de inferência e LLMs.</p>
+          <p class="font-body text-body-md text-light-on-surface">Esta edição destaca as mais recentes inovações em infraestrutura de ML, incluindo instâncias otimizadas da AWS com Graviton5 e novas atualizações de inferência para Model Serving.</p>
           
         </div>
 
@@ -315,61 +355,41 @@
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
-              data-source="AWS What's New"
-              data-tags="Core Stack,AWS Bedrock,Model Serving,Compliance"
-              data-search="claude fable 5.2 and mythos 5.2 now available on amazon bedrock with eu cross-region inference aws what's new a anthropic disponibilizou os modelos claude fable 5.2 e claude mythos 5.2 no amazon bedrock com suporte a cross-region inference na união europeia. o recurso direciona requisições exclusivamente para regiões europeias, atendendo a requisitos rígidos de conformidade e soberania de dados. aws bedrock model serving compliance">
+              data-source="Databricks Blog"
+              data-tags="Core Stack,Databricks,Model Serving,Latency"
+              data-search="the databricks decisions api is now generally available: 28x faster and 10x cheaper than frontier llms databricks blog a databricks liberou a api decisions em ga, trazendo ganhos expressivos de performance e eficiência econômica para serviços de ia baseados em grandes modelos. databricks model serving latency">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
+                <span class="font-label text-label-sm text-light-secondary">Databricks Blog</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS Bedrock</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Databricks</span>
                 
               </div>
-              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference &rarr;
+              <a href="https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">A Anthropic disponibilizou os modelos Claude Fable 5.2 e Claude Mythos 5.2 no Amazon Bedrock com suporte a cross-Region inference na União Europeia. O recurso direciona requisições exclusivamente para regiões europeias, atendendo a requisitos rígidos de conformidade e soberania de dados.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A Databricks liberou a API Decisions em GA, trazendo ganhos expressivos de performance e eficiência econômica para serviços de IA baseados em grandes modelos.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Garante residência de dados na Europa para cargas de trabalho reguladas sem comprometer a capacidade de inferência.
+                <strong>Por que importa:</strong> Reduz drasticamente os custos e a latência de Model Serving para aplicações corporativas em larga escala.
               </p>
             </article>
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
               data-source="AWS What's New"
-              data-tags="Core Stack,GPU,NVIDIA Blackwell,Inference"
-              data-search="amazon ec2 g7 instances now available in additional regions aws what's new as instâncias amazon ec2 g7, equipadas com gpus nvidia rtx pro 4500 blackwell server edition, foram expandidas para novos data centers da aws. elas proporcionam saltos consideráveis de performance em inferência de modelos e renderização em tempo real. gpu nvidia blackwell inference">
+              data-tags="Core Stack,AWS,Batch Inference,Graviton5"
+              data-search="amazon ec2 m9gd instances are now available in europe (stockholm) aws what's new a aws anunciou a disponibilidade das instâncias ec2 m9gd equipadas com processadores graviton5 na região da suécia. elas oferecem armazenamento nvme integrado e entregam até 25% mais performance de computação em comparação à geração anterior. aws batch inference graviton5">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">GPU</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS</span>
                 
               </div>
-              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Amazon EC2 G7 instances now available in additional Regions &rarr;
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Amazon EC2 M9gd instances are now available in Europe (Stockholm) &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">As instâncias Amazon EC2 G7, equipadas com GPUs NVIDIA RTX PRO 4500 Blackwell Server Edition, foram expandidas para novos data centers da AWS. Elas proporcionam saltos consideráveis de performance em inferência de modelos e renderização em tempo real.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A AWS anunciou a disponibilidade das instâncias EC2 M9gd equipadas com processadores Graviton5 na região da Suécia. Elas oferecem armazenamento NVMe integrado e entregam até 25% mais performance de computação em comparação à geração anterior.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Acelera dramaticamente a inferência de IA e tarefas gráficas pesadas em múltiplas regiões geográficas adicionais.
-              </p>
-            </article>
-            
-            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
-              data-block="Core Stack"
-              data-source="AWS What's New"
-              data-tags="Core Stack,AWS EC2,Graviton5,Hardware"
-              data-search="amazon ec2 c9gd instances are now available in europe (stockholm) aws what's new a aws lançou as instâncias amazon ec2 c9gd na região de estocolmo, impulsionadas pelos processadores aws graviton5. elas entregam até 35% mais velocidade para aplicações web e machine learning, contando também com a tecnologia nitro isolation engine para maior segurança. aws ec2 graviton5 hardware">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
-                
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS EC2</span>
-                
-              </div>
-              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Amazon EC2 C9gd instances are now available in Europe (Stockholm) &rarr;
-              </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">A AWS lançou as instâncias Amazon EC2 C9gd na região de Estocolmo, impulsionadas pelos processadores AWS Graviton5. Elas entregam até 35% mais velocidade para aplicações web e machine learning, contando também com a tecnologia Nitro Isolation Engine para maior segurança.</p>
-              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Oferece ganhos expressivos de performance e eficiência de custos para aplicações web e processamento de dados baseados em CPU.
+                <strong>Por que importa:</strong> Melhora a relação preço-performance e acelera workloads de Batch Inference que exigem armazenamento local de baixa latência.
               </p>
             </article>
             
@@ -385,90 +405,30 @@
             
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
-              data-source="Together AI Blog"
-              data-tags="Ecossistema,Kernels,FlashAttention,Performance"
-              data-search="inside the together ai kernels team together ai blog um olhar detalhado sobre o trabalho da equipe de engenharia por trás do flashattention e thunderkittens na together ai. o artigo explora como o desenvolvimento de kernels customizados fecha a lacuna entre o hardware de gpu bruto e a eficiência em escala de produção. kernels flashattention performance">
+              data-source="Groq Blog"
+              data-tags="Ecossistema,Groq,Infraestrutura,LPU"
+              data-search="fundraising groq raises $650m to scale its ai inference cloud business june 22, 2026 groq blog a groq concluiu uma rodada de financiamento de us$ 650 milhões destinada a expandir sua nuvem de inferência de ia baseada em aceleradores de hardware dedicados. groq infraestrutura lpu">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Together AI Blog • 2026-12-24</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-24</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Kernels</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Groq</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">FlashAttention</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Infraestrutura</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Performance</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">LPU</span>
                     
                   </div>
                 </div>
-                <a href="https://www.together.ai/blog/inside-the-together-ai-kernels-team" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Inside the Together AI kernels team &rarr;
+                <a href="https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Fundraising Groq raises $650M to scale its AI inference cloud business June 22, 2026 &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">Um olhar detalhado sobre o trabalho da equipe de engenharia por trás do FlashAttention e ThunderKittens na Together AI. O artigo explora como o desenvolvimento de kernels customizados fecha a lacuna entre o hardware de GPU bruto e a eficiência em escala de produção.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Groq concluiu uma rodada de financiamento de US$ 650 milhões destinada a expandir sua nuvem de inferência de IA baseada em aceleradores de hardware dedicados.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Otimizações de kernel em baixo nível reduzem drasticamente a latência e aumentam o throughput em produção.
-                </p>
-              </div>
-            </article>
-            
-            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
-              data-block="Ecossistema"
-              data-source="OpenAI News"
-              data-tags="Ecossistema,Hardware,Inference,Optimization"
-              data-search="from better models to faster inference with etched openai news a openai colaborou com a etched para acelerar a inferência de seus modelos em silício dedicado, construindo e otimizando um kernel kimi-k3 em poucas horas. a iniciativa alcançou quase a totalidade da capacidade máxima de performance estimada para o chip. hardware inference optimization">
-              <header class="flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">OpenAI News • 2026-12-24</span>
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Hardware</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Optimization</span>
-                    
-                  </div>
-                </div>
-                <a href="https://openai.com/index/faster-inference-with-etched" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  From better models to faster inference with Etched &rarr;
-                </a>
-              </header>
-              <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A OpenAI colaborou com a Etched para acelerar a inferência de seus modelos em silício dedicado, construindo e otimizando um kernel Kimi-K3 em poucas horas. A iniciativa alcançou quase a totalidade da capacidade máxima de performance estimada para o chip.</p>
-                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Acelera drasticamente a execução de modelos avançados em hardware especializado fora do ecossistema tradicional de GPUs.
-                </p>
-              </div>
-            </article>
-            
-            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
-              data-block="Ecossistema"
-              data-source="Together AI Blog"
-              data-tags="Ecossistema,Distributed Training,Fine-Tuning,Infrastructure"
-              data-search="multi-cluster is where you start, not where you end up together ai blog a together ai detalha a arquitetura de sua infraestrutura de fine-tuning baseada em múltiplos clusters desde o primeiro dia. o design utiliza um data plane portátil e clusters isolados por workload para escalar dinamicamente de acordo com a fila de tarefas. distributed training fine-tuning infrastructure">
-              <header class="flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Together AI Blog • 2026-12-24</span>
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Distributed Training</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Fine-Tuning</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Infrastructure</span>
-                    
-                  </div>
-                </div>
-                <a href="https://www.together.ai/blog/multi-cluster-fine-tuning" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Multi-cluster is where you start, not where you end up &rarr;
-                </a>
-              </header>
-              <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Together AI detalha a arquitetura de sua infraestrutura de fine-tuning baseada em múltiplos clusters desde o primeiro dia. O design utiliza um data plane portátil e clusters isolados por workload para escalar dinamicamente de acordo com a fila de tarefas.</p>
-                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Estabelece arquiteturas resilientes e portáveis para lidar com picos de demanda em cargas de fine-tuning distribuído.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Injeta capital crítico para expansão global de datacenters focados em aceleradores LPU de baixa latência.
                 </p>
               </div>
             </article>
@@ -476,29 +436,29 @@
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
               data-source="Modal Blog"
-              data-tags="Ecossistema,Serverless,Voice AI,Model Serving"
-              data-search="how decagon shipped real-time voice ai on modal modal blog este estudo de caso demonstra como a decagon utilizou a infraestrutura serverless da modal para colocar em produção capacidades de voz em tempo real. a arquitetura permitiu lidar com picos de requisições de forma elástica sem gerenciar instâncias de servidores. serverless voice ai model serving">
+              data-tags="Ecossistema,Modal,Model Serving,Serverless GPU"
+              data-search="runway chooses modal to power real-time inference for runway characters modal blog a runway selecionou a infraestrutura da modal para escalar a inferência em tempo real de seus modelos de personagens criativos. a parceria foca em lidar com picos de tráfego sem degradação de performance. modal model serving serverless gpu">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
                   <span class="font-label text-label-md text-light-on-surface-variant">Modal Blog • 2026-12-24</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Serverless</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Voice AI</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Modal</span>
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Serving</span>
                     
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Serverless GPU</span>
+                    
                   </div>
                 </div>
-                <a href="https://modal.com/customers/decagon-case-study" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  How Decagon shipped real-time voice AI on Modal &rarr;
+                <a href="https://modal.com/customers/runway-chooses-modal-to-power-real-time-inference-for-runway-characters" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Runway chooses Modal to power real-time inference for Runway Characters &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">Este estudo de caso demonstra como a Decagon utilizou a infraestrutura serverless da Modal para colocar em produção capacidades de voz em tempo real. A arquitetura permitiu lidar com picos de requisições de forma elástica sem gerenciar instâncias de servidores.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Runway selecionou a infraestrutura da Modal para escalar a inferência em tempo real de seus modelos de personagens criativos. A parceria foca em lidar com picos de tráfego sem degradação de performance.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Elimina gargalos de infraestrutura e latência em aplicações de IA conversacional em tempo real.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Demonstra a viabilidade de servidores serverless para atender requisitos estritos de latência em Model Serving de vídeo em tempo real.
                 </p>
               </div>
             </article>
@@ -743,11 +703,31 @@
         }
       }
 
+      const companyMenuBtn = document.getElementById("company-menu-btn");
+      const companyDropdown = document.getElementById("company-dropdown");
+      if (companyMenuBtn && companyDropdown) {
+        companyMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isHidden = companyDropdown.classList.toggle("hidden");
+          companyMenuBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        });
+        document.addEventListener("click", function (e) {
+          if (!companyDropdown.contains(e.target) && !companyMenuBtn.contains(e.target)) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
       document.querySelectorAll(".company-pill").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const comp = btn.getAttribute("data-company");
           currentCompany = (currentCompany === comp) ? null : comp;
           currentPage = 1;
+          if (companyDropdown) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
           document.querySelectorAll(".company-pill").forEach(function (b) {
             const active = b.getAttribute("data-company") === currentCompany;
             if (b.getAttribute("data-spotlight") === "true") {
