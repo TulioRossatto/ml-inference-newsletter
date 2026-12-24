@@ -106,11 +106,12 @@ def _cmd_run(args: argparse.Namespace) -> int:
     email_html = artifacts["email_html"].read_text(encoding="utf-8")
     subject = f"{edition.title} — {edition.edition_date}"
     subscribers = load_subscribers(source_mode=settings.subscriber_source)
+    unsubscribe_base_url = settings.api_base_url or settings.portal_base_url
     send_newsletter_email(
         subject=subject,
         html_body=email_html,
         subscribers=subscribers,
-        portal_base_url=settings.portal_base_url,
+        portal_base_url=unsubscribe_base_url,
     )
     history.mark_sent(edition.all_urls, edition.edition_date)
     logger.info("Edition published and recorded in %s.", settings.state_file)
@@ -132,11 +133,12 @@ def _cmd_publish(args: argparse.Namespace) -> int:
         return 0
 
     subscribers = load_subscribers(source_mode=settings.subscriber_source)
+    unsubscribe_base_url = settings.api_base_url or settings.portal_base_url
     send_newsletter_email(
         subject=subject,
         html_body=email_html,
         subscribers=subscribers,
-        portal_base_url=settings.portal_base_url,
+        portal_base_url=unsubscribe_base_url,
     )
     history = SentHistoryStore(settings.state_file)
     history.mark_sent(edition.all_urls, edition.edition_date)
