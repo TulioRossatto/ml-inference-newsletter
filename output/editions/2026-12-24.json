@@ -1,0 +1,136 @@
+{
+  "theme_id": "ml-inference",
+  "brand_tag": "ML EM FOCO",
+  "title": "Machine Learning em Foco",
+  "subtitle": "Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.",
+  "disciplines": [
+    "Core Stack",
+    "Inferência",
+    "Feature Store",
+    "Treinamento"
+  ],
+  "edition_date": "2026-12-24",
+  "language_mode": "pt-br",
+  "intro_note": "Esta edição traz os principais lançamentos e atualizações de engenharia em ML, destacando inovações em infraestrutura em nuvem, ferramentas open-source e ecossistemas de inferência. Engenheiros encontrarão novidades cruciais sobre otimização de modelos e escalabilidade.",
+  "blocks": [
+    {
+      "id": "core_stack",
+      "title": "Core Stack em Destaque • AWS & Databricks",
+      "description": "Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.",
+      "featured": true,
+      "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
+      "items": [
+        {
+          "title": "Amazon EC2 C9g instances are now available in additional regions",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Aumenta drasticamente a performance de computação e Machine Learning com menor latência e melhor custo-benefício para workloads em nuvem.",
+          "summary": "A Amazon lançou as instâncias EC2 C9g baseadas nos novos processadores AWS Graviton5 em novas regiões. Elas entregam até 35% mais velocidade em Machine Learning e incorporam o Nitro Isolation Engine.",
+          "tags": [
+            "AWS",
+            "Graviton5",
+            "Machine Learning"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
+          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Elimina adivinhações no Model Serving, permitindo atingir SLAs precisos de TTFT e TPOT durante o planejamento de capacidade.",
+          "summary": "Recomendações de inferência do SageMaker AI passaram a suportar alvos numéricos de performance. Os usuários podem definir exatas metas de latência, throughput ou custo para obter recomendações prontas para produção.",
+          "tags": [
+            "Model Serving",
+            "Latency",
+            "Throughput"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Otimiza a alocação de GPUs reservadas em grandes organizações, permitindo maior eficiência de custos em treinamento distribuído.",
+          "summary": "Os Planos de Treinamento Flexíveis do Amazon SageMaker AI agora integram-se ao AWS RAM para compartilhamento cross-account. Times podem rodar workloads usando capacidade de GPU reservada centralmente sem precisar comprar novas frotas.",
+          "tags": [
+            "SageMaker",
+            "Distributed Training",
+            "AWS RAM"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Ecossistema & Disciplinas",
+      "description": "Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.",
+      "featured": false,
+      "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
+      "items": [
+        {
+          "title": "PyTorch 2.16 Release Blog",
+          "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+          "source_name": "PyTorch Blog",
+          "why_it_matters": "Introduz novos backends de transporte essenciais para otimizar o treinamento distribuído de foundation models.",
+          "summary": "O PyTorch 2.16 foi oficialmente lançado com suporte nativo ao Mooncake em `torch.distributed._transport`. O novo backend melhora a conectividade em clusters de treinamento distribuído.",
+          "tags": [
+            "PyTorch",
+            "Distributed Training",
+            "Mooncake"
+          ],
+          "relevance_score": 10
+        },
+        {
+          "title": "Inference A/B test models in production Shadow traffic proves a candidate is operationally sound. It can't tell you if users like it better. Run the split at the endpoint instead of in your app code.",
+          "url": "https://www.together.ai/blog/a-b-test-models-in-production",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Melhora a confiabilidade de testes A/B de LLMs diretamente no Model Serving, desacoplando a lógica da aplicação.",
+          "summary": "A Together AI publicou diretrizes sobre como rodar testes A/B e shadow traffic diretamente no nível do endpoint de inferência. Isso garante maior segurança na avaliação de candidatos a modelos em produção.",
+          "tags": [
+            "Together AI",
+            "Model Serving",
+            "A/B Testing"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "Fundraising Groq raises $1 billion to build the world's leading AI inference cloud August 17, 2026",
+          "url": "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
+          "source_name": "Groq Blog",
+          "why_it_matters": "Expande a disponibilidade de hardware LPU e infraestrutura dedicada para inferência de baixíssima latência em larga escala.",
+          "summary": "A Groq garantiu uma rodada de financiamento massiva para expandir sua nuvem de inferência baseada em LPU. Os recursos serão direcionados para escalar capacidade global de processamento de IA.",
+          "tags": [
+            "Groq",
+            "Hardware",
+            "Inference"
+          ],
+          "relevance_score": 7
+        }
+      ]
+    },
+    {
+      "id": "opensource",
+      "title": "Engines & Ferramentas Open-Source",
+      "description": "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.",
+      "featured": false,
+      "empty_message": "Nenhuma release open-source de destaque esta semana.",
+      "items": [
+        {
+          "title": "SGLang Releases: v1.0.1",
+          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+          "source_name": "SGLang Releases",
+          "why_it_matters": "Atualiza o ecossistema open-source com suporte a novos LLMs e VLMs avançados, aprimorando o motor de inferência.",
+          "summary": "A versão v1.0.1 do SGLang traz centenas de melhorias e suporte oficial a novos modelos de ponta como Qwen4-35B-A3B e Mistral-Large-4. O framework consolida otimizações de KV Cache e execução paralela.",
+          "tags": [
+            "SGLang",
+            "LLM",
+            "Model Serving"
+          ],
+          "relevance_score": 9
+        }
+      ]
+    }
+  ],
+  "generated_at": "2026-12-24T03:08:56.176973Z"
+}

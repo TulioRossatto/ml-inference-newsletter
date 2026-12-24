@@ -209,6 +209,41 @@
       "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8",
       "edition_date": "2026-12-21",
       "recorded_at": "2026-12-21T17:58:34.515727+00:00"
+    },
+    "6fd4d700007ce0784394f137a14220b14e3bf822a07adc283886b43c7a5ed965": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:08:58.006378+00:00"
+    },
+    "66fb6d5229406270ac698f41fe2c769164cefe2e00cc4513a5f6e72dce660e4e": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:08:58.006378+00:00"
+    },
+    "6b538885d3ab8ba82e5e2bf6e84cf90a0eb1b631e9953f7c7637f543d4c2711f": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:08:58.006378+00:00"
+    },
+    "6bc4813038f880de872bd2dd095f77e59ec8fb38c7382904129118f2e8c66b5a": {
+      "url": "https://pytorch.org/blog/pytorch-2-16-release-blog",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:08:58.006378+00:00"
+    },
+    "f4ddb8c16d2822b38be6dc6be73baf36ae1aa5fa5c3aafcecc3a928e507ba1c2": {
+      "url": "https://www.together.ai/blog/a-b-test-models-in-production",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:08:58.006378+00:00"
+    },
+    "c02f2ac04f9320df10291dec488d2992fe7b8d454a2a9e889b86b5b5d742d20c": {
+      "url": "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:08:58.006378+00:00"
+    },
+    "3badbff6e03e6e90b8f27012f186cd1a9b76acedc6286db3a6a9d27b8baec10c": {
+      "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:08:58.006378+00:00"
     }
   }
 }
