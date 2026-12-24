@@ -412,7 +412,7 @@
           subMsg.style.color = "#475569";
           subMsg.textContent = "Enviando...";
           try {
-            const res = await fetch("/api/subscribe", {
+            const res = await fetch("{{ api_base_url.rstrip('/') }}/api/subscribe", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({

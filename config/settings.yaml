@@ -16,4 +16,5 @@ output_dir: output
 
 # Web portal & subscribers (env | firestore)
 portal_base_url: "https://ml.otuliao.com.br"
+api_base_url: "https://ml-em-foco-api-v2bdbxi5vq-rj.a.run.app"
 subscriber_source: env

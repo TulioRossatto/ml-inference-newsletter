@@ -4,6 +4,7 @@ import json
 import logging
 import os
 import re
+import time
 from datetime import date
 from typing import Any
 
@@ -194,21 +195,35 @@ def _call_llm(
     prompt: str, provider: str, model: str, api_key: str
 ) -> tuple[dict[str, Any], dict[str, int]]:
     provider_norm = provider.lower().strip()
+    fallback_models = [model]
+    if provider_norm == "gemini":
+        for candidate in ("gemini-3.5-flash", "gemini-3.8-flash"):
+            if candidate not in fallback_models:
+                fallback_models.append(candidate)
+
     last_err: Exception | None = None
-    for attempt in range(2):
-        if provider_norm == "gemini":
-            raw, usage = _call_gemini(prompt, model, api_key)
-        elif provider_norm == "openai":
-            raw, usage = _call_openai(prompt, model, api_key)
-        elif provider_norm == "anthropic":
-            raw, usage = _call_anthropic(prompt, model, api_key)
-        else:
-            raise ValueError(f"Unsupported LLM_PROVIDER: {provider}")
+    for attempt in range(3):
+        active_model = fallback_models[min(attempt, len(fallback_models) - 1)]
         try:
+            if provider_norm == "gemini":
+                raw, usage = _call_gemini(prompt, active_model, api_key)
+            elif provider_norm == "openai":
+                raw, usage = _call_openai(prompt, active_model, api_key)
+            elif provider_norm == "anthropic":
+                raw, usage = _call_anthropic(prompt, active_model, api_key)
+            else:
+                raise ValueError(f"Unsupported LLM_PROVIDER: {provider}")
             return _extract_json_payload(raw), usage
-        except json.JSONDecodeError as exc:
+        except (json.JSONDecodeError, httpx.HTTPError, Exception) as exc:  # noqa: BLE001
             last_err = exc
-            logger.warning("LLM returned malformed JSON (attempt %d/2): %s", attempt + 1, exc)
+            logger.warning(
+                "LLM call failed with %s (attempt %d/3): %s",
+                active_model,
+                attempt + 1,
+                exc,
+            )
+            if attempt < 2:
+                time.sleep(5 * (attempt + 1))
     assert last_err is not None
     raise last_err
 

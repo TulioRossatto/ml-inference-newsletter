@@ -29,6 +29,7 @@ def render_web_edition_html(
     templates_dir: Path | str = "templates",
     editions_meta: list[dict[str, str]] | None = None,
     is_index: bool = False,
+    api_base_url: str = "",
 ) -> str:
     """Render the standalone static web edition HTML."""
     env = _get_env(templates_dir)
@@ -37,6 +38,7 @@ def render_web_edition_html(
         edition=edition,
         editions_meta=editions_meta or [],
         is_index=is_index,
+        api_base_url=api_base_url,
     )
 
 

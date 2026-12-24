@@ -19,6 +19,7 @@ class GlobalSettings(BaseModel):
     state_file: str = "state/sent_history.json"
     output_dir: str = "output"
     portal_base_url: str = "https://ml.otuliao.com.br"
+    api_base_url: str = ""
     subscriber_source: Literal["env", "firestore"] = "env"
 
 

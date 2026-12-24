@@ -26,3 +26,9 @@ variable "api_image" {
   type        = string
   default     = ""
 }
+
+variable "enable_load_balancer" {
+  description = "Set true only if using Cloud Load Balancer instead of GitHub Pages (~$18/mo fixed)"
+  type        = bool
+  default     = false
+}

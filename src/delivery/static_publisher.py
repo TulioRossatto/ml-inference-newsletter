@@ -15,6 +15,7 @@ def publish_static_edition(
     output_dir: Path | str = "output",
     templates_dir: Path | str = "templates",
     report: CollectionReport | None = None,
+    api_base_url: str = "",
 ) -> dict[str, Path]:
     """Write static web HTML, email HTML, JSON snapshot, PR markdown, and update index.html."""
     out_root = Path(output_dir)
@@ -49,6 +50,7 @@ def publish_static_edition(
             templates_dir=templates_dir,
             editions_meta=editions_meta,
             is_index=False,
+            api_base_url=api_base_url,
         ),
         encoding="utf-8",
     )
@@ -72,6 +74,7 @@ def publish_static_edition(
             templates_dir=templates_dir,
             editions_meta=editions_meta,
             is_index=True,
+            api_base_url=api_base_url,
         ),
         encoding="utf-8",
     )

@@ -1,6 +1,6 @@
 output "load_balancer_ip" {
-  description = "Point DNS A record for ml.otuliao.com.br to this IP"
-  value       = google_compute_global_address.portal_ip.address
+  description = "Point DNS A record for ml.otuliao.com.br to this IP (only if enable_load_balancer=true)"
+  value       = var.enable_load_balancer ? google_compute_global_address.portal_ip[0].address : "disabled (using GitHub Pages)"
 }
 
 output "static_bucket_name" {

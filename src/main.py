@@ -79,6 +79,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         edition=edition,
         output_dir=settings.output_dir,
         report=report,
+        api_base_url=settings.api_base_url,
     )
 
     logger.info(
