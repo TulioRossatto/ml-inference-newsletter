@@ -8,6 +8,7 @@ import uuid
 from datetime import UTC, datetime
 from typing import Protocol
 
+from cryptography.fernet import Fernet
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
@@ -46,8 +47,16 @@ class FirestoreSubscriberRepository:
     def __init__(self, collection_name: str = "subscribers") -> None:
         from google.cloud import firestore
 
+        key = os.getenv("EMAIL_ENCRYPTION_KEY", "").strip()
+        if not key:
+            raise RuntimeError("EMAIL_ENCRYPTION_KEY must be set to encrypt subscriber emails.")
+        self._fernet = Fernet(key.encode("utf-8"))
+        self._firestore_mod = firestore
         self._client = firestore.Client()
         self._collection = self._client.collection(collection_name)
+
+    def _encrypt_email(self, email_norm: str) -> str:
+        return self._fernet.encrypt(email_norm.encode("utf-8")).decode("utf-8")
 
     @staticmethod
     def _doc_id(email_norm: str) -> str:
@@ -65,6 +74,8 @@ class FirestoreSubscriberRepository:
                 return "exists"
             doc_ref.update(
                 {
+                    "email_enc": self._encrypt_email(email_norm),
+                    "email": self._firestore_mod.DELETE_FIELD,
                     "status": "active",
                     "updated_at": now,
                     "unsubscribe_token": data.get("unsubscribe_token") or uuid.uuid4().hex,
@@ -74,7 +85,7 @@ class FirestoreSubscriberRepository:
 
         doc_ref.set(
             {
-                "email": email_norm,
+                "email_enc": self._encrypt_email(email_norm),
                 "status": "active",
                 "unsubscribe_token": uuid.uuid4().hex,
                 "created_at": now,

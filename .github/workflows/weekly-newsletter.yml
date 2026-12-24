@@ -89,6 +89,7 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           SUBSCRIBER_SOURCE: ${{ vars.SUBSCRIBER_SOURCE || 'env' }}
+          EMAIL_ENCRYPTION_KEY: ${{ secrets.EMAIL_ENCRYPTION_KEY }}
         run: python -m src.main run ${{ steps.flags.outputs.cli_args }}
 
       - name: Upload edition HTML artifact

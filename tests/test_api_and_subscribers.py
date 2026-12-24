@@ -89,3 +89,19 @@ def test_web_templates_include_subscribe_form() -> None:
     edition_tpl = Path("templates/web_edition.html.j2").read_text(encoding="utf-8")
     assert "/api/subscribe" in index_tpl
     assert "/api/subscribe" in edition_tpl
+    assert "portal-search-input" in edition_tpl
+
+
+def test_fernet_email_encryption_roundtrip(monkeypatch) -> None:
+    from cryptography.fernet import Fernet
+
+    from src.delivery.subscriber_store import _decrypt_email, _get_fernet
+
+    key = Fernet.generate_key().decode("utf-8")
+    monkeypatch.setenv("EMAIL_ENCRYPTION_KEY", key)
+    fernet = _get_fernet()
+    assert fernet is not None
+
+    encrypted = fernet.encrypt(b"cliente@empresa.com").decode("utf-8")
+    assert "cliente@empresa.com" not in encrypted
+    assert _decrypt_email({"email_enc": encrypted}, fernet) == "cliente@empresa.com"

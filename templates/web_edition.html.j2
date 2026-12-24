@@ -169,6 +169,10 @@
           </button>
         </div>
         <p id="sub-msg" class="font-body text-body-sm hidden"></p>
+        <p class="font-body text-[12px] text-light-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">lock</span>
+          <span>{{ 'Seu e-mail é armazenado criptografado • Cancele quando quiser.' if edition.language_mode == 'pt-br' else 'Your email is stored encrypted • Unsubscribe anytime.' }}</span>
+        </p>
       </form>
     </div>
   </header>
@@ -201,6 +205,19 @@
 
       <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
       <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
+
+        <!-- Open Keyword Search Bar (Desktop: top of feed | Mobile: above feed) -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="portal-search-input" type="search"
+            placeholder="{{ 'Buscar notícias, modelos ou empresas...' if edition.language_mode == 'pt-br' else 'Search news, models, or companies...' }}"
+            aria-label="{{ 'Buscar notícias' if edition.language_mode == 'pt-br' else 'Search news' }}"
+            class="w-full pl-10 pr-20 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+          <button type="button" id="portal-search-clear" class="hidden absolute right-10 text-light-on-surface-variant hover:text-light-on-surface p-1 cursor-pointer" aria-label="Limpar busca">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant absolute right-3 pointer-events-none">/</kbd>
+        </div>
 
         <!-- Cross-Edition Filtered Results (10 per page, newest first) -->
         <div id="archive-results" class="hidden flex flex-col gap-4">
@@ -360,6 +377,7 @@
     (function () {
       let currentTag = "Todas";
       let currentCompany = null;
+      let currentSearch = "";
 
       const PAGE_SIZE = 10;
       const ARCHIVE_URL = "{{ 'editions/archive.json' if is_index else 'archive.json' }}";
@@ -412,8 +430,11 @@
         return archiveCache;
       }
 
+      const searchInput = document.getElementById("portal-search-input");
+      const searchClearBtn = document.getElementById("portal-search-clear");
+
       async function applyFilters() {
-        const hasFilter = currentTag !== "Todas" || currentCompany !== null;
+        const hasFilter = currentTag !== "Todas" || currentCompany !== null || currentSearch !== "";
 
         if (!hasFilter) {
           defaultView.classList.remove("hidden");
@@ -429,6 +450,7 @@
         const parts = [];
         if (currentCompany) parts.push(currentCompany);
         if (currentTag !== "Todas") parts.push(currentTag);
+        if (currentSearch) parts.push('"' + currentSearch + '"');
         const label = parts.join(" • ");
         filterLabel.textContent = label + " (limpar)";
         archiveHeading.textContent = "Todas as edições • " + label;
@@ -444,7 +466,7 @@
         const allItems = await loadArchiveItems();
         const filtered = allItems.filter(function (item) {
           const tagsStr = ([item.block_tag || ""].concat(item.tags || [])).join(",").toLowerCase();
-          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.tags || []).join(" "))).toLowerCase();
+          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.why_it_matters || "") + " " + (item.tags || []).join(" "))).toLowerCase();
           const combined = tagsStr + " " + searchStr;
           const tagKey = currentTag.toLowerCase();
           const aliases = TAG_ALIASES[tagKey] || [tagKey];
@@ -452,7 +474,8 @@
             return combined.indexOf(kw) !== -1;
           });
           const matchCompany = !currentCompany || searchStr.indexOf(currentCompany.toLowerCase()) !== -1;
-          return matchTag && matchCompany;
+          const matchSearch = !currentSearch || combined.indexOf(currentSearch.toLowerCase()) !== -1;
+          return matchTag && matchCompany && matchSearch;
         });
 
         const total = filtered.length;
@@ -560,10 +583,40 @@
         });
       });
 
+      if (searchInput) {
+        let debounceTimer = null;
+        searchInput.addEventListener("input", function () {
+          currentSearch = searchInput.value.trim();
+          currentPage = 1;
+          if (searchClearBtn) searchClearBtn.classList.toggle("hidden", currentSearch === "");
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(applyFilters, 180);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+      }
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener("click", function () {
+          searchInput.value = "";
+          currentSearch = "";
+          currentPage = 1;
+          searchClearBtn.classList.add("hidden");
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
       function resetAllFilters() {
         currentCompany = null;
         currentTag = "Todas";
+        currentSearch = "";
         currentPage = 1;
+        if (searchInput) searchInput.value = "";
+        if (searchClearBtn) searchClearBtn.classList.add("hidden");
         document.querySelectorAll(".company-pill").forEach(function (b) {
           b.classList.remove("ring-2", "ring-light-secondary", "bg-light-primary-container", "text-light-on-primary-container", "border-light-primary");
         });

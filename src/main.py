@@ -11,7 +11,7 @@ from src.collectors import collect_all_sources
 from src.config_loader import load_settings, load_theme
 from src.delivery.email_sender import send_newsletter_email
 from src.delivery.static_publisher import publish_static_edition
-from src.delivery.subscriber_store import load_subscribers
+from src.delivery.subscriber_store import list_all_subscribers, load_subscribers
 from src.models import NewsletterEdition
 from src.pipeline.curator import curate_edition
 from src.pipeline.deduplicator import SentHistoryStore, deduplicate_items
@@ -144,6 +144,14 @@ def _cmd_publish(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_list_subscribers(args: argparse.Namespace) -> int:
+    rows = list_all_subscribers(collection_name=args.collection)
+    print(f"Total subscribers: {len(rows)}")
+    for row in rows:
+        print(f"- {row['email']} | status={row['status']} | source={row['source']}")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Modular Weekly Newsletter CLI")
     parser.add_argument("--settings", default="config/settings.yaml", help="Path to settings.yaml")
@@ -175,6 +183,12 @@ def build_parser() -> argparse.ArgumentParser:
     pub_p.add_argument("--edition-json", required=True, help="Path to output/editions/<date>.json")
     pub_p.add_argument("--dry-run", action="store_true", help="Validate without sending email")
     pub_p.set_defaults(func=_cmd_publish)
+
+    sub_p = subparsers.add_parser(
+        "list-subscribers", help="Decrypt and list subscribers from Firestore"
+    )
+    sub_p.add_argument("--collection", default="subscribers", help="Firestore collection name")
+    sub_p.set_defaults(func=_cmd_list_subscribers)
 
     return parser
 
