@@ -269,6 +269,41 @@
       "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models",
       "edition_date": "2026-12-24",
       "recorded_at": "2026-12-24T03:28:36.489115+00:00"
+    },
+    "8602be9876a861bd60b63d5dc550dc402fe136e25bffdd61ab95c48a7f811688": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:39:39.078122+00:00"
+    },
+    "7cb53ece2b603e36cfd9e75383bf7a5c74f20a3d105e507d0366f61fd013ffcb": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:39:39.078122+00:00"
+    },
+    "d97b75bed4f73166e8647d9ca630e9c8d04c4d20974f6ab6e42334315ca4c50b": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:39:39.078122+00:00"
+    },
+    "61d9e4b0f1259a055ae20840d4371766fae2d896b7236d8bc2a77bd6c6da4fd5": {
+      "url": "https://www.together.ai/blog/inside-the-together-ai-kernels-team",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:39:39.078122+00:00"
+    },
+    "30bc467cf00aa22895aa281c0ff961cff00c559abb4cd26957464d22fe0b9183": {
+      "url": "https://openai.com/index/faster-inference-with-etched",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:39:39.078122+00:00"
+    },
+    "2a5db315a1e1afd92098fd2063f1add50d892b99a265a6d89f7dad30862c4e7f": {
+      "url": "https://www.together.ai/blog/multi-cluster-fine-tuning",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:39:39.078122+00:00"
+    },
+    "5c801e5f2b305bb6e9135413c2aa15548a41a2b7004a4aa9179080984fa32429": {
+      "url": "https://modal.com/customers/decagon-case-study",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:39:39.078122+00:00"
     }
   }
 }

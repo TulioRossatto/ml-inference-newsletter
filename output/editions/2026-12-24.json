@@ -11,7 +11,7 @@
   ],
   "edition_date": "2026-12-24",
   "language_mode": "pt-br",
-  "intro_note": "Esta edição destaca as mais recentes atualizações de infraestrutura em nuvem, novos lançamentos de modelos na AWS e avanços significativos em plataformas de inferência e otimização de workloads de IA no ecossistema de engenharia.",
+  "intro_note": "Esta edição destaca as principais novidades em infraestrutura de ML, incluindo a expansão de instâncias otimizadas e modelos de ponta em provedores de nuvem, além de atualizações importantes em ecossistemas de inferência e LLMs.",
   "blocks": [
     {
       "id": "core_stack",
@@ -21,28 +21,41 @@
       "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
       "items": [
         {
-          "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
-          "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
-          "source_name": "AWS Machine Learning Blog",
-          "why_it_matters": "Permite otimizar agentes de IA diretamente com dados de produção e reinforcement learning sem depender de rotulagem humana.",
-          "summary": "A Zuora migrou seu agente de triagem de incidentes para o modelo open-weight Qwen3.6-27B utilizando rastreamentos de produção. Com o Amazon Bedrock AgentCore e Amazon SageMaker AI, a recall em incidentes P2 saltou de 45.3% para 93.3% em tráfego de sombra.",
+          "title": "Claude Fable 5.2 and Mythos 5.2 now available on Amazon Bedrock with EU cross-Region inference",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-fable-mythos-bedrock-eu/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Garante residência de dados na Europa para cargas de trabalho reguladas sem comprometer a capacidade de inferência.",
+          "summary": "A Anthropic disponibilizou os modelos Claude Fable 5.2 e Claude Mythos 5.2 no Amazon Bedrock com suporte a cross-Region inference na União Europeia. O recurso direciona requisições exclusivamente para regiões europeias, atendendo a requisitos rígidos de conformidade e soberania de dados.",
           "tags": [
-            "Amazon Bedrock",
-            "Amazon SageMaker AI",
-            "Reinforcement Learning"
+            "AWS Bedrock",
+            "Model Serving",
+            "Compliance"
           ],
           "relevance_score": 9
         },
         {
-          "title": "Cyber security LLM training and long-context inference at TrendAI",
-          "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
-          "source_name": "AWS Machine Learning Blog",
-          "why_it_matters": "Reduz drasticamente a latência de inferência de contexto longo em LLMs de cibersegurança mantendo alta acurácia.",
-          "summary": "A TrendAI e a equipe da AWS melhoraram a qualidade de raciocínio e a eficiência de inferência de contexto longo para um LLM de segurança cibernética. A otimização reduziu a latência P95 na região us-east-1 de 214 segundos para 25 segundos.",
+          "title": "Amazon EC2 G7 instances now available in additional Regions",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-additional-regions/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Acelera dramaticamente a inferência de IA e tarefas gráficas pesadas em múltiplas regiões geográficas adicionais.",
+          "summary": "As instâncias Amazon EC2 G7, equipadas com GPUs NVIDIA RTX PRO 4500 Blackwell Server Edition, foram expandidas para novos data centers da AWS. Elas proporcionam saltos consideráveis de performance em inferência de modelos e renderização em tempo real.",
           "tags": [
-            "LLM",
-            "Long-Context",
-            "Latency"
+            "GPU",
+            "NVIDIA Blackwell",
+            "Inference"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Amazon EC2 C9gd instances are now available in Europe (Stockholm)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Oferece ganhos expressivos de performance e eficiência de custos para aplicações web e processamento de dados baseados em CPU.",
+          "summary": "A AWS lançou as instâncias Amazon EC2 C9gd na região de Estocolmo, impulsionadas pelos processadores AWS Graviton5. Elas entregam até 35% mais velocidade para aplicações web e machine learning, contando também com a tecnologia Nitro Isolation Engine para maior segurança.",
+          "tags": [
+            "AWS EC2",
+            "Graviton5",
+            "Hardware"
           ],
           "relevance_score": 8
         }
@@ -56,41 +69,54 @@
       "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
       "items": [
         {
-          "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
-          "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/",
-          "source_name": "PyTorch Blog",
-          "why_it_matters": "Acelera e otimiza o carregamento de containers e dependências para fluxos de trabalho com PyTorch e vLLM.",
-          "summary": "PyTorch e vLLM firmaram parceria com a Hugging Face no lançamento do registro de containers otimizado por Xet (cr.hf.co). A iniciativa visa melhorar a eficiência no gerenciamento de imagens e distribuição de artefatos para workloads de IA.",
+          "title": "Inside the Together AI kernels team",
+          "url": "https://www.together.ai/blog/inside-the-together-ai-kernels-team",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Otimizações de kernel em baixo nível reduzem drasticamente a latência e aumentam o throughput em produção.",
+          "summary": "Um olhar detalhado sobre o trabalho da equipe de engenharia por trás do FlashAttention e ThunderKittens na Together AI. O artigo explora como o desenvolvimento de kernels customizados fecha a lacuna entre o hardware de GPU bruto e a eficiência em escala de produção.",
           "tags": [
-            "PyTorch",
-            "vLLM",
-            "Hugging Face"
+            "Kernels",
+            "FlashAttention",
+            "Performance"
           ],
           "relevance_score": 9
         },
         {
-          "title": "Inference The production platform for open-weight AI inference Run open models in production with full control over performance, cost, and quality. Deploy in minutes, roll out safely, and scale to your SLOs.",
-          "url": "https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference",
-          "source_name": "Together AI Blog",
-          "why_it_matters": "Fornece controle total de performance, custo e qualidade na execução de modelos open-weight em produção.",
-          "summary": "A plataforma de inferência da Together AI permite rodar modelos abertos em produção com foco em escalabilidade para atender a SLOs rigorosos. A solução simplifica o deploy rápido e o rollout seguro.",
+          "title": "From better models to faster inference with Etched",
+          "url": "https://openai.com/index/faster-inference-with-etched",
+          "source_name": "OpenAI News",
+          "why_it_matters": "Acelera drasticamente a execução de modelos avançados em hardware especializado fora do ecossistema tradicional de GPUs.",
+          "summary": "A OpenAI colaborou com a Etched para acelerar a inferência de seus modelos em silício dedicado, construindo e otimizando um kernel Kimi-K3 em poucas horas. A iniciativa alcançou quase a totalidade da capacidade máxima de performance estimada para o chip.",
           "tags": [
-            "Together AI",
-            "Model Serving",
-            "Inference"
+            "Hardware",
+            "Inference",
+            "Optimization"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Multi-cluster is where you start, not where you end up",
+          "url": "https://www.together.ai/blog/multi-cluster-fine-tuning",
+          "source_name": "Together AI Blog",
+          "why_it_matters": "Estabelece arquiteturas resilientes e portáveis para lidar com picos de demanda em cargas de fine-tuning distribuído.",
+          "summary": "A Together AI detalha a arquitetura de sua infraestrutura de fine-tuning baseada em múltiplos clusters desde o primeiro dia. O design utiliza um data plane portátil e clusters isolados por workload para escalar dinamicamente de acordo com a fila de tarefas.",
+          "tags": [
+            "Distributed Training",
+            "Fine-Tuning",
+            "Infrastructure"
           ],
           "relevance_score": 8
         },
         {
-          "title": "Inference engineering for decision models",
-          "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
-          "source_name": "Baseten Blog",
-          "why_it_matters": "Aborda técnicas avançadas de engenharia de inferência voltadas especificamente para modelos de decisão.",
-          "summary": "O artigo discute as complexidades e as abordagens de engenharia de inferência necessárias para otimizar modelos de decisão em ambientes de produção. O foco é garantir alta taxa de transferência e baixa latência.",
+          "title": "How Decagon shipped real-time voice AI on Modal",
+          "url": "https://modal.com/customers/decagon-case-study",
+          "source_name": "Modal Blog",
+          "why_it_matters": "Elimina gargalos de infraestrutura e latência em aplicações de IA conversacional em tempo real.",
+          "summary": "Este estudo de caso demonstra como a Decagon utilizou a infraestrutura serverless da Modal para colocar em produção capacidades de voz em tempo real. A arquitetura permitiu lidar com picos de requisições de forma elástica sem gerenciar instâncias de servidores.",
           "tags": [
-            "Baseten",
-            "Inference Engineering",
-            "Decision Models"
+            "Serverless",
+            "Voice AI",
+            "Model Serving"
           ],
           "relevance_score": 8
         }
@@ -105,5 +131,5 @@
       "items": []
     }
   ],
-  "generated_at": "2026-12-24T03:28:34.554636Z"
+  "generated_at": "2026-12-24T03:39:37.518169Z"
 }
