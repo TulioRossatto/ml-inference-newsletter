@@ -66,34 +66,59 @@
 </head>
 <body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
 
-  <!-- 1. Top Company Bar -->
-  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-3 flex items-center gap-2 flex-wrap">
-      <span class="font-label text-label-sm text-light-on-surface-variant uppercase mr-1 whitespace-nowrap">Empresas:</span>
+  <!-- 1. Top Company Bar (Single-line Spotlight + Overflow Menu) -->
+  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface relative z-30">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 flex-nowrap">
+      <div class="flex items-center gap-2 flex-nowrap min-w-0">
+        <!-- Fixed Spotlight: AWS & Databricks -->
+        <button type="button" data-company="AWS" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>AWS</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-      <!-- Spotlight: AWS & Databricks -->
-      <button type="button" data-company="AWS" data-spotlight="true"
-        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
-        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
-        <span>AWS</span>
-        <span class="font-label text-label-sm opacity-80">Spotlight</span>
-      </button>
+        <button type="button" data-company="Databricks" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>Databricks</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-      <button type="button" data-company="Databricks" data-spotlight="true"
-        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
-        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
-        <span>Databricks</span>
-        <span class="font-label text-label-sm opacity-80">Spotlight</span>
-      </button>
+        <!-- Primary ecosystem chips on desktop (single line) -->
+        <span class="hidden lg:inline-block h-4 w-px bg-light-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
+        {% for company in ["Together AI", "Fireworks AI", "Baseten", "Modal", "Groq"] %}
+        <button type="button" data-company="{{ company }}"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>{{ company }}</span>
+        </button>
+        {% endfor %}
+      </div>
 
-      <span class="h-4 w-px bg-light-outline-variant mx-1 hidden sm:inline-block" aria-hidden="true"></span>
+      <!-- Overflow / Mobile Company Menu -->
+      <div class="relative shrink-0">
+        <button type="button" id="company-menu-btn" aria-expanded="false" aria-haspopup="true"
+          class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
+          <span id="company-menu-label" class="lg:hidden">Mais empresas</span>
+          <span id="company-menu-label-desktop" class="hidden lg:inline">Mais</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+        </button>
 
-      {% for company in ["Together AI", "Fireworks AI", "Baseten", "Modal", "Groq", "Anyscale", "PyTorch", "Hugging Face", "OpenAI", "Anthropic", "vLLM", "SGLang", "Feast"] %}
-      <button type="button" data-company="{{ company }}"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>{{ company }}</span>
-      </button>
-      {% endfor %}
+        <div id="company-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md border border-light-outline-variant bg-light-surface shadow-lg py-1.5 z-40 max-h-80 overflow-y-auto">
+          {% for company in ["Together AI", "Fireworks AI", "Baseten", "Modal", "Groq"] %}
+          <button type="button" data-company="{{ company }}"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            {{ company }}
+          </button>
+          {% endfor %}
+          {% for company in ["Anyscale", "PyTorch", "Hugging Face", "OpenAI", "Anthropic", "vLLM", "SGLang", "Feast"] %}
+          <button type="button" data-company="{{ company }}"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            {{ company }}
+          </button>
+          {% endfor %}
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -478,11 +503,31 @@
         }
       }
 
+      const companyMenuBtn = document.getElementById("company-menu-btn");
+      const companyDropdown = document.getElementById("company-dropdown");
+      if (companyMenuBtn && companyDropdown) {
+        companyMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isHidden = companyDropdown.classList.toggle("hidden");
+          companyMenuBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        });
+        document.addEventListener("click", function (e) {
+          if (!companyDropdown.contains(e.target) && !companyMenuBtn.contains(e.target)) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
       document.querySelectorAll(".company-pill").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const comp = btn.getAttribute("data-company");
           currentCompany = (currentCompany === comp) ? null : comp;
           currentPage = 1;
+          if (companyDropdown) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
           document.querySelectorAll(".company-pill").forEach(function (b) {
             const active = b.getAttribute("data-company") === currentCompany;
             if (b.getAttribute("data-spotlight") === "true") {
