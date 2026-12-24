@@ -244,6 +244,10 @@
           </button>
         </div>
         <p id="sub-msg" class="font-body text-body-sm hidden"></p>
+        <p class="font-body text-[12px] text-light-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">lock</span>
+          <span>Seu e-mail é armazenado criptografado • Cancele quando quiser.</span>
+        </p>
       </form>
     </div>
   </header>
@@ -302,6 +306,19 @@
       <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
       <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
 
+        <!-- Open Keyword Search Bar (Desktop: top of feed | Mobile: above feed) -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="portal-search-input" type="search"
+            placeholder="Buscar notícias, modelos ou empresas..."
+            aria-label="Buscar notícias"
+            class="w-full pl-10 pr-20 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+          <button type="button" id="portal-search-clear" class="hidden absolute right-10 text-light-on-surface-variant hover:text-light-on-surface p-1 cursor-pointer" aria-label="Limpar busca">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant absolute right-3 pointer-events-none">/</kbd>
+        </div>
+
         <!-- Cross-Edition Filtered Results (10 per page, newest first) -->
         <div id="archive-results" class="hidden flex flex-col gap-4">
           <div class="p-4 rounded-md border border-light-primary bg-light-primary-container flex flex-wrap items-center justify-between gap-2">
@@ -336,7 +353,7 @@
             <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026-12-24</span>
           </div>
           
-          <p class="font-body text-body-md text-light-on-surface">Esta edição destaca as mais recentes inovações em infraestrutura de ML, incluindo instâncias otimizadas da AWS com Graviton5 e novas atualizações de inferência para Model Serving.</p>
+          <p class="font-body text-body-md text-light-on-surface">Esta edição destaca as principais novidades em inferência, fine-tuning e infraestrutura de IA na AWS e em empresas de ponta no ecossistema de Model Serving. Analisamos atualizações cruciais para otimização de workloads distribuídos e novos recursos de computação serverless.</p>
           
         </div>
 
@@ -355,41 +372,41 @@
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
-              data-source="Databricks Blog"
-              data-tags="Core Stack,Databricks,Model Serving,Latency"
-              data-search="the databricks decisions api is now generally available: 28x faster and 10x cheaper than frontier llms databricks blog a databricks liberou a api decisions em ga, trazendo ganhos expressivos de performance e eficiência econômica para serviços de ia baseados em grandes modelos. databricks model serving latency">
+              data-source="AWS SageMaker Python SDK"
+              data-tags="Core Stack,SageMaker,Distributed Training,RL"
+              data-search="aws sagemaker python sdk: v3.34.0 aws sagemaker python sdk o sdk do sagemaker na versão 3.34.0 adiciona um inference proxy para rft rollouts, novas métricas de telemetria para sessões de treinamento e suporte a paradas condicionais no multiturnrltrainer. sagemaker distributed training rl">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-light-secondary">Databricks Blog</span>
+                <span class="font-label text-label-sm text-light-secondary">AWS SageMaker Python SDK</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Databricks</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">SageMaker</span>
                 
               </div>
-              <a href="https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs &rarr;
+              <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.34.0" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                AWS SageMaker Python SDK: v3.34.0 &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">A Databricks liberou a API Decisions em GA, trazendo ganhos expressivos de performance e eficiência econômica para serviços de IA baseados em grandes modelos.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O SDK do SageMaker na versão 3.34.0 adiciona um inference proxy para RFT rollouts, novas métricas de telemetria para sessões de treinamento e suporte a paradas condicionais no MultiTurnRLTrainer.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Reduz drasticamente os custos e a latência de Model Serving para aplicações corporativas em larga escala.
+                <strong>Por que importa:</strong> Melhora a telemetria e o suporte a rollouts de RFT (Reinforcement Fine-Tuning) em ambientes de treinamento distribuído.
               </p>
             </article>
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
               data-source="AWS What's New"
-              data-tags="Core Stack,AWS,Batch Inference,Graviton5"
-              data-search="amazon ec2 m9gd instances are now available in europe (stockholm) aws what's new a aws anunciou a disponibilidade das instâncias ec2 m9gd equipadas com processadores graviton5 na região da suécia. elas oferecem armazenamento nvme integrado e entregam até 25% mais performance de computação em comparação à geração anterior. aws batch inference graviton5">
+              data-tags="Core Stack,AWS Bedrock,Model Serving,GovCloud"
+              data-search="claude sonnet 5.6 and claude opus 5.6 are now available on amazon bedrock in aws govcloud (us) aws what's new a aws disponibilizou os modelos claude sonnet 5.6 e claude opus 5.6 no amazon bedrock para as regiões aws govcloud (us-west e us-east). o claude opus 5.6 traz capacidades avançadas para compreensão de codebases extensas e engenharia complexa. aws bedrock model serving govcloud">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS Bedrock</span>
                 
               </div>
-              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Amazon EC2 M9gd instances are now available in Europe (Stockholm) &rarr;
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US) &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">A AWS anunciou a disponibilidade das instâncias EC2 M9gd equipadas com processadores Graviton5 na região da Suécia. Elas oferecem armazenamento NVMe integrado e entregam até 25% mais performance de computação em comparação à geração anterior.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A AWS disponibilizou os modelos Claude Sonnet 5.6 e Claude Opus 5.6 no Amazon Bedrock para as regiões AWS GovCloud (US-West e US-East). O Claude Opus 5.6 traz capacidades avançadas para compreensão de codebases extensas e engenharia complexa.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Melhora a relação preço-performance e acelera workloads de Batch Inference que exigem armazenamento local de baixa latência.
+                <strong>Por que importa:</strong> Permite que agências governamentais e ambientes altamente regulados utilizem os modelos Claude mais recentes diretamente no AWS GovCloud.
               </p>
             </article>
             
@@ -406,8 +423,8 @@
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
               data-source="Groq Blog"
-              data-tags="Ecossistema,Groq,Infraestrutura,LPU"
-              data-search="fundraising groq raises $650m to scale its ai inference cloud business june 22, 2026 groq blog a groq concluiu uma rodada de financiamento de us$ 650 milhões destinada a expandir sua nuvem de inferência de ia baseada em aceleradores de hardware dedicados. groq infraestrutura lpu">
+              data-tags="Ecossistema,Groq,Nvidia,Hardware"
+              data-search="partnership groq and nvidia enter non-exclusive inference technology licensing agreement to accelerate ai inference at global scale december 24, 2025 groq blog a groq e a nvidia firmaram um acordo de licenciamento de tecnologia de inferência não exclusivo. a parceria visa impulsionar a velocidade de processamento e a escalabilidade de workloads de ia em datacenters globais. groq nvidia hardware">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
                   <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-24</span>
@@ -415,50 +432,110 @@
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Groq</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Infraestrutura</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Nvidia</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">LPU</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Hardware</span>
                     
                   </div>
                 </div>
-                <a href="https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Fundraising Groq raises $650M to scale its AI inference cloud business June 22, 2026 &rarr;
+                <a href="https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Partnership Groq and Nvidia enter non-exclusive inference technology licensing agreement to accelerate AI inference at global scale December 24, 2025 &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Groq concluiu uma rodada de financiamento de US$ 650 milhões destinada a expandir sua nuvem de inferência de IA baseada em aceleradores de hardware dedicados.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Groq e a Nvidia firmaram um acordo de licenciamento de tecnologia de inferência não exclusivo. A parceria visa impulsionar a velocidade de processamento e a escalabilidade de workloads de IA em datacenters globais.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Injeta capital crítico para expansão global de datacenters focados em aceleradores LPU de baixa latência.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Representa uma colaboração estratégica de peso no mercado de hardware para acelerar a inferência de LLMs em escala global.
                 </p>
               </div>
             </article>
             
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
-              data-source="Modal Blog"
-              data-tags="Ecossistema,Modal,Model Serving,Serverless GPU"
-              data-search="runway chooses modal to power real-time inference for runway characters modal blog a runway selecionou a infraestrutura da modal para escalar a inferência em tempo real de seus modelos de personagens criativos. a parceria foca em lidar com picos de tráfego sem degradação de performance. modal model serving serverless gpu">
+              data-source="Baseten Blog"
+              data-tags="Ecossistema,Baseten,GPU,Reinforcement Learning"
+              data-search="how many gpus does reinforcement learning take? baseten blog a baseten detalhou os requisitos computacionais e o dimensionamento de gpus necessários para conduzir processos de reinforcement learning eficientes. o post analisa gargalos de infraestrutura e estratégias para alocação de recursos em pipelines de alinhamento. baseten gpu reinforcement learning">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Modal Blog • 2026-12-24</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Baseten Blog • 2026-12-24</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Modal</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Baseten</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Serving</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">GPU</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Serverless GPU</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Reinforcement Learning</span>
                     
                   </div>
                 </div>
-                <a href="https://modal.com/customers/runway-chooses-modal-to-power-real-time-inference-for-runway-characters" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Runway chooses Modal to power real-time inference for Runway Characters &rarr;
+                <a href="https://www.baseten.co/blog/how-many-gpus-does-reinforcement-learning-take/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  How many GPUs does reinforcement learning take? &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Runway selecionou a infraestrutura da Modal para escalar a inferência em tempo real de seus modelos de personagens criativos. A parceria foca em lidar com picos de tráfego sem degradação de performance.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Baseten detalhou os requisitos computacionais e o dimensionamento de GPUs necessários para conduzir processos de Reinforcement Learning eficientes. O post analisa gargalos de infraestrutura e estratégias para alocação de recursos em pipelines de alinhamento.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Demonstra a viabilidade de servidores serverless para atender requisitos estritos de latência em Model Serving de vídeo em tempo real.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Fornece diretrizes práticas de dimensionamento de hardware para engenheiros que executam loops de Reinforcement Learning em escala de produção.
+                </p>
+              </div>
+            </article>
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Together AI Blog"
+              data-tags="Ecossistema,Together AI,Inference,Cloud Architecture"
+              data-search="company what is an ai native cloud? ai-native companies need infrastructure built for models, not legacy workloads. learn what defines an ai native cloud and why it matters for the next platform shift. together ai blog a together ai publicou um artigo definindo o conceito de ai native cloud, enfatizando a necessidade de uma infraestrutura construída nativamente para modelos de ia em vez de workloads legados. o material explora os pilares arquiteturais para a próxima onda de plataformas de machine learning. together ai inference cloud architecture">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Together AI Blog • 2026-12-24</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Together AI</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Cloud Architecture</span>
+                    
+                  </div>
+                </div>
+                <a href="https://www.together.ai/blog/what-is-an-ai-native-cloud" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Company What is an AI Native Cloud? AI-native companies need infrastructure built for models, not legacy workloads. Learn what defines an AI Native Cloud and why it matters for the next platform shift. &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Together AI publicou um artigo definindo o conceito de AI Native Cloud, enfatizando a necessidade de uma infraestrutura construída nativamente para modelos de IA em vez de workloads legados. O material explora os pilares arquiteturais para a próxima onda de plataformas de Machine Learning.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Redefine os requisitos arquiteturais de infraestrutura voltados especificamente para alta performance em inferência e treinamento de modelos de linguagem.
+                </p>
+              </div>
+            </article>
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Anyscale Blog"
+              data-tags="Ecossistema,Anyscale,Ray,Distributed Training"
+              data-search="ray training anyscale blog a anyscale destacou novas capacidades e documentações para o ray training, facilitando a execução de jobs de treinamento e fine-tuning distribuídos em múltiplos nós de gpu com alta tolerância a falhas. anyscale ray distributed training">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Anyscale Blog • 2026-12-24</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Anyscale</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Ray</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Distributed Training</span>
+                    
+                  </div>
+                </div>
+                <a href="https://www.anyscale.com/training" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Ray Training &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Anyscale destacou novas capacidades e documentações para o Ray Training, facilitando a execução de jobs de treinamento e fine-tuning distribuídos em múltiplos nós de GPU com alta tolerância a falhas.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Otimiza a orquestração de treinamento distribuído para clusters de grande porte usando o ecossistema Ray.
                 </p>
               </div>
             </article>
@@ -560,6 +637,7 @@
     (function () {
       let currentTag = "Todas";
       let currentCompany = null;
+      let currentSearch = "";
 
       const PAGE_SIZE = 10;
       const ARCHIVE_URL = "archive.json";
@@ -612,8 +690,11 @@
         return archiveCache;
       }
 
+      const searchInput = document.getElementById("portal-search-input");
+      const searchClearBtn = document.getElementById("portal-search-clear");
+
       async function applyFilters() {
-        const hasFilter = currentTag !== "Todas" || currentCompany !== null;
+        const hasFilter = currentTag !== "Todas" || currentCompany !== null || currentSearch !== "";
 
         if (!hasFilter) {
           defaultView.classList.remove("hidden");
@@ -629,6 +710,7 @@
         const parts = [];
         if (currentCompany) parts.push(currentCompany);
         if (currentTag !== "Todas") parts.push(currentTag);
+        if (currentSearch) parts.push('"' + currentSearch + '"');
         const label = parts.join(" • ");
         filterLabel.textContent = label + " (limpar)";
         archiveHeading.textContent = "Todas as edições • " + label;
@@ -644,7 +726,7 @@
         const allItems = await loadArchiveItems();
         const filtered = allItems.filter(function (item) {
           const tagsStr = ([item.block_tag || ""].concat(item.tags || [])).join(",").toLowerCase();
-          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.tags || []).join(" "))).toLowerCase();
+          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.why_it_matters || "") + " " + (item.tags || []).join(" "))).toLowerCase();
           const combined = tagsStr + " " + searchStr;
           const tagKey = currentTag.toLowerCase();
           const aliases = TAG_ALIASES[tagKey] || [tagKey];
@@ -652,7 +734,8 @@
             return combined.indexOf(kw) !== -1;
           });
           const matchCompany = !currentCompany || searchStr.indexOf(currentCompany.toLowerCase()) !== -1;
-          return matchTag && matchCompany;
+          const matchSearch = !currentSearch || combined.indexOf(currentSearch.toLowerCase()) !== -1;
+          return matchTag && matchCompany && matchSearch;
         });
 
         const total = filtered.length;
@@ -760,10 +843,40 @@
         });
       });
 
+      if (searchInput) {
+        let debounceTimer = null;
+        searchInput.addEventListener("input", function () {
+          currentSearch = searchInput.value.trim();
+          currentPage = 1;
+          if (searchClearBtn) searchClearBtn.classList.toggle("hidden", currentSearch === "");
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(applyFilters, 180);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+      }
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener("click", function () {
+          searchInput.value = "";
+          currentSearch = "";
+          currentPage = 1;
+          searchClearBtn.classList.add("hidden");
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
       function resetAllFilters() {
         currentCompany = null;
         currentTag = "Todas";
+        currentSearch = "";
         currentPage = 1;
+        if (searchInput) searchInput.value = "";
+        if (searchClearBtn) searchClearBtn.classList.add("hidden");
         document.querySelectorAll(".company-pill").forEach(function (b) {
           b.classList.remove("ring-2", "ring-light-secondary", "bg-light-primary-container", "text-light-on-primary-container", "border-light-primary");
         });

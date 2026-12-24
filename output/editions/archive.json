@@ -4,60 +4,90 @@
       "edition_date": "2026-12-24",
       "block_id": "core_stack",
       "block_tag": "Core Stack",
-      "title": "The Databricks Decisions API is now generally available: 28x faster and 10x cheaper than frontier LLMs",
-      "url": "https://www.databricks.com/blog/databricks-decisions-api-now-generally-available-28x-faster-and-10x-cheaper-frontier-llms",
-      "source_name": "Databricks Blog",
-      "summary": "A Databricks liberou a API Decisions em GA, trazendo ganhos expressivos de performance e eficiência econômica para serviços de IA baseados em grandes modelos.",
-      "why_it_matters": "Reduz drasticamente os custos e a latência de Model Serving para aplicações corporativas em larga escala.",
+      "title": "AWS SageMaker Python SDK: v3.34.0",
+      "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.34.0",
+      "source_name": "AWS SageMaker Python SDK",
+      "summary": "O SDK do SageMaker na versão 3.34.0 adiciona um inference proxy para RFT rollouts, novas métricas de telemetria para sessões de treinamento e suporte a paradas condicionais no MultiTurnRLTrainer.",
+      "why_it_matters": "Melhora a telemetria e o suporte a rollouts de RFT (Reinforcement Fine-Tuning) em ambientes de treinamento distribuído.",
       "tags": [
-        "Databricks",
-        "Model Serving",
-        "Latency"
+        "SageMaker",
+        "Distributed Training",
+        "RL"
       ]
     },
     {
       "edition_date": "2026-12-24",
       "block_id": "core_stack",
       "block_tag": "Core Stack",
-      "title": "Amazon EC2 M9gd instances are now available in Europe (Stockholm)",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/",
+      "title": "Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/",
       "source_name": "AWS What's New",
-      "summary": "A AWS anunciou a disponibilidade das instâncias EC2 M9gd equipadas com processadores Graviton5 na região da Suécia. Elas oferecem armazenamento NVMe integrado e entregam até 25% mais performance de computação em comparação à geração anterior.",
-      "why_it_matters": "Melhora a relação preço-performance e acelera workloads de Batch Inference que exigem armazenamento local de baixa latência.",
+      "summary": "A AWS disponibilizou os modelos Claude Sonnet 5.6 e Claude Opus 5.6 no Amazon Bedrock para as regiões AWS GovCloud (US-West e US-East). O Claude Opus 5.6 traz capacidades avançadas para compreensão de codebases extensas e engenharia complexa.",
+      "why_it_matters": "Permite que agências governamentais e ambientes altamente regulados utilizem os modelos Claude mais recentes diretamente no AWS GovCloud.",
       "tags": [
-        "AWS",
-        "Batch Inference",
-        "Graviton5"
+        "AWS Bedrock",
+        "Model Serving",
+        "GovCloud"
       ]
     },
     {
       "edition_date": "2026-12-24",
       "block_id": "benchmark",
       "block_tag": "Ecossistema",
-      "title": "Fundraising Groq raises $650M to scale its AI inference cloud business June 22, 2026",
-      "url": "https://groq.com/newsroom/groq-raises-usd650m-to-scale-its-ai-inference-cloud-business",
+      "title": "Partnership Groq and Nvidia enter non-exclusive inference technology licensing agreement to accelerate AI inference at global scale December 24, 2025",
+      "url": "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale",
       "source_name": "Groq Blog",
-      "summary": "A Groq concluiu uma rodada de financiamento de US$ 650 milhões destinada a expandir sua nuvem de inferência de IA baseada em aceleradores de hardware dedicados.",
-      "why_it_matters": "Injeta capital crítico para expansão global de datacenters focados em aceleradores LPU de baixa latência.",
+      "summary": "A Groq e a Nvidia firmaram um acordo de licenciamento de tecnologia de inferência não exclusivo. A parceria visa impulsionar a velocidade de processamento e a escalabilidade de workloads de IA em datacenters globais.",
+      "why_it_matters": "Representa uma colaboração estratégica de peso no mercado de hardware para acelerar a inferência de LLMs em escala global.",
       "tags": [
         "Groq",
-        "Infraestrutura",
-        "LPU"
+        "Nvidia",
+        "Hardware"
       ]
     },
     {
       "edition_date": "2026-12-24",
       "block_id": "benchmark",
       "block_tag": "Ecossistema",
-      "title": "Runway chooses Modal to power real-time inference for Runway Characters",
-      "url": "https://modal.com/customers/runway-chooses-modal-to-power-real-time-inference-for-runway-characters",
-      "source_name": "Modal Blog",
-      "summary": "A Runway selecionou a infraestrutura da Modal para escalar a inferência em tempo real de seus modelos de personagens criativos. A parceria foca em lidar com picos de tráfego sem degradação de performance.",
-      "why_it_matters": "Demonstra a viabilidade de servidores serverless para atender requisitos estritos de latência em Model Serving de vídeo em tempo real.",
+      "title": "How many GPUs does reinforcement learning take?",
+      "url": "https://www.baseten.co/blog/how-many-gpus-does-reinforcement-learning-take/",
+      "source_name": "Baseten Blog",
+      "summary": "A Baseten detalhou os requisitos computacionais e o dimensionamento de GPUs necessários para conduzir processos de Reinforcement Learning eficientes. O post analisa gargalos de infraestrutura e estratégias para alocação de recursos em pipelines de alinhamento.",
+      "why_it_matters": "Fornece diretrizes práticas de dimensionamento de hardware para engenheiros que executam loops de Reinforcement Learning em escala de produção.",
       "tags": [
-        "Modal",
-        "Model Serving",
-        "Serverless GPU"
+        "Baseten",
+        "GPU",
+        "Reinforcement Learning"
+      ]
+    },
+    {
+      "edition_date": "2026-12-24",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Company What is an AI Native Cloud? AI-native companies need infrastructure built for models, not legacy workloads. Learn what defines an AI Native Cloud and why it matters for the next platform shift.",
+      "url": "https://www.together.ai/blog/what-is-an-ai-native-cloud",
+      "source_name": "Together AI Blog",
+      "summary": "A Together AI publicou um artigo definindo o conceito de AI Native Cloud, enfatizando a necessidade de uma infraestrutura construída nativamente para modelos de IA em vez de workloads legados. O material explora os pilares arquiteturais para a próxima onda de plataformas de Machine Learning.",
+      "why_it_matters": "Redefine os requisitos arquiteturais de infraestrutura voltados especificamente para alta performance em inferência e treinamento de modelos de linguagem.",
+      "tags": [
+        "Together AI",
+        "Inference",
+        "Cloud Architecture"
+      ]
+    },
+    {
+      "edition_date": "2026-12-24",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Ray Training",
+      "url": "https://www.anyscale.com/training",
+      "source_name": "Anyscale Blog",
+      "summary": "A Anyscale destacou novas capacidades e documentações para o Ray Training, facilitando a execução de jobs de treinamento e fine-tuning distribuídos em múltiplos nós de GPU com alta tolerância a falhas.",
+      "why_it_matters": "Otimiza a orquestração de treinamento distribuído para clusters de grande porte usando o ecossistema Ray.",
+      "tags": [
+        "Anyscale",
+        "Ray",
+        "Distributed Training"
       ]
     },
     {

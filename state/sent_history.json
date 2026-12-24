@@ -324,6 +324,36 @@
       "url": "https://modal.com/customers/runway-chooses-modal-to-power-real-time-inference-for-runway-characters",
       "edition_date": "2026-12-24",
       "recorded_at": "2026-12-24T03:55:47.444367+00:00"
+    },
+    "520706ba00bdec4c95141bf13c66daa051ce596a9d0a684b576f8230cf457001": {
+      "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.34.0",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T15:33:21.949844+00:00"
+    },
+    "25080bda76ec56e14b943400265605976a3b2982807014d9d42030cefe3227aa": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T15:33:21.949844+00:00"
+    },
+    "bcd78a94e639f46aeef30002897e723d3cead9ddcbfb8e35d0ca8128aae06e72": {
+      "url": "https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T15:33:21.949844+00:00"
+    },
+    "9d7bb9f0c3ac09257e71f8b2ab7e402d4382d7faaebaafbcec29f13f53b07654": {
+      "url": "https://www.baseten.co/blog/how-many-gpus-does-reinforcement-learning-take",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T15:33:21.949844+00:00"
+    },
+    "717fa9f8dfb15940de0a8bd153cb88c2771c6174aae07bbf29b282bda359e697": {
+      "url": "https://www.together.ai/blog/what-is-an-ai-native-cloud",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T15:33:21.949844+00:00"
+    },
+    "439145a45a060544a107be80a845777eda8012a646be639256feb8e32018f878": {
+      "url": "https://www.anyscale.com/training",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T15:33:21.949844+00:00"
     }
   }
 }
