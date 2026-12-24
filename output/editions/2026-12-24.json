@@ -11,7 +11,7 @@
   ],
   "edition_date": "2026-12-24",
   "language_mode": "pt-br",
-  "intro_note": "Esta edição traz os principais lançamentos e atualizações de engenharia em ML, destacando inovações em infraestrutura em nuvem, ferramentas open-source e ecossistemas de inferência. Engenheiros encontrarão novidades cruciais sobre otimização de modelos e escalabilidade.",
+  "intro_note": "Esta edição destaca as mais recentes atualizações de infraestrutura em nuvem, novos lançamentos de modelos na AWS e avanços significativos em plataformas de inferência e otimização de workloads de IA no ecossistema de engenharia.",
   "blocks": [
     {
       "id": "core_stack",
@@ -21,41 +21,28 @@
       "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
       "items": [
         {
-          "title": "Amazon EC2 C9g instances are now available in additional regions",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/",
-          "source_name": "AWS What's New",
-          "why_it_matters": "Aumenta drasticamente a performance de computação e Machine Learning com menor latência e melhor custo-benefício para workloads em nuvem.",
-          "summary": "A Amazon lançou as instâncias EC2 C9g baseadas nos novos processadores AWS Graviton5 em novas regiões. Elas entregam até 35% mais velocidade em Machine Learning e incorporam o Nitro Isolation Engine.",
-          "tags": [
-            "AWS",
-            "Graviton5",
-            "Machine Learning"
-          ],
-          "relevance_score": 9
-        },
-        {
-          "title": "Set numeric targets in Amazon SageMaker AI inference recommendations",
-          "url": "https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/",
+          "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
           "source_name": "AWS Machine Learning Blog",
-          "why_it_matters": "Elimina adivinhações no Model Serving, permitindo atingir SLAs precisos de TTFT e TPOT durante o planejamento de capacidade.",
-          "summary": "Recomendações de inferência do SageMaker AI passaram a suportar alvos numéricos de performance. Os usuários podem definir exatas metas de latência, throughput ou custo para obter recomendações prontas para produção.",
+          "why_it_matters": "Permite otimizar agentes de IA diretamente com dados de produção e reinforcement learning sem depender de rotulagem humana.",
+          "summary": "A Zuora migrou seu agente de triagem de incidentes para o modelo open-weight Qwen3.6-27B utilizando rastreamentos de produção. Com o Amazon Bedrock AgentCore e Amazon SageMaker AI, a recall em incidentes P2 saltou de 45.3% para 93.3% em tráfego de sombra.",
           "tags": [
-            "Model Serving",
-            "Latency",
-            "Throughput"
+            "Amazon Bedrock",
+            "Amazon SageMaker AI",
+            "Reinforcement Learning"
           ],
           "relevance_score": 9
         },
         {
-          "title": "Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/",
-          "source_name": "AWS What's New",
-          "why_it_matters": "Otimiza a alocação de GPUs reservadas em grandes organizações, permitindo maior eficiência de custos em treinamento distribuído.",
-          "summary": "Os Planos de Treinamento Flexíveis do Amazon SageMaker AI agora integram-se ao AWS RAM para compartilhamento cross-account. Times podem rodar workloads usando capacidade de GPU reservada centralmente sem precisar comprar novas frotas.",
+          "title": "Cyber security LLM training and long-context inference at TrendAI",
+          "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Reduz drasticamente a latência de inferência de contexto longo em LLMs de cibersegurança mantendo alta acurácia.",
+          "summary": "A TrendAI e a equipe da AWS melhoraram a qualidade de raciocínio e a eficiência de inferência de contexto longo para um LLM de segurança cibernética. A otimização reduziu a latência P95 na região us-east-1 de 214 segundos para 25 segundos.",
           "tags": [
-            "SageMaker",
-            "Distributed Training",
-            "AWS RAM"
+            "LLM",
+            "Long-Context",
+            "Latency"
           ],
           "relevance_score": 8
         }
@@ -69,43 +56,43 @@
       "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
       "items": [
         {
-          "title": "PyTorch 2.16 Release Blog",
-          "url": "https://pytorch.org/blog/pytorch-2-16-release-blog/",
+          "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
+          "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/",
           "source_name": "PyTorch Blog",
-          "why_it_matters": "Introduz novos backends de transporte essenciais para otimizar o treinamento distribuído de foundation models.",
-          "summary": "O PyTorch 2.16 foi oficialmente lançado com suporte nativo ao Mooncake em `torch.distributed._transport`. O novo backend melhora a conectividade em clusters de treinamento distribuído.",
+          "why_it_matters": "Acelera e otimiza o carregamento de containers e dependências para fluxos de trabalho com PyTorch e vLLM.",
+          "summary": "PyTorch e vLLM firmaram parceria com a Hugging Face no lançamento do registro de containers otimizado por Xet (cr.hf.co). A iniciativa visa melhorar a eficiência no gerenciamento de imagens e distribuição de artefatos para workloads de IA.",
           "tags": [
             "PyTorch",
-            "Distributed Training",
-            "Mooncake"
+            "vLLM",
+            "Hugging Face"
           ],
-          "relevance_score": 10
+          "relevance_score": 9
         },
         {
-          "title": "Inference A/B test models in production Shadow traffic proves a candidate is operationally sound. It can't tell you if users like it better. Run the split at the endpoint instead of in your app code.",
-          "url": "https://www.together.ai/blog/a-b-test-models-in-production",
+          "title": "Inference The production platform for open-weight AI inference Run open models in production with full control over performance, cost, and quality. Deploy in minutes, roll out safely, and scale to your SLOs.",
+          "url": "https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference",
           "source_name": "Together AI Blog",
-          "why_it_matters": "Melhora a confiabilidade de testes A/B de LLMs diretamente no Model Serving, desacoplando a lógica da aplicação.",
-          "summary": "A Together AI publicou diretrizes sobre como rodar testes A/B e shadow traffic diretamente no nível do endpoint de inferência. Isso garante maior segurança na avaliação de candidatos a modelos em produção.",
+          "why_it_matters": "Fornece controle total de performance, custo e qualidade na execução de modelos open-weight em produção.",
+          "summary": "A plataforma de inferência da Together AI permite rodar modelos abertos em produção com foco em escalabilidade para atender a SLOs rigorosos. A solução simplifica o deploy rápido e o rollout seguro.",
           "tags": [
             "Together AI",
             "Model Serving",
-            "A/B Testing"
+            "Inference"
           ],
           "relevance_score": 8
         },
         {
-          "title": "Fundraising Groq raises $1 billion to build the world's leading AI inference cloud August 17, 2026",
-          "url": "https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud",
-          "source_name": "Groq Blog",
-          "why_it_matters": "Expande a disponibilidade de hardware LPU e infraestrutura dedicada para inferência de baixíssima latência em larga escala.",
-          "summary": "A Groq garantiu uma rodada de financiamento massiva para expandir sua nuvem de inferência baseada em LPU. Os recursos serão direcionados para escalar capacidade global de processamento de IA.",
+          "title": "Inference engineering for decision models",
+          "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
+          "source_name": "Baseten Blog",
+          "why_it_matters": "Aborda técnicas avançadas de engenharia de inferência voltadas especificamente para modelos de decisão.",
+          "summary": "O artigo discute as complexidades e as abordagens de engenharia de inferência necessárias para otimizar modelos de decisão em ambientes de produção. O foco é garantir alta taxa de transferência e baixa latência.",
           "tags": [
-            "Groq",
-            "Hardware",
-            "Inference"
+            "Baseten",
+            "Inference Engineering",
+            "Decision Models"
           ],
-          "relevance_score": 7
+          "relevance_score": 8
         }
       ]
     },
@@ -115,22 +102,8 @@
       "description": "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.",
       "featured": false,
       "empty_message": "Nenhuma release open-source de destaque esta semana.",
-      "items": [
-        {
-          "title": "SGLang Releases: v1.0.1",
-          "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
-          "source_name": "SGLang Releases",
-          "why_it_matters": "Atualiza o ecossistema open-source com suporte a novos LLMs e VLMs avançados, aprimorando o motor de inferência.",
-          "summary": "A versão v1.0.1 do SGLang traz centenas de melhorias e suporte oficial a novos modelos de ponta como Qwen4-35B-A3B e Mistral-Large-4. O framework consolida otimizações de KV Cache e execução paralela.",
-          "tags": [
-            "SGLang",
-            "LLM",
-            "Model Serving"
-          ],
-          "relevance_score": 9
-        }
-      ]
+      "items": []
     }
   ],
-  "generated_at": "2026-12-24T03:08:56.176973Z"
+  "generated_at": "2026-12-24T03:28:34.554636Z"
 }

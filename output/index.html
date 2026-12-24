@@ -262,6 +262,31 @@
       <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
       <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
 
+        <!-- Cross-Edition Filtered Results (10 per page, newest first) -->
+        <div id="archive-results" class="hidden flex flex-col gap-4">
+          <div class="p-4 rounded-md border border-light-primary bg-light-primary-container flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-label text-label-md text-light-on-primary-container uppercase" id="archive-heading">Todas as edições</span>
+              <p class="font-body text-body-sm text-light-on-primary-container opacity-90" id="archive-count"></p>
+            </div>
+            <button type="button" id="archive-reset-btn" class="px-3 py-1 rounded border border-light-primary bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer">
+              Voltar à edição
+            </button>
+          </div>
+          <div id="archive-cards" class="flex flex-col gap-4"></div>
+          <div id="archive-pagination" class="hidden flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+            <button type="button" id="prev-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              &larr; Anterior
+            </button>
+            <span id="page-indicator" class="font-label text-label-sm text-light-on-surface-variant tabular-nums"></span>
+            <button type="button" id="next-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              Próxima &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div id="edition-default-view" class="flex flex-col gap-6">
+
         <!-- Compact "Nesta edição" Summary Box -->
         <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
           <div class="flex items-center justify-between gap-2">
@@ -271,7 +296,7 @@
             <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026-12-24</span>
           </div>
           
-          <p class="font-body text-body-md text-light-on-surface">Esta edição traz os principais lançamentos e atualizações de engenharia em ML, destacando inovações em infraestrutura em nuvem, ferramentas open-source e ecossistemas de inferência. Engenheiros encontrarão novidades cruciais sobre otimização de modelos e escalabilidade.</p>
+          <p class="font-body text-body-md text-light-on-surface">Esta edição destaca as mais recentes atualizações de infraestrutura em nuvem, novos lançamentos de modelos na AWS e avanços significativos em plataformas de inferência e otimização de workloads de IA no ecossistema de engenharia.</p>
           
         </div>
 
@@ -290,61 +315,41 @@
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
-              data-source="AWS What's New"
-              data-tags="Core Stack,AWS,Graviton5,Machine Learning"
-              data-search="amazon ec2 c9g instances are now available in additional regions aws what's new a amazon lançou as instâncias ec2 c9g baseadas nos novos processadores aws graviton5 em novas regiões. elas entregam até 35% mais velocidade em machine learning e incorporam o nitro isolation engine. aws graviton5 machine learning">
+              data-source="AWS Machine Learning Blog"
+              data-tags="Core Stack,Amazon Bedrock,Amazon SageMaker AI,Reinforcement Learning"
+              data-search="zuora closes the agent optimization loop: turning production traces for agentic rl with amazon bedrock agentcore and amazon sagemaker ai aws machine learning blog a zuora migrou seu agente de triagem de incidentes para o modelo open-weight qwen3.6-27b utilizando rastreamentos de produção. com o amazon bedrock agentcore e amazon sagemaker ai, a recall em incidentes p2 saltou de 45.3% para 93.3% em tráfego de sombra. amazon bedrock amazon sagemaker ai reinforcement learning">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
+                <span class="font-label text-label-sm text-light-secondary">AWS Machine Learning Blog</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Amazon Bedrock</span>
                 
               </div>
-              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-c9g-instances-additional-regions/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Amazon EC2 C9g instances are now available in additional regions &rarr;
+              <a href="https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">A Amazon lançou as instâncias EC2 C9g baseadas nos novos processadores AWS Graviton5 em novas regiões. Elas entregam até 35% mais velocidade em Machine Learning e incorporam o Nitro Isolation Engine.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A Zuora migrou seu agente de triagem de incidentes para o modelo open-weight Qwen3.6-27B utilizando rastreamentos de produção. Com o Amazon Bedrock AgentCore e Amazon SageMaker AI, a recall em incidentes P2 saltou de 45.3% para 93.3% em tráfego de sombra.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Aumenta drasticamente a performance de computação e Machine Learning com menor latência e melhor custo-benefício para workloads em nuvem.
+                <strong>Por que importa:</strong> Permite otimizar agentes de IA diretamente com dados de produção e reinforcement learning sem depender de rotulagem humana.
               </p>
             </article>
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
               data-source="AWS Machine Learning Blog"
-              data-tags="Core Stack,Model Serving,Latency,Throughput"
-              data-search="set numeric targets in amazon sagemaker ai inference recommendations aws machine learning blog recomendações de inferência do sagemaker ai passaram a suportar alvos numéricos de performance. os usuários podem definir exatas metas de latência, throughput ou custo para obter recomendações prontas para produção. model serving latency throughput">
+              data-tags="Core Stack,LLM,Long-Context,Latency"
+              data-search="cyber security llm training and long-context inference at trendai aws machine learning blog a trendai e a equipe da aws melhoraram a qualidade de raciocínio e a eficiência de inferência de contexto longo para um llm de segurança cibernética. a otimização reduziu a latência p95 na região us-east-1 de 214 segundos para 25 segundos. llm long-context latency">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-label text-label-sm text-light-secondary">AWS Machine Learning Blog</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Model Serving</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">LLM</span>
                 
               </div>
-              <a href="https://aws.amazon.com/blogs/machine-learning/set-numeric-targets-in-amazon-sagemaker-ai-inference-recommendations/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Set numeric targets in Amazon SageMaker AI inference recommendations &rarr;
+              <a href="https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Cyber security LLM training and long-context inference at TrendAI &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Recomendações de inferência do SageMaker AI passaram a suportar alvos numéricos de performance. Os usuários podem definir exatas metas de latência, throughput ou custo para obter recomendações prontas para produção.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A TrendAI e a equipe da AWS melhoraram a qualidade de raciocínio e a eficiência de inferência de contexto longo para um LLM de segurança cibernética. A otimização reduziu a latência P95 na região us-east-1 de 214 segundos para 25 segundos.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Elimina adivinhações no Model Serving, permitindo atingir SLAs precisos de TTFT e TPOT durante o planejamento de capacidade.
-              </p>
-            </article>
-            
-            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
-              data-block="Core Stack"
-              data-source="AWS What's New"
-              data-tags="Core Stack,SageMaker,Distributed Training,AWS RAM"
-              data-search="amazon sagemaker ai flexible training plans now support cross-account sharing with aws ram aws what's new os planos de treinamento flexíveis do amazon sagemaker ai agora integram-se ao aws ram para compartilhamento cross-account. times podem rodar workloads usando capacidade de gpu reservada centralmente sem precisar comprar novas frotas. sagemaker distributed training aws ram">
-              <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
-                
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">SageMaker</span>
-                
-              </div>
-              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Amazon SageMaker AI Flexible Training Plans now support cross-account sharing with AWS RAM &rarr;
-              </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Os Planos de Treinamento Flexíveis do Amazon SageMaker AI agora integram-se ao AWS RAM para compartilhamento cross-account. Times podem rodar workloads usando capacidade de GPU reservada centralmente sem precisar comprar novas frotas.</p>
-              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Otimiza a alocação de GPUs reservadas em grandes organizações, permitindo maior eficiência de custos em treinamento distribuído.
+                <strong>Por que importa:</strong> Reduz drasticamente a latência de inferência de contexto longo em LLMs de cibersegurança mantendo alta acurácia.
               </p>
             </article>
             
@@ -361,8 +366,8 @@
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
               data-source="PyTorch Blog"
-              data-tags="Ecossistema,PyTorch,Distributed Training,Mooncake"
-              data-search="pytorch 2.16 release blog pytorch blog o pytorch 2.16 foi oficialmente lançado com suporte nativo ao mooncake em `torch.distributed._transport`. o novo backend melhora a conectividade em clusters de treinamento distribuído. pytorch distributed training mooncake">
+              data-tags="Ecossistema,PyTorch,vLLM,Hugging Face"
+              data-search="pytorch and vllm partner with hugging face on xet-optimized container images pytorch blog pytorch e vllm firmaram parceria com a hugging face no lançamento do registro de containers otimizado por xet (cr.hf.co). a iniciativa visa melhorar a eficiência no gerenciamento de imagens e distribuição de artefatos para workloads de ia. pytorch vllm hugging face">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
                   <span class="font-label text-label-md text-light-on-surface-variant">PyTorch Blog • 2026-12-24</span>
@@ -370,20 +375,20 @@
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">PyTorch</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Distributed Training</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">vLLM</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Mooncake</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Hugging Face</span>
                     
                   </div>
                 </div>
-                <a href="https://pytorch.org/blog/pytorch-2-16-release-blog/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  PyTorch 2.16 Release Blog &rarr;
+                <a href="https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  PyTorch and vLLM partner with Hugging Face on Xet-optimized container images &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">O PyTorch 2.16 foi oficialmente lançado com suporte nativo ao Mooncake em `torch.distributed._transport`. O novo backend melhora a conectividade em clusters de treinamento distribuído.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">PyTorch e vLLM firmaram parceria com a Hugging Face no lançamento do registro de containers otimizado por Xet (cr.hf.co). A iniciativa visa melhorar a eficiência no gerenciamento de imagens e distribuição de artefatos para workloads de IA.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Introduz novos backends de transporte essenciais para otimizar o treinamento distribuído de foundation models.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Acelera e otimiza o carregamento de containers e dependências para fluxos de trabalho com PyTorch e vLLM.
                 </p>
               </div>
             </article>
@@ -391,8 +396,8 @@
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
               data-source="Together AI Blog"
-              data-tags="Ecossistema,Together AI,Model Serving,A/B Testing"
-              data-search="inference a/b test models in production shadow traffic proves a candidate is operationally sound. it can't tell you if users like it better. run the split at the endpoint instead of in your app code. together ai blog a together ai publicou diretrizes sobre como rodar testes a/b e shadow traffic diretamente no nível do endpoint de inferência. isso garante maior segurança na avaliação de candidatos a modelos em produção. together ai model serving a/b testing">
+              data-tags="Ecossistema,Together AI,Model Serving,Inference"
+              data-search="inference the production platform for open-weight ai inference run open models in production with full control over performance, cost, and quality. deploy in minutes, roll out safely, and scale to your slos. together ai blog a plataforma de inferência da together ai permite rodar modelos abertos em produção com foco em escalabilidade para atender a slos rigorosos. a solução simplifica o deploy rápido e o rollout seguro. together ai model serving inference">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
                   <span class="font-label text-label-md text-light-on-surface-variant">Together AI Blog • 2026-12-24</span>
@@ -402,84 +407,54 @@
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Serving</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">A/B Testing</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference</span>
                     
                   </div>
                 </div>
-                <a href="https://www.together.ai/blog/a-b-test-models-in-production" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Inference A/B test models in production Shadow traffic proves a candidate is operationally sound. It can't tell you if users like it better. Run the split at the endpoint instead of in your app code. &rarr;
+                <a href="https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Inference The production platform for open-weight AI inference Run open models in production with full control over performance, cost, and quality. Deploy in minutes, roll out safely, and scale to your SLOs. &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Together AI publicou diretrizes sobre como rodar testes A/B e shadow traffic diretamente no nível do endpoint de inferência. Isso garante maior segurança na avaliação de candidatos a modelos em produção.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A plataforma de inferência da Together AI permite rodar modelos abertos em produção com foco em escalabilidade para atender a SLOs rigorosos. A solução simplifica o deploy rápido e o rollout seguro.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Melhora a confiabilidade de testes A/B de LLMs diretamente no Model Serving, desacoplando a lógica da aplicação.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Fornece controle total de performance, custo e qualidade na execução de modelos open-weight em produção.
                 </p>
               </div>
             </article>
             
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
-              data-source="Groq Blog"
-              data-tags="Ecossistema,Groq,Hardware,Inference"
-              data-search="fundraising groq raises $1 billion to build the world's leading ai inference cloud august 17, 2026 groq blog a groq garantiu uma rodada de financiamento massiva para expandir sua nuvem de inferência baseada em lpu. os recursos serão direcionados para escalar capacidade global de processamento de ia. groq hardware inference">
+              data-source="Baseten Blog"
+              data-tags="Ecossistema,Baseten,Inference Engineering,Decision Models"
+              data-search="inference engineering for decision models baseten blog o artigo discute as complexidades e as abordagens de engenharia de inferência necessárias para otimizar modelos de decisão em ambientes de produção. o foco é garantir alta taxa de transferência e baixa latência. baseten inference engineering decision models">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-24</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Baseten Blog • 2026-12-24</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Groq</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Baseten</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Hardware</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference Engineering</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Decision Models</span>
                     
                   </div>
                 </div>
-                <a href="https://groq.com/newsroom/groq-closes-usd350-million-series-a-building-the-world-s-leading-ai-inference-cloud" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Fundraising Groq raises $1 billion to build the world's leading AI inference cloud August 17, 2026 &rarr;
+                <a href="https://www.baseten.co/blog/inference-engineering-for-decision-models/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Inference engineering for decision models &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Groq garantiu uma rodada de financiamento massiva para expandir sua nuvem de inferência baseada em LPU. Os recursos serão direcionados para escalar capacidade global de processamento de IA.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">O artigo discute as complexidades e as abordagens de engenharia de inferência necessárias para otimizar modelos de decisão em ambientes de produção. O foco é garantir alta taxa de transferência e baixa latência.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Expande a disponibilidade de hardware LPU e infraestrutura dedicada para inferência de baixíssima latência em larga escala.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Aborda técnicas avançadas de engenharia de inferência voltadas especificamente para modelos de decisão.
                 </p>
               </div>
             </article>
             
           
             
-            
-            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
-              data-block="Open-Source"
-              data-source="SGLang Releases"
-              data-tags="Open-Source,SGLang,LLM,Model Serving"
-              data-search="sglang releases: v1.0.1 sglang releases a versão v1.0.1 do sglang traz centenas de melhorias e suporte oficial a novos modelos de ponta como qwen4-35b-a3b e mistral-large-4. o framework consolida otimizações de kv cache e execução paralela. sglang llm model serving">
-              <header class="flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">SGLang Releases • 2026-12-24</span>
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">SGLang</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">LLM</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Serving</span>
-                    
-                  </div>
-                </div>
-                <a href="https://github.com/sgl-project/sglang/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  SGLang Releases: v1.0.1 &rarr;
-                </a>
-              </header>
-              <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A versão v1.0.1 do SGLang traz centenas de melhorias e suporte oficial a novos modelos de ponta como Qwen4-35B-A3B e Mistral-Large-4. O framework consolida otimizações de KV Cache e execução paralela.</p>
-                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Atualiza o ecossistema open-source com suporte a novos LLMs e VLMs avançados, aprimorando o motor de inferência.
-                </p>
-              </div>
-            </article>
             
           
 
@@ -487,6 +462,7 @@
             <p class="font-title text-title-sm text-light-on-surface">Nenhuma notícia encontrada para este filtro nesta edição.</p>
             <p class="font-body text-body-sm text-light-on-surface-variant">Tente selecionar outra disciplina ou limpar o filtro de empresa.</p>
           </div>
+        </div>
         </div>
       </section>
 
@@ -578,35 +554,132 @@
       let currentTag = "Todas";
       let currentCompany = null;
 
+      const PAGE_SIZE = 10;
+      const ARCHIVE_URL = "editions/archive.json";
+      let currentPage = 1;
+      let archiveCache = null;
+
       const cards = Array.from(document.querySelectorAll(".news-card"));
-      const emptyState = document.getElementById("empty-filter-state");
+      const defaultView = document.getElementById("edition-default-view");
+      const archiveResults = document.getElementById("archive-results");
+      const archiveCards = document.getElementById("archive-cards");
+      const archiveHeading = document.getElementById("archive-heading");
+      const archiveCount = document.getElementById("archive-count");
+      const paginationEl = document.getElementById("archive-pagination");
+      const prevBtn = document.getElementById("prev-page-btn");
+      const nextBtn = document.getElementById("next-page-btn");
+      const pageIndicator = document.getElementById("page-indicator");
       const filterBar = document.getElementById("active-filter-bar");
       const filterLabel = document.getElementById("active-filter-label");
 
-      function applyFilters() {
-        let visibleCount = 0;
-        cards.forEach(function (card) {
-          const tags = (card.getAttribute("data-tags") || "").toLowerCase();
-          const search = card.getAttribute("data-search") || "";
-          const matchTag = currentTag === "Todas" || tags.indexOf(currentTag.toLowerCase()) !== -1;
-          const matchCompany = !currentCompany || search.indexOf(currentCompany.toLowerCase()) !== -1;
-          const show = matchTag && matchCompany;
-          card.hidden = !show;
-          if (show) visibleCount++;
-        });
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-        if (emptyState) {
-          emptyState.classList.toggle("hidden", visibleCount > 0);
+      async function loadArchiveItems() {
+        if (archiveCache !== null) return archiveCache;
+        try {
+          const res = await fetch(ARCHIVE_URL);
+          if (!res.ok) throw new Error("archive fetch failed");
+          const data = await res.json();
+          archiveCache = data.items || [];
+        } catch (_err) {
+          archiveCache = cards.map(function (c) {
+            return {
+              edition_date: "2026-12-24",
+              block_tag: c.getAttribute("data-block") || "",
+              title: (c.querySelector("a") ? c.querySelector("a").textContent.replace(/\s*→\s*$/, "") : ""),
+              url: (c.querySelector("a") ? c.querySelector("a").getAttribute("href") : "#"),
+              source_name: c.getAttribute("data-source") || "",
+              summary: "",
+              why_it_matters: "",
+              tags: (c.getAttribute("data-tags") || "").split(",").filter(Boolean),
+              _search: c.getAttribute("data-search") || "",
+            };
+          });
+        }
+        return archiveCache;
+      }
+
+      async function applyFilters() {
+        const hasFilter = currentTag !== "Todas" || currentCompany !== null;
+
+        if (!hasFilter) {
+          defaultView.classList.remove("hidden");
+          archiveResults.classList.add("hidden");
+          filterBar.classList.add("hidden");
+          return;
         }
 
-        if (currentTag !== "Todas" || currentCompany) {
-          filterBar.classList.remove("hidden");
-          const parts = [];
-          if (currentCompany) parts.push(currentCompany);
-          if (currentTag !== "Todas") parts.push(currentTag);
-          filterLabel.textContent = parts.join(" • ") + " (limpar)";
+        defaultView.classList.add("hidden");
+        archiveResults.classList.remove("hidden");
+        filterBar.classList.remove("hidden");
+
+        const parts = [];
+        if (currentCompany) parts.push(currentCompany);
+        if (currentTag !== "Todas") parts.push(currentTag);
+        const label = parts.join(" • ");
+        filterLabel.textContent = label + " (limpar)";
+        archiveHeading.textContent = "Todas as edições • " + label;
+
+        const allItems = await loadArchiveItems();
+        const filtered = allItems.filter(function (item) {
+          const tagsStr = ([item.block_tag || ""].concat(item.tags || [])).join(",").toLowerCase();
+          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.tags || []).join(" "))).toLowerCase();
+          const matchTag = currentTag === "Todas" || tagsStr.indexOf(currentTag.toLowerCase()) !== -1;
+          const matchCompany = !currentCompany || searchStr.indexOf(currentCompany.toLowerCase()) !== -1;
+          return matchTag && matchCompany;
+        });
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        archiveCount.textContent = total === 0
+          ? "Nenhuma notícia encontrada em todo o histórico."
+          : "Mostrando " + (start + 1) + "–" + (start + pageItems.length) + " de " + total + " notícia(s) (mais recentes primeiro)";
+
+        if (pageItems.length === 0) {
+          archiveCards.innerHTML =
+            '<div class="p-8 rounded-md border border-light-outline-variant bg-light-surface text-center">' +
+            '<p class="font-title text-title-sm text-light-on-surface">Nenhuma notícia encontrada para este filtro.</p>' +
+            '</div>';
         } else {
-          filterBar.classList.add("hidden");
+          archiveCards.innerHTML = pageItems.map(function (item) {
+            const badges = (item.tags || []).map(function (t) {
+              return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">' + escapeHtml(t) + '</span>';
+            }).join(" ");
+            return (
+              '<article class="p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors">' +
+                '<div class="flex items-center justify-between gap-3 flex-wrap">' +
+                  '<span class="font-label text-label-md text-light-on-surface-variant">' + escapeHtml(item.source_name) + ' • ' + escapeHtml(item.edition_date) + '</span>' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' + badges + '</div>' +
+                '</div>' +
+                '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">' +
+                  escapeHtml(item.title) + ' &rarr;' +
+                '</a>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(item.summary) + '</p>' +
+                '<p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">' +
+                  '<strong class="font-semibold text-light-primary">Por que importa:</strong> ' + escapeHtml(item.why_it_matters) +
+                '</p>' +
+              '</article>'
+            );
+          }).join("");
+        }
+
+        if (total > PAGE_SIZE) {
+          paginationEl.classList.remove("hidden");
+          prevBtn.disabled = currentPage <= 1;
+          nextBtn.disabled = currentPage >= totalPages;
+          pageIndicator.textContent = "Página " + currentPage + " de " + totalPages;
+        } else {
+          paginationEl.classList.add("hidden");
         }
       }
 
@@ -614,6 +687,7 @@
         btn.addEventListener("click", function () {
           const comp = btn.getAttribute("data-company");
           currentCompany = (currentCompany === comp) ? null : comp;
+          currentPage = 1;
           document.querySelectorAll(".company-pill").forEach(function (b) {
             const active = b.getAttribute("data-company") === currentCompany;
             if (b.getAttribute("data-spotlight") === "true") {
@@ -632,6 +706,7 @@
       document.querySelectorAll("#tag-menu .tag-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           currentTag = btn.getAttribute("data-tag");
+          currentPage = 1;
           document.querySelectorAll("#tag-menu .tag-btn").forEach(function (b) {
             const active = b === btn;
             b.setAttribute("aria-pressed", active ? "true" : "false");
@@ -645,9 +720,10 @@
         });
       });
 
-      document.getElementById("clear-filters").addEventListener("click", function () {
+      function resetAllFilters() {
         currentCompany = null;
         currentTag = "Todas";
+        currentPage = 1;
         document.querySelectorAll(".company-pill").forEach(function (b) {
           b.classList.remove("ring-2", "ring-light-secondary", "bg-light-primary-container", "text-light-on-primary-container", "border-light-primary");
         });
@@ -661,6 +737,21 @@
           b.classList.toggle("text-light-on-surface-variant", !active);
         });
         applyFilters();
+      }
+
+      document.getElementById("clear-filters").addEventListener("click", resetAllFilters);
+      document.getElementById("archive-reset-btn").addEventListener("click", resetAllFilters);
+      prevBtn.addEventListener("click", function () {
+        if (currentPage > 1) {
+          currentPage--;
+          applyFilters();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      nextBtn.addEventListener("click", function () {
+        currentPage++;
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       const form = document.getElementById("subscribe-form");

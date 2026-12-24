@@ -1,0 +1,612 @@
+{
+  "items": [
+    {
+      "edition_date": "2026-12-24",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
+      "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
+      "source_name": "AWS Machine Learning Blog",
+      "summary": "A Zuora migrou seu agente de triagem de incidentes para o modelo open-weight Qwen3.6-27B utilizando rastreamentos de produção. Com o Amazon Bedrock AgentCore e Amazon SageMaker AI, a recall em incidentes P2 saltou de 45.3% para 93.3% em tráfego de sombra.",
+      "why_it_matters": "Permite otimizar agentes de IA diretamente com dados de produção e reinforcement learning sem depender de rotulagem humana.",
+      "tags": [
+        "Amazon Bedrock",
+        "Amazon SageMaker AI",
+        "Reinforcement Learning"
+      ]
+    },
+    {
+      "edition_date": "2026-12-24",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Cyber security LLM training and long-context inference at TrendAI",
+      "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
+      "source_name": "AWS Machine Learning Blog",
+      "summary": "A TrendAI e a equipe da AWS melhoraram a qualidade de raciocínio e a eficiência de inferência de contexto longo para um LLM de segurança cibernética. A otimização reduziu a latência P95 na região us-east-1 de 214 segundos para 25 segundos.",
+      "why_it_matters": "Reduz drasticamente a latência de inferência de contexto longo em LLMs de cibersegurança mantendo alta acurácia.",
+      "tags": [
+        "LLM",
+        "Long-Context",
+        "Latency"
+      ]
+    },
+    {
+      "edition_date": "2026-12-24",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "PyTorch and vLLM partner with Hugging Face on Xet-optimized container images",
+      "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/",
+      "source_name": "PyTorch Blog",
+      "summary": "PyTorch e vLLM firmaram parceria com a Hugging Face no lançamento do registro de containers otimizado por Xet (cr.hf.co). A iniciativa visa melhorar a eficiência no gerenciamento de imagens e distribuição de artefatos para workloads de IA.",
+      "why_it_matters": "Acelera e otimiza o carregamento de containers e dependências para fluxos de trabalho com PyTorch e vLLM.",
+      "tags": [
+        "PyTorch",
+        "vLLM",
+        "Hugging Face"
+      ]
+    },
+    {
+      "edition_date": "2026-12-24",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Inference The production platform for open-weight AI inference Run open models in production with full control over performance, cost, and quality. Deploy in minutes, roll out safely, and scale to your SLOs.",
+      "url": "https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference",
+      "source_name": "Together AI Blog",
+      "summary": "A plataforma de inferência da Together AI permite rodar modelos abertos em produção com foco em escalabilidade para atender a SLOs rigorosos. A solução simplifica o deploy rápido e o rollout seguro.",
+      "why_it_matters": "Fornece controle total de performance, custo e qualidade na execução de modelos open-weight em produção.",
+      "tags": [
+        "Together AI",
+        "Model Serving",
+        "Inference"
+      ]
+    },
+    {
+      "edition_date": "2026-12-24",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Inference engineering for decision models",
+      "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
+      "source_name": "Baseten Blog",
+      "summary": "O artigo discute as complexidades e as abordagens de engenharia de inferência necessárias para otimizar modelos de decisão em ambientes de produção. O foco é garantir alta taxa de transferência e baixa latência.",
+      "why_it_matters": "Aborda técnicas avançadas de engenharia de inferência voltadas especificamente para modelos de decisão.",
+      "tags": [
+        "Baseten",
+        "Inference Engineering",
+        "Decision Models"
+      ]
+    },
+    {
+      "edition_date": "2026-12-21",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Amazon EC2 G7 instances now available in AWS GovCloud (US-West) Region",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-g7-govcloud-west/",
+      "source_name": "AWS What's New",
+      "summary": "As instâncias Amazon EC2 G7, equipadas com GPUs NVIDIA RTX PRO 4500 Blackwell Server Edition, foram lançadas na região AWS GovCloud (US-West). Elas entregam até 4,6x mais performance em inferência de IA e melhorias em análises de dados e processamento gráfico comparadas às instâncias G6.",
+      "why_it_matters": "Aumenta drasticamente a performance de Model Serving e workloads de inferência em ambientes regulados.",
+      "tags": [
+        "AWS",
+        "GPU",
+        "Model Serving"
+      ]
+    },
+    {
+      "edition_date": "2026-12-21",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Amazon SageMaker Flexible Training Plans now support training and inference on same capacity",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility/",
+      "source_name": "AWS What's New",
+      "summary": "Os planos flexíveis de treinamento do SageMaker AI passaram a suportar múltiplos tipos de recursos na mesma capacidade reservada. Agora é possível realizar Distributed Training, HyperPod e endpoints de Model Serving utilizando a mesma reserva de hardware.",
+      "why_it_matters": "Otimiza o aproveitamento financeiro do cluster de GPUs ao unificar o ciclo de vida de desenvolvimento e serving.",
+      "tags": [
+        "AWS SageMaker",
+        "Distributed Training",
+        "Model Serving"
+      ]
+    },
+    {
+      "edition_date": "2026-12-21",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "SageMaker AI Inference Recommendations adds numeric performance targets",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/",
+      "source_name": "AWS What's New",
+      "summary": "O Amazon SageMaker AI Inference Recommendations agora permite configurar metas numéricas específicas de performance, como TTFT máximo ou custo por milhão de tokens. O sistema avalia e classifica as melhores configurações de infraestrutura com base nesses limites exatos.",
+      "why_it_matters": "Permite alinhar rigorosamente os custos de infraestrutura aos SLAs de latência e throughput necessários em produção.",
+      "tags": [
+        "AWS SageMaker",
+        "Latency",
+        "Throughput"
+      ]
+    },
+    {
+      "edition_date": "2026-12-21",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Any Image, Any GPU, One Command",
+      "url": "https://modal.com/blog/any-image-any-gpu",
+      "source_name": "Modal Blog",
+      "summary": "A Modal lançou recursos simplificados para execução de imagens arbitrárias em qualquer tipo de GPU utilizando comandos unificados. A inovação agiliza o ciclo de desenvolvimento e implantação de pipelines de machine learning em infraestruturas elásticas.",
+      "why_it_matters": "Reduz drasticamente o atrito no provisionamento de ambientes heterogêneos para cargas de trabalho em nuvem.",
+      "tags": [
+        "Modal",
+        "GPU",
+        "Cloud Infrastructure"
+      ]
+    },
+    {
+      "edition_date": "2026-12-21",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "StepFun Step 5 API: pricing, context window and code",
+      "url": "https://www.together.ai/blog/step-5-api",
+      "source_name": "Together AI Blog",
+      "summary": "A Together AI disponibilizou a API do StepFun Step 5 oferecendo uma janela de contexto de 1 milhão de tokens com custos competitivos por token de entrada e saída. A integração traz facilidade de uso para aplicações que lidam com grandes volumes de dados textuais.",
+      "why_it_matters": "Oferece novas opções de modelos com janelas de contexto estendidas para arquiteturas de alta escala.",
+      "tags": [
+        "Together AI",
+        "Model Serving",
+        "Context Window"
+      ]
+    },
+    {
+      "edition_date": "2026-12-21",
+      "block_id": "opensource",
+      "block_tag": "Open-Source",
+      "title": "NVIDIA TensorRT-LLM Releases: v1.4.0rc8",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc8",
+      "source_name": "NVIDIA TensorRT-LLM Releases",
+      "summary": "A versão v1.4.0rc8 do TensorRT-LLM traz correções importantes e alertas sobre o gerenciador de KV Cache V2 e estratégias de offloading. Desenvolvedores devem revisar comportamentos de chunked prefill e decodificação especulativa antes de atualizar ambientes de produção.",
+      "why_it_matters": "Atualiza ferramentas críticas de otimização de inferência e gestão de KV Cache para placas NVIDIA.",
+      "tags": [
+        "TensorRT-LLM",
+        "KV Cache",
+        "Quantization"
+      ]
+    },
+    {
+      "edition_date": "2026-12-17",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Monitoramento de modelos online com IA generativa no otimizador do SageMaker AI",
+      "url": "https://aws.amazon.com/blogs/machine-learning/monitor-compare-and-improve-models-with-generative-ai-online-model-monitoring-in-sagemaker-ai-optimizer/",
+      "source_name": "AWS Machine Learning Blog",
+      "summary": "O monitoramento online de modelos do Amazon SageMaker AI pontua as respostas em tempo real contra uma barra de qualidade a cada poucos minutos. A configuração ponta a ponta identifica regressões em RAGs e avalia modelos mais baratos em shadow testing.",
+      "why_it_matters": "Automatiza a detecção de regressões em produção sem a necessidade de rótulos de ground-truth.",
+      "tags": [
+        "SageMaker AI",
+        "Model Monitoring",
+        "LLMOps"
+      ]
+    },
+    {
+      "edition_date": "2026-12-17",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "OpenAI GPT-6.3 Astra geralmente disponível no Amazon Bedrock",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+      "source_name": "AWS What's New",
+      "summary": "A AWS anunciou a disponibilidade geral do OpenAI GPT-6.3 Astra no Amazon Bedrock. O sucessor do GPT-6.2 Astra traz maior velocidade e capacidade de contexto estendido para tarefas de engenharia, análise de dados e design visual.",
+      "why_it_matters": "Disponibiliza o modelo carro-chefe da OpenAI para fluxos corporativos complexos diretamente na infraestrutura gerenciada do Bedrock.",
+      "tags": [
+        "Amazon Bedrock",
+        "OpenAI",
+        "Model Serving"
+      ]
+    },
+    {
+      "edition_date": "2026-12-17",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Amazon Bedrock agora suporta Claude Haiku 5.5 através de inferência cross-Region geográfica na Índia",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
+      "source_name": "AWS What's New",
+      "summary": "O Amazon Bedrock passou a oferecer o modelo Claude Haiku 5.5 utilizando inferência cross-Region nas regiões de Mumbai e Hyderabad. Essa atualização processa as requisições internamente no país, atendendo a indústrias reguladas e ao setor público.",
+      "why_it_matters": "Permite atender a rígidos requisitos de residência de dados locais para cargas de trabalho de alta vazão na Índia.",
+      "tags": [
+        "Amazon Bedrock",
+        "Inferência",
+        "Compliance"
+      ]
+    },
+    {
+      "edition_date": "2026-12-17",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Apresentando o Mamba-3: o SSM construído para inferência na Together AI",
+      "url": "https://www.together.ai/blog/mamba-3",
+      "source_name": "Together AI Blog",
+      "summary": "A Together AI lançou o Mamba-3, um State Space Model (SSM) desenvolvido especificamente para otimizar a inferência. O modelo promete desempenho superior na etapa de decode em comparação aos Transformers tradicionais.",
+      "why_it_matters": "Oferece uma alternativa aos Transformers com decodificação mais rápida e forte desempenho de inferência.",
+      "tags": [
+        "Together AI",
+        "Mamba-3",
+        "Inferência"
+      ]
+    },
+    {
+      "edition_date": "2026-12-17",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Meta e NVIDIA aceleram carga de trabalho de pré-treinamento Muse Spark com TorchTitan",
+      "url": "https://pytorch.org/blog/meta-and-nvidia-accelerate-a-muse-spark-open-pretraining-workload-4x-on-vera-rubin-nvl72-with-torchtitan/",
+      "source_name": "PyTorch Blog",
+      "summary": "A equipe do PyTorch da Meta e a NVIDIA otimizaram uma carga de trabalho baseada no Muse Spark Open pretraining. O uso do TorchTitan em conjunto com os nós Vera Rubin NVL72 entregou um ganho de desempenho de 4 vezes em relação à linha de base anterior.",
+      "why_it_matters": "Gera um ganho de 4x no throughput de pré-treinamento distribuído em hardware de última geração.",
+      "tags": [
+        "PyTorch",
+        "Distributed Training",
+        "NVIDIA"
+      ]
+    },
+    {
+      "edition_date": "2026-12-17",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Como a Decagon implementou Voice AI em tempo real no Modal",
+      "url": "https://modal.com/blog/decagon-case-study",
+      "source_name": "Modal Blog",
+      "summary": "Um novo estudo de caso detalha como a Decagon utilizou a infraestrutura serverless do Modal para colocar em produção um sistema de inteligência artificial de voz em tempo real. A arquitetura permitiu escalar eficientemente cargas de trabalho de áudio sensíveis à latência.",
+      "why_it_matters": "Demonstra a viabilidade de arquiteturas serverless de alta performance para latências ultrabaixas em áudio.",
+      "tags": [
+        "Modal",
+        "Voice AI",
+        "Serverless GPU"
+      ]
+    },
+    {
+      "edition_date": "2026-12-17",
+      "block_id": "opensource",
+      "block_tag": "Open-Source",
+      "title": "NVIDIA TensorRT-LLM Lança v1.4.0rc7 com Novas Correções e Alertas",
+      "url": "https://github.com/NVIDIA/TensorRT-LLM/releases/tag/v1.4.0rc7",
+      "source_name": "NVIDIA TensorRT-LLM Releases",
+      "summary": "A versão v1.4.0rc7 do TensorRT-LLM traz atualizações importantes, destacando cuidados operacionais como o tempo de inicialização estendido do KV cache manager V2 em hardwares GB200 e ajustes de carregamento de pesos com NVFP4.",
+      "why_it_matters": "Atenção a gargalos de inicialização e gerenciamento de KV Cache ao atualizar clusters com arquiteturas GB200.",
+      "tags": [
+        "TensorRT-LLM",
+        "KV Cache",
+        "Quantization"
+      ]
+    },
+    {
+      "edition_date": "2026-12-13",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "AWS HealthOmics now supports G7 and G7e instances",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/healthomics-g7-g7e-instances/",
+      "source_name": "AWS What's New",
+      "summary": "O AWS HealthOmics adicionou suporte às instâncias G7 e G7e equipadas com GPUs NVIDIA RTX PRO Blackwell. Essas instâncias entregam maior largura de banda de memória e desempenho de inferência substancialmente superior em relação à geração anterior para cargas de bioinformática.",
+      "why_it_matters": "Aumenta drasticamente a performance em inferência biológica com GPUs NVIDIA Blackwell.",
+      "tags": [
+        "AWS",
+        "GPU",
+        "Inferência"
+      ]
+    },
+    {
+      "edition_date": "2026-12-13",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Accelerate data preparation with the Amazon SageMaker AI optimizer",
+      "url": "https://aws.amazon.com/blogs/machine-learning/accelerate-data-preparation-with-the-amazon-sagemaker-ai-optimizer/",
+      "source_name": "AWS Machine Learning Blog",
+      "summary": "O Amazon SageMaker AI optimizer introduz uma experiência guiada para acelerar a preparação de dados para treinamento. A ferramenta automatiza a geração de dados sintéticos, pontuação de qualidade e rotulagem para acelerar o ciclo de desenvolvimento de modelos.",
+      "why_it_matters": "Agiliza o pipeline de preparação de dados com automação guiada por agentes.",
+      "tags": [
+        "Amazon SageMaker",
+        "Data Prep",
+        "Fine-Tuning"
+      ]
+    },
+    {
+      "edition_date": "2026-12-13",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Inference Configuring Dedicated Model Inference",
+      "url": "https://www.together.ai/blog/configuring-dedicated-model-inference",
+      "source_name": "Together AI Blog",
+      "summary": "A Together AI detalhou seu modelo de recursos de três partes para Model Serving dedicado, compreendendo endpoints, deployments e configurações. A arquitetura emprega roteamento ciente de capacidade para garantir SLOs rigorosos em ambientes de alta escala.",
+      "why_it_matters": "Garante maior previsibilidade de performance e controle de capacidade em produção.",
+      "tags": [
+        "Together AI",
+        "Model Serving",
+        "Infraestrutura"
+      ]
+    },
+    {
+      "edition_date": "2026-12-13",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Introducing our Training API Product Oct 22, 2026",
+      "url": "https://modal.com/blog/introducing-training-api",
+      "source_name": "Modal Blog",
+      "summary": "A Modal lançou sua API dedicada de Training, facilitando a orquestração e execução de fluxos de treinamento e fine-tuning em sua nuvem serverless. A novidade elimina o overhead tradicional no gerenciamento de clusters de treinamento.",
+      "why_it_matters": "Simplifica a execução de cargas de treinamento distribuído em infraestrutura serverless.",
+      "tags": [
+        "Modal",
+        "Distributed Training",
+        "Serverless"
+      ]
+    },
+    {
+      "edition_date": "2026-12-13",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Audited zero data retention for inference",
+      "url": "https://www.baseten.co/blog/audited-zero-data-retention-for-inference/",
+      "source_name": "Baseten Blog",
+      "summary": "A Baseten anunciou a disponibilidade de Zero Data Retention auditado para cargas de inferência. Essa funcionalidade garante que dados de requisições de clientes não sejam retidos após o processamento, atendendo a requisitos estritos de segurança corporativa.",
+      "why_it_matters": "Assegura conformidade rigorosa e privacidade de dados em cargas de Model Serving empresarial.",
+      "tags": [
+        "Baseten",
+        "Security",
+        "Model Serving"
+      ]
+    },
+    {
+      "edition_date": "2026-12-13",
+      "block_id": "opensource",
+      "block_tag": "Open-Source",
+      "title": "Hugging Face TRL Releases: v1.20.0",
+      "url": "https://github.com/huggingface/trl/releases/tag/v1.20.0",
+      "source_name": "Hugging Face TRL Releases",
+      "summary": "A biblioteca TRL lançou a versão v1.20.0 com suporte a AsyncGRPO tree-packing para modelos como Qwen4 e Qwen3.8-Flash-Next. O uso de kernels Triton dedicados otimiza camadas indexadas e acelera consideravelmente o loop de treino em GPUs H100.",
+      "why_it_matters": "Acelera dramaticamente o treinamento de modelos MoE avançados através de novos kernels de atenção indexada.",
+      "tags": [
+        "Hugging Face",
+        "TRL",
+        "Distributed Training",
+        "Triton"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Introducing the new Amazon Bedrock console",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-new-console-runtime/",
+      "source_name": "AWS What's New",
+      "summary": "O Amazon Bedrock lançou um console totalmente reformulado integrado ao endpoint bedrock-runtime. A nova interface simplifica a descoberta de modelos, testes no Workbench e acesso via API para acelerar ciclos de desenvolvimento.",
+      "why_it_matters": "A unificação do fluxo de descoberta e testes agiliza a transição de protótipos para ambientes de produção em larga escala.",
+      "tags": [
+        "Amazon Bedrock",
+        "Model Serving"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Claude Sonnet 5.5 on Amazon Bedrock cross-Region inference is now available in Japan",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/",
+      "source_name": "AWS What's New",
+      "summary": "O Claude Sonnet 5.5 da Anthropic passou a suportar inferência cross-Region utilizando as regiões de Tóquio e Osaka no Japão. O perfil geográfico direciona requisições automaticamente para manter o Throughput elevado durante picos de demanda.",
+      "why_it_matters": "Garante alta disponibilidade e balanceamento de carga para workloads reguladas sem violar restrições de residência de dados.",
+      "tags": [
+        "Model Serving",
+        "Throughput"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Web Search on Amazon Bedrock now available for OpenAI GPT models on the bedrock-runtime endpoint",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-web-search-runtime/",
+      "source_name": "AWS What's New",
+      "summary": "A ferramenta de busca na web do Amazon Bedrock agora está disponível no endpoint bedrock-runtime para modelos GPT da OpenAI. Ela executa o rastreamento nativamente na AWS, garantindo isolamento e suporte a inferência cross-Region.",
+      "why_it_matters": "Permite adicionar grounding via web em tempo de execução sem alterar endpoints ou comprometer a residência de dados.",
+      "tags": [
+        "AWS Bedrock",
+        "Grounding"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Amazon SageMaker AI now announces integration with AWS Glue Data Catalog and AWS Context",
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-ai-now-announces-integration-with-aws-glue-data-catalog-and-aws-context/",
+      "source_name": "AWS Machine Learning Blog",
+      "summary": "O Amazon SageMaker AI integrou-se ao AWS Glue Data Catalog e ao AWS Context. Com isso, equipes de engenharia podem gerenciar modelos, grupos de features e datasets sob o mesmo framework de governança e linhagem usado em análises.",
+      "why_it_matters": "Simplifica a governança de ativos de ML ao reutilizar permissões e catálogos analíticos existentes.",
+      "tags": [
+        "SageMaker AI",
+        "MLOps"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Inference Making open models work for long-horizon agentic workloads Every agent turn resends the full session. Together AI and Ollama break down how to protect the prefix cache, from the harness to the GPU.",
+      "url": "https://www.together.ai/blog/making-open-models-work-for-long-horizon-agentic-workloads",
+      "source_name": "Together AI Blog",
+      "summary": "Together AI e Ollama detalham estratégias para otimizar e proteger o prefix cache em fluxos de agentes de longo prazo. A análise aborda desde a camada de orquestração até a otimização de memória na GPU.",
+      "why_it_matters": "Proteger o KV Cache em turnos longos de agentes reduz drasticamente a latência de TTFT em conversas complexas.",
+      "tags": [
+        "KV Cache",
+        "TTFT"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Reprogramming kernels for Rubin Rubin is here. Read what we learned optimizing LLM inference on it. Research",
+      "url": "https://modal.com/blog/reprogramming-rubin",
+      "source_name": "Modal Blog",
+      "summary": "A Modal publicou análises sobre o processo de otimização de kernels de inferência para a nova arquitetura de hardware Rubin. O estudo aborda os desafios de reescrever operações de baixo nível para extrair o máximo desempenho computacional.",
+      "why_it_matters": "Otimizações precatas de kernels em novas arquiteturas de hardware desbloqueiam ganhos expressivos de eficiência na inferência de LLMs.",
+      "tags": [
+        "GPU",
+        "Quantization"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Introducing Claude Opus 5.5 Claude Opus 5.5 leads in agentic coding and knowledge work, and costs 40% less to run than Opus 5 on typical workloads.",
+      "url": "https://www.anthropic.com/claude-opus-5-5",
+      "source_name": "Anthropic News",
+      "summary": "A Anthropic lançou o Claude Opus 5.5, focado em programação agêntica e tarefas de alta complexidade. O novo modelo oferece ganhos substanciais de performance reduzindo em 40% o custo de execução em relação à versão anterior.",
+      "why_it_matters": "Reduções expressivas no custo operacional por token viabilizam a implantação de agentes autônomos complexos em escala.",
+      "tags": [
+        "Model Serving",
+        "Batch Inference"
+      ]
+    },
+    {
+      "edition_date": "2026-12-11",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Introducing Claude Fable 5.2 and Claude Mythos 5.2 Our most capable models for daunting technical work, Claude Fable 5.2 and Claude Mythos 5.2 set a new bar in coding, finance, and the sciences.",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "source_name": "Anthropic News",
+      "summary": "A Anthropic anunciou o Claude Fable 5.2 e o Claude Mythos 5.2, projetados especificamente para lidar com demandas complexas nas áreas de engenharia de software, finanças e ciências avançadas.",
+      "why_it_matters": "Novos modelos de fronteira ampliam os limites de capacidade em tarefas técnicas pesadas que exigem alta precisão de raciocínio.",
+      "tags": [
+        "Foundation Models",
+        "Model Serving"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "GLM 5.4 by Z.ai is now generally available on Amazon Bedrock",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/",
+      "source_name": "AWS What's New",
+      "summary": "O Amazon Bedrock agora oferece suporte geral ao modelo GLM 5.4 da Z.ai, expandindo capacidades para código, criação de jogos e modelagem 3D. O modelo combina uma arquitetura Loop Transformer e uma janela de contexto de 1 milhão de tokens.",
+      "why_it_matters": "Permite raciocínio profundo e geração complexa em escala de 750B utilizando uma arquitetura Loop Transformer sem adicionar parâmetros adicionais.",
+      "tags": [
+        "Amazon Bedrock",
+        "Model Serving",
+        "Loop Transformer"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/",
+      "source_name": "AWS Machine Learning Blog",
+      "summary": "O Amazon SageMaker HyperPod integrou submissão de jobs de treinamento, deploy de modelos e observabilidade diretamente no SageMaker Studio. Cientistas de dados podem executar cargas de trabalho PyTorch e Ray utilizando interfaces simplificadas.",
+      "why_it_matters": "Elimina a necessidade de gerenciar manifests complexos do Kubernetes para submissão de jobs em clusters de treinamento e inferência.",
+      "tags": [
+        "AWS SageMaker",
+        "Kubernetes",
+        "Observability"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "AWS SageMaker Python SDK: v3.32.0",
+      "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.32.0",
+      "source_name": "AWS SageMaker Python SDK",
+      "summary": "A versão v3.32.0 do SDK traz configs atualizadas para imagens do Text Embeddings Inference (TEI) 1.9 e corrige o versionamento padrão para manter a autodetecção operacional. Também foram adicionados controles de orçamento para jobs de treinamento e AgentRFT.",
+      "why_it_matters": "Garante estabilidade no deploy automático de Text Embeddings Inference (TEI) e adiciona novos controles de orçamento para pipelines.",
+      "tags": [
+        "AWS SageMaker",
+        "TEI",
+        "Python SDK"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "RTX PRO 6000 GPUs are generally available on AI Runtime",
+      "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/december#rtx-pro-6000-gpus-are-generally-available-on-ai-runtime",
+      "source_name": "Databricks Release Notes",
+      "summary": "As GPUs RTX PRO 6000 estão agora disponíveis de forma geral no AI Runtime da Databricks. Essa adição expande a capacidade de computação para processamento acelerado e Model Serving.",
+      "why_it_matters": "Oferece nova opção de hardware acelerado para cargas de trabalho de inferência e notebooks gerenciados diretamente na plataforma.",
+      "tags": [
+        "Databricks",
+        "GPU",
+        "Model Serving"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Model Library Kimi K3: the complete developer guide Kimi K3 is the first open 3T-class model. See how it benchmarks, what it costs, and how to call it on the Together AI API, with copy-paste code examples.",
+      "url": "https://www.together.ai/blog/kimi-k3-guide",
+      "source_name": "Together AI Blog",
+      "summary": "A Together AI publicou um guia completo para desenvolvedores sobre o Kimi K3, o primeiro modelo open-weight da classe de 3T parâmetros. O material inclui benchmarks de performance, custos de API e exemplos de código prontos.",
+      "why_it_matters": "Facilita a adoção em produção de modelos open-weight na classe de 3T parâmetros com exemplos prontos de integração via API.",
+      "tags": [
+        "Together AI",
+        "Model Serving",
+        "Open-Weight"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Introducing Claude Haiku 5.5 Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use.",
+      "url": "https://www.anthropic.com/claude-haiku-5-5",
+      "source_name": "Anthropic News",
+      "summary": "A Anthropic lançou o Claude Haiku 5.5, focado em tarefas de alta volumetria como sumarização e execução de subagentes. O modelo foi otimizado para entregar alta performance com latência reduzida.",
+      "why_it_matters": "Aumenta a eficiência para fluxos de trabalho de alto volume onde TTFT e throughput por dólar são métricas críticas.",
+      "tags": [
+        "Anthropic",
+        "Latency",
+        "Model Release"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code Kimi K3.1 Pro API on Together AI: $2.00 per 1M input tokens, $10.00 per 1M output, 1M-token context. Job costs, tested API code and fine-tuning options.",
+      "url": "https://www.together.ai/blog/kimi-k3-1-pro-api",
+      "source_name": "Together AI Blog",
+      "summary": "A Together AI detalhou os custos e opções de fine-tuning para a API do Kimi K3.1 Pro, estabelecendo preços por token e suportando uma janela de contexto de 1M de tokens para cargas de trabalho complexas.",
+      "why_it_matters": "Apresenta métricas de precificação competitivas para inferência de modelos com suporte a janelas massivas de 1 milhão de tokens.",
+      "tags": [
+        "Together AI",
+        "Pricing",
+        "Fine-Tuning"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Partnership Meta's Muse Spark open-weight release is now in limited preview on GroqCloud October 15, 2026",
+      "url": "https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud",
+      "source_name": "Groq Blog",
+      "summary": "A Groq anunciou o lançamento do modelo open-weight Muse Spark da Meta em preview limitado na plataforma GroqCloud. A integração visa otimizar a velocidade de inferência para aplicações em tempo real.",
+      "why_it_matters": "Demonstra a capacidade de entrega de baixíssima latência para novos modelos open-weight utilizando hardware LPU especializado.",
+      "tags": [
+        "Groq",
+        "LPU",
+        "Inference"
+      ]
+    },
+    {
+      "edition_date": "2026-12-10",
+      "block_id": "opensource",
+      "block_tag": "Open-Source",
+      "title": "Ray Releases: Ray-2.61.0",
+      "url": "https://github.com/ray-project/ray/releases/tag/ray-2.61.0",
+      "source_name": "Ray Releases",
+      "summary": "O Ray lançou a versão 2.61.0 ativando autenticação por token por padrão em novos clusters e endpoints de métricas Prometheus. Além disso, a atualização traz recursos experimentais de reconstrução de linhagem para o Ray Data.",
+      "why_it_matters": "Reforça a segurança padrão em clusters distribuídos e introduz recuperação de linhagem experimental para pipelines de dados em larga escala.",
+      "tags": [
+        "Ray",
+        "Batch Processing",
+        "Security"
+      ]
+    }
+  ]
+}

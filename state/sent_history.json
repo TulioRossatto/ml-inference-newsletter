@@ -244,6 +244,31 @@
       "url": "https://github.com/sgl-project/sglang/releases/tag/v1.0.1",
       "edition_date": "2026-12-24",
       "recorded_at": "2026-12-24T03:08:58.006378+00:00"
+    },
+    "68528b694e405a53ce2f98b40bf51ce1afb6f133c48a7308c8082342a822b83b": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:28:36.489115+00:00"
+    },
+    "a5f3fd9c45c2d89f94bf68a0814233f03a0fe7cc1dd71ad0eb0689e6f37a1301": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:28:36.489115+00:00"
+    },
+    "bc43792af66dc6e04fd47147d1e7d38106c0b443e69224c9175c4ebc1550e8f9": {
+      "url": "https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:28:36.489115+00:00"
+    },
+    "d9e3b4db045ba75bcce253bf5201b1d17d798ca7aff63fd84ffee2a6607ba765": {
+      "url": "https://www.together.ai/blog/the-production-platform-for-open-weight-ai-inference",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:28:36.489115+00:00"
+    },
+    "eb2f1eaca185a47c07a3ea51a7a7a49665071b2338abd4c9829f4265cf6958ce": {
+      "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models",
+      "edition_date": "2026-12-24",
+      "recorded_at": "2026-12-24T03:28:36.489115+00:00"
     }
   }
 }
