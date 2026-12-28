@@ -11,7 +11,7 @@
   ],
   "edition_date": "2026-12-28",
   "language_mode": "pt-br",
-  "intro_note": "Esta edição destaca as mais recentes atualizações de infraestrutura em nuvem, incluindo novidades na AWS e Databricks, além de grandes lançamentos open-source no vLLM e iniciativas de inferência no ecossistema.",
+  "intro_note": "Esta edição aborda atualizações cruciais em infraestrutura de IA, destacando novos recursos de automação e agentes na AWS, além de avanços de computação em nuvem e hardware especializado da Modal e Groq.",
   "blocks": [
     {
       "id": "core_stack",
@@ -21,82 +21,43 @@
       "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
       "items": [
         {
-          "title": "How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge",
-          "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/",
-          "source_name": "AWS Machine Learning Blog",
-          "why_it_matters": "Demonstra uma receita prática de continued pre-training e fine-tuning para adaptar LLMs de propósito geral a linguagens proprietárias de nicho.",
-          "summary": "Este post detalha um projeto conjunto entre AWS e SAP para adaptar o Amazon Nova 2 Lite para a linguagem ABAP e bases de código SAP Ariba. Utilizou-se uma abordagem de treinamento em duas etapas com avaliação de execução em sistemas SAP reais.",
+          "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
+          "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+          "source_name": "Amazon Bedrock Managed Agents for OpenAI",
+          "why_it_matters": "Simplifica a implantação de agentes stateful complexos combinando a infraestrutura gerenciada do Bedrock com loops de execução do Codex.",
+          "summary": "O Amazon Bedrock Managed Agents for OpenAI executa o loop de agentes do Codex como uma capacidade gerenciada. Ele permite construir agentes de longa duração mantendo a inferência e o estado da sessão no Bedrock enquanto a execução de ferramentas roda em computação própria.",
           "tags": [
-            "Fine-Tuning",
-            "Distributed Training",
-            "AWS"
+            "Amazon Bedrock",
+            "Model Serving",
+            "Agents"
           ],
           "relevance_score": 9
         },
         {
-          "title": "OpenAI Voyager program is now available to AWS customers in gated preview",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/",
+          "title": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West)",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
           "source_name": "AWS What's New",
-          "why_it_matters": "Permite que empresas elegíveis utilizem capacidades de ponta da OpenAI diretamente no Amazon Bedrock com controles de segurança nativos da AWS.",
-          "summary": "O programa Voyager da OpenAI foi disponibilizado para clientes da AWS em visualização restrita, oferecendo acesso antecipado a modelos de fronteira. O GPT-Ada é o primeiro modelo do programa a ser integrado ao Amazon Bedrock.",
+          "why_it_matters": "Expande capacidades avançadas de automação baseada em agentes para ambientes governamentais altamente regulados.",
+          "summary": "O AWS Quick Flows, ferramentas de pesquisa e agentes de chat atualizados agora estão disponíveis na região AWS GovCloud (US-West). O recurso de Flows permite descrever processos em chat para construir automações sob demanda, enquanto os agentes cooperam em tarefas complexas.",
           "tags": [
             "AWS",
-            "Amazon Bedrock",
-            "OpenAI"
+            "Agents",
+            "Automation"
           ],
           "relevance_score": 8
         },
         {
-          "title": "Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock",
-          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/",
-          "source_name": "AWS What's New",
-          "why_it_matters": "Acelera tarefas avançadas de segurança cibernética e triagem de vulnerabilidades em ambientes corporativos integrados ao Bedrock.",
-          "summary": "O modelo GPT-6.2 Cyber, voltado para defesa cibernética, foi disponibilizado no Amazon Bedrock para ajudar equipes a priorizarem a remediação de vulnerabilidades reais. O modelo supera versões anteriores em benchmarks de exploração de vulnerabilidades e engenharia reversa binária.",
-          "tags": [
-            "AWS",
-            "Cybersecurity",
-            "Model Serving"
-          ],
-          "relevance_score": 8
-        },
-        {
-          "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
-          "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
-          "source_name": "AWS Machine Learning Blog",
-          "why_it_matters": "Facilita o desenvolvimento e testes locais de aplicações de IA multimodal com suporte opcional a inferência em nuvem via Bedrock.",
-          "summary": "O app nativo cross-app-local-ai para macOS traz recursos locais de texto, conversão de fala e memória persistente para qualquer aplicação através de um atalho de teclado. Toda a execução pode ocorrer on-device com opção de integração ao Amazon Bedrock.",
-          "tags": [
-            "Edge AI",
-            "macOS",
-            "Amazon Bedrock"
-          ],
-          "relevance_score": 7
-        },
-        {
-          "title": "Serverless GPU for clean room notebooks is now generally available",
-          "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/october#serverless-gpu-for-clean-room-notebooks-is-now-generally-available",
-          "source_name": "Databricks Release Notes",
-          "why_it_matters": "Elimina o provisionamento manual de infraestrutura para cargas de trabalho aceleradas por GPU em ambientes de análise colaborativa segura.",
-          "summary": "O recurso de GPUs serverless para notebooks em clean rooms passou a ter disponibilidade geral (GA), simplificando a execução de cargas de IA sem gestão direta de instâncias.",
-          "tags": [
-            "Databricks",
-            "Serverless GPU",
-            "Model Serving"
-          ],
-          "relevance_score": 7
-        },
-        {
-          "title": "AWS SageMaker Python SDK: v2.257.10",
-          "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v2.257.10",
+          "title": "AWS SageMaker Python SDK: v3.33.0",
+          "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.33.0",
           "source_name": "AWS SageMaker Python SDK",
-          "why_it_matters": "Corrige falhas críticas no parsing de parâmetros de pipeline em funções remotas do SageMaker.",
-          "summary": "A versão v2.257.10 do SDK Python do SageMaker traz correções de bugs essenciais para o parsing de parâmetros remotos em pipelines e ajustes na serialização de saídas JSON.",
+          "why_it_matters": "Melhora a observabilidade de treinamentos e corrige falhas críticas de validação de caminhos no S3.",
+          "summary": "A versão v3.33.0 introduz a configuração DetailedObservabilityConfig no ModelTrainer e atualiza a telemetria de plataforma. Além disso, traz correções para validação de symlinks durante o staging para o S3 e evita injeção de argumentos em funções remotas.",
           "tags": [
             "AWS SageMaker",
-            "SDK",
-            "Bug Fix"
+            "Distributed Training",
+            "Observability"
           ],
-          "relevance_score": 6
+          "relevance_score": 8
         }
       ]
     },
@@ -108,54 +69,28 @@
       "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
       "items": [
         {
-          "title": "Modal-Bench: measuring coding agent performance on production cloud workloads",
-          "url": "https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness",
+          "title": "Introducing the Modal for Life Sciences Grant Program Frontier science deserves frontier infrastructure. Company",
+          "url": "https://modal.com/blog/modal-for-life-sciences-grant-program",
           "source_name": "Modal Blog",
-          "why_it_matters": "Fornece um benchmark padronizado para avaliar a capacidade de agentes de IA operarem fluxos de infraestrutura cloud em produção.",
-          "summary": "A Modal lançou o Modal-Bench, um benchmark open-source focado em medir o desempenho de agentes de codificação ao construir, implantar e operar cargas de trabalho em nuvem. A pesquisa também analisa o impacto de harnesses de agentes na moderação de conteúdo em modelos open-weight.",
+          "why_it_matters": "Fornece infraestrutura serverless de ponta para cargas de trabalho científicas intensivas em computação e benchmarks de agentes.",
+          "summary": "A Modal lançou o Modal-Bench para medir o desempenho de agentes de codificação em workloads de nuvem de produção. Paralelamente, foi anunciado um programa de subsídios voltado para ciências da vida na plataforma.",
           "tags": [
             "Modal",
-            "Benchmarks",
-            "Agents"
+            "Serverless",
+            "Batch Inference"
           ],
           "relevance_score": 8
         },
         {
-          "title": "Partnership Groq partners with U.S. Department of Energy to advance AI inference and next-generation computing infrastructure December 18, 2025",
-          "url": "https://groq.com/newsroom/groq-partners-with-us-department-of-energy-to-advance-ai-inference-and-next-generation-computing-infrastructure",
+          "title": "Partnership Groq partners with Aljammaz Technologies to power AI inference across MENA October 17, 2025",
+          "url": "https://groq.com/newsroom/groq-partners-with-aljammaz-technologies-to-power-ai-inference-across-mena",
           "source_name": "Groq Blog",
-          "why_it_matters": "Valida a arquitetura LPU da Groq em supercomputação governamental e em iniciativas de pesquisa em larga escala nos EUA.",
-          "summary": "A Groq firmou uma parceria estratégica com o Departamento de Energia dos EUA para avançar a infraestrutura de computação e inferência de IA. O acordo visa acelerar pesquisas científicas complexas com aceleração de hardware especializada.",
+          "why_it_matters": "Expande o alcance global de hardware de inferência ultrarrápido baseado em LPUs para novas regiões geográficas.",
+          "summary": "A Groq firmou uma parceria estratégica com a Aljammaz Technologies para expandir a infraestrutura e a entrega de inferência de IA na região do Oriente Médio e Norte da África (MENA).",
           "tags": [
             "Groq",
-            "LPU",
-            "Inference"
-          ],
-          "relevance_score": 8
-        },
-        {
-          "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
-          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-          "source_name": "Anthropic News",
-          "why_it_matters": "Introduz novos patamares de capacidade em modelos de linguagem avançados para fluxos de engenharia e raciocínio complexo.",
-          "summary": "A Anthropic anunciou oficialmente os novos modelos Claude Opus 5.6 e Claude Sonnet 5.6, ampliando o desempenho em tarefas de raciocínio profundo e automação de código.",
-          "tags": [
-            "Anthropic",
-            "Claude",
-            "LLMs"
-          ],
-          "relevance_score": 8
-        },
-        {
-          "title": "Company Groq expands to Asia-Pacific with Sydney data center to power the next generation of AI inference November 17, 2025",
-          "url": "https://groq.com/newsroom/groq-expands-to-asia-pacific-with-sydney-data-center-to-power-the-next-generation-of-ai-inference",
-          "source_name": "Groq Blog",
-          "why_it_matters": "Reduz drasticamente a latência de rede para aplicações de inferência em tempo real na região da Ásia-Pacífico.",
-          "summary": "A Groq expandiu sua pegada global ao inaugurar um novo data center em Sydney, direcionado a acelerar a inferência de IA na região da Ásia-Pacífico.",
-          "tags": [
-            "Groq",
-            "Data Center",
-            "Latency"
+            "Model Serving",
+            "Hardware"
           ],
           "relevance_score": 7
         }
@@ -167,23 +102,8 @@
       "description": "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.",
       "featured": false,
       "empty_message": "Nenhuma release open-source de destaque esta semana.",
-      "items": [
-        {
-          "title": "vLLM Releases: v0.36.0",
-          "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
-          "source_name": "vLLM Releases",
-          "why_it_matters": "Expande significativamente o suporte a hardwares heterogêneos e otimizações de quantização avançada para novos modelos multimodais e de mistura de especialistas (MoE).",
-          "summary": "A versão v0.36.0 do vLLM traz mais de 1055 commits, incluindo suporte otimizado ao Qwen4 MoE para NVIDIA, AMD ROCm e Intel XPU, receitas de quantização RedHat NVFP4 e Hopper MXFP4xBlockFP8, além de melhorias no decode especializado para arquiteturas Amazon-FMR Ergo.",
-          "tags": [
-            "vLLM",
-            "Quantization",
-            "Model Serving",
-            "FP8"
-          ],
-          "relevance_score": 10
-        }
-      ]
+      "items": []
     }
   ],
-  "generated_at": "2026-12-28T13:18:41.735786Z"
+  "generated_at": "2026-12-28T19:11:13.715787Z"
 }

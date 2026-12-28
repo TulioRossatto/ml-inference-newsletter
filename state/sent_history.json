@@ -409,6 +409,31 @@
       "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
       "edition_date": "2026-12-28",
       "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "5a65675dce8cfc5e80bd32b31d9f73d4c9a38cf8230af265340b65a14c9effdb": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T19:11:16.267756+00:00"
+    },
+    "6a9d57992c4f4128854042a399c1b892101d91129fbe4cedb30f323b1dee9b50": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T19:11:16.267756+00:00"
+    },
+    "c99d378dcd846bc7567560d4e716092f8e5134d1e0d490b8d9b51dd05c166627": {
+      "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.33.0",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T19:11:16.267756+00:00"
+    },
+    "63ff5b6c642ee484aa832ccd71d4f461ae82920708938d182b53036df0a779ff": {
+      "url": "https://modal.com/blog/modal-for-life-sciences-grant-program",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T19:11:16.267756+00:00"
+    },
+    "44a6ffd688680a43fe31ebec227e9930cfbe3dc87f9db2bfe8fcb1b34ee388c7": {
+      "url": "https://groq.com/newsroom/groq-partners-with-aljammaz-technologies-to-power-ai-inference-across-mena",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T19:11:16.267756+00:00"
     }
   }
 }
