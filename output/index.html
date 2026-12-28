@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Machine Learning em Foco — 2026-12-24</title>
+  <title>Machine Learning em Foco — 2026-12-28</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -350,10 +350,10 @@
             <span class="font-label text-label-md text-light-primary uppercase">
               Nesta edição
             </span>
-            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026-12-24</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026-12-28</span>
           </div>
           
-          <p class="font-body text-body-md text-light-on-surface">Esta edição destaca as principais novidades em inferência, fine-tuning e infraestrutura de IA na AWS e em empresas de ponta no ecossistema de Model Serving. Analisamos atualizações cruciais para otimização de workloads distribuídos e novos recursos de computação serverless.</p>
+          <p class="font-body text-body-md text-light-on-surface">Esta edição destaca as mais recentes atualizações de infraestrutura em nuvem, incluindo novidades na AWS e Databricks, além de grandes lançamentos open-source no vLLM e iniciativas de inferência no ecossistema.</p>
           
         </div>
 
@@ -372,41 +372,121 @@
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
-              data-source="AWS SageMaker Python SDK"
-              data-tags="Core Stack,SageMaker,Distributed Training,RL"
-              data-search="aws sagemaker python sdk: v3.34.0 aws sagemaker python sdk o sdk do sagemaker na versão 3.34.0 adiciona um inference proxy para rft rollouts, novas métricas de telemetria para sessões de treinamento e suporte a paradas condicionais no multiturnrltrainer. sagemaker distributed training rl">
+              data-source="AWS Machine Learning Blog"
+              data-tags="Core Stack,Fine-Tuning,Distributed Training,AWS"
+              data-search="how sap post-trained amazon nova for abap and proprietary enterprise code with amazon nova forge aws machine learning blog este post detalha um projeto conjunto entre aws e sap para adaptar o amazon nova 2 lite para a linguagem abap e bases de código sap ariba. utilizou-se uma abordagem de treinamento em duas etapas com avaliação de execução em sistemas sap reais. fine-tuning distributed training aws">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-light-secondary">AWS SageMaker Python SDK</span>
+                <span class="font-label text-label-sm text-light-secondary">AWS Machine Learning Blog</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">SageMaker</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Fine-Tuning</span>
                 
               </div>
-              <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.34.0" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                AWS SageMaker Python SDK: v3.34.0 &rarr;
+              <a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">O SDK do SageMaker na versão 3.34.0 adiciona um inference proxy para RFT rollouts, novas métricas de telemetria para sessões de treinamento e suporte a paradas condicionais no MultiTurnRLTrainer.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Este post detalha um projeto conjunto entre AWS e SAP para adaptar o Amazon Nova 2 Lite para a linguagem ABAP e bases de código SAP Ariba. Utilizou-se uma abordagem de treinamento em duas etapas com avaliação de execução em sistemas SAP reais.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Melhora a telemetria e o suporte a rollouts de RFT (Reinforcement Fine-Tuning) em ambientes de treinamento distribuído.
+                <strong>Por que importa:</strong> Demonstra uma receita prática de continued pre-training e fine-tuning para adaptar LLMs de propósito geral a linguagens proprietárias de nicho.
               </p>
             </article>
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
               data-source="AWS What's New"
-              data-tags="Core Stack,AWS Bedrock,Model Serving,GovCloud"
-              data-search="claude sonnet 5.6 and claude opus 5.6 are now available on amazon bedrock in aws govcloud (us) aws what's new a aws disponibilizou os modelos claude sonnet 5.6 e claude opus 5.6 no amazon bedrock para as regiões aws govcloud (us-west e us-east). o claude opus 5.6 traz capacidades avançadas para compreensão de codebases extensas e engenharia complexa. aws bedrock model serving govcloud">
+              data-tags="Core Stack,AWS,Amazon Bedrock,OpenAI"
+              data-search="openai voyager program is now available to aws customers in gated preview aws what's new o programa voyager da openai foi disponibilizado para clientes da aws em visualização restrita, oferecendo acesso antecipado a modelos de fronteira. o gpt-ada é o primeiro modelo do programa a ser integrado ao amazon bedrock. aws amazon bedrock openai">
               <div class="flex items-center justify-between gap-2">
                 <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
                 
-                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS Bedrock</span>
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS</span>
                 
               </div>
-              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-opus-5-6-govcloud/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Claude Sonnet 5.6 and Claude Opus 5.6 are now available on Amazon Bedrock in AWS GovCloud (US) &rarr;
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                OpenAI Voyager program is now available to AWS customers in gated preview &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">A AWS disponibilizou os modelos Claude Sonnet 5.6 e Claude Opus 5.6 no Amazon Bedrock para as regiões AWS GovCloud (US-West e US-East). O Claude Opus 5.6 traz capacidades avançadas para compreensão de codebases extensas e engenharia complexa.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O programa Voyager da OpenAI foi disponibilizado para clientes da AWS em visualização restrita, oferecendo acesso antecipado a modelos de fronteira. O GPT-Ada é o primeiro modelo do programa a ser integrado ao Amazon Bedrock.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Permite que agências governamentais e ambientes altamente regulados utilizem os modelos Claude mais recentes diretamente no AWS GovCloud.
+                <strong>Por que importa:</strong> Permite que empresas elegíveis utilizem capacidades de ponta da OpenAI diretamente no Amazon Bedrock com controles de segurança nativos da AWS.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="AWS What's New"
+              data-tags="Core Stack,AWS,Cybersecurity,Model Serving"
+              data-search="daybreak red: gpt-6.2 cyber from openai is now available on amazon bedrock aws what's new o modelo gpt-6.2 cyber, voltado para defesa cibernética, foi disponibilizado no amazon bedrock para ajudar equipes a priorizarem a remediação de vulnerabilidades reais. o modelo supera versões anteriores em benchmarks de exploração de vulnerabilidades e engenharia reversa binária. aws cybersecurity model serving">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS</span>
+                
+              </div>
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O modelo GPT-6.2 Cyber, voltado para defesa cibernética, foi disponibilizado no Amazon Bedrock para ajudar equipes a priorizarem a remediação de vulnerabilidades reais. O modelo supera versões anteriores em benchmarks de exploração de vulnerabilidades e engenharia reversa binária.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Acelera tarefas avançadas de segurança cibernética e triagem de vulnerabilidades em ambientes corporativos integrados ao Bedrock.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="AWS Machine Learning Blog"
+              data-tags="Core Stack,Edge AI,macOS,Amazon Bedrock"
+              data-search="open source local ai for text, speech, and llms with memory on macos aws machine learning blog o app nativo cross-app-local-ai para macos traz recursos locais de texto, conversão de fala e memória persistente para qualquer aplicação através de um atalho de teclado. toda a execução pode ocorrer on-device com opção de integração ao amazon bedrock. edge ai macos amazon bedrock">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">AWS Machine Learning Blog</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Edge AI</span>
+                
+              </div>
+              <a href="https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Open source local AI for text, speech, and LLMs with memory on macOS &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O app nativo cross-app-local-ai para macOS traz recursos locais de texto, conversão de fala e memória persistente para qualquer aplicação através de um atalho de teclado. Toda a execução pode ocorrer on-device com opção de integração ao Amazon Bedrock.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Facilita o desenvolvimento e testes locais de aplicações de IA multimodal com suporte opcional a inferência em nuvem via Bedrock.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="Databricks Release Notes"
+              data-tags="Core Stack,Databricks,Serverless GPU,Model Serving"
+              data-search="serverless gpu for clean room notebooks is now generally available databricks release notes o recurso de gpus serverless para notebooks em clean rooms passou a ter disponibilidade geral (ga), simplificando a execução de cargas de ia sem gestão direta de instâncias. databricks serverless gpu model serving">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">Databricks Release Notes</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Databricks</span>
+                
+              </div>
+              <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/october#serverless-gpu-for-clean-room-notebooks-is-now-generally-available" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Serverless GPU for clean room notebooks is now generally available &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O recurso de GPUs serverless para notebooks em clean rooms passou a ter disponibilidade geral (GA), simplificando a execução de cargas de IA sem gestão direta de instâncias.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Elimina o provisionamento manual de infraestrutura para cargas de trabalho aceleradas por GPU em ambientes de análise colaborativa segura.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="AWS SageMaker Python SDK"
+              data-tags="Core Stack,AWS SageMaker,SDK,Bug Fix"
+              data-search="aws sagemaker python sdk: v2.257.10 aws sagemaker python sdk a versão v2.257.10 do sdk python do sagemaker traz correções de bugs essenciais para o parsing de parâmetros remotos em pipelines e ajustes na serialização de saídas json. aws sagemaker sdk bug fix">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">AWS SageMaker Python SDK</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS SageMaker</span>
+                
+              </div>
+              <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v2.257.10" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                AWS SageMaker Python SDK: v2.257.10 &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A versão v2.257.10 do SDK Python do SageMaker traz correções de bugs essenciais para o parsing de parâmetros remotos em pipelines e ajustes na serialização de saídas JSON.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Corrige falhas críticas no parsing de parâmetros de pipeline em funções remotas do SageMaker.
               </p>
             </article>
             
@@ -422,126 +502,158 @@
             
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
-              data-source="Groq Blog"
-              data-tags="Ecossistema,Groq,Nvidia,Hardware"
-              data-search="partnership groq and nvidia enter non-exclusive inference technology licensing agreement to accelerate ai inference at global scale december 24, 2025 groq blog a groq e a nvidia firmaram um acordo de licenciamento de tecnologia de inferência não exclusivo. a parceria visa impulsionar a velocidade de processamento e a escalabilidade de workloads de ia em datacenters globais. groq nvidia hardware">
+              data-source="Modal Blog"
+              data-tags="Ecossistema,Modal,Benchmarks,Agents"
+              data-search="modal-bench: measuring coding agent performance on production cloud workloads modal blog a modal lançou o modal-bench, um benchmark open-source focado em medir o desempenho de agentes de codificação ao construir, implantar e operar cargas de trabalho em nuvem. a pesquisa também analisa o impacto de harnesses de agentes na moderação de conteúdo em modelos open-weight. modal benchmarks agents">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-24</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Modal Blog • 2026-12-28</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Modal</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Benchmarks</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Agents</span>
+                    
+                  </div>
+                </div>
+                <a href="https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Modal-Bench: measuring coding agent performance on production cloud workloads &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Modal lançou o Modal-Bench, um benchmark open-source focado em medir o desempenho de agentes de codificação ao construir, implantar e operar cargas de trabalho em nuvem. A pesquisa também analisa o impacto de harnesses de agentes na moderação de conteúdo em modelos open-weight.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Fornece um benchmark padronizado para avaliar a capacidade de agentes de IA operarem fluxos de infraestrutura cloud em produção.
+                </p>
+              </div>
+            </article>
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Groq Blog"
+              data-tags="Ecossistema,Groq,LPU,Inference"
+              data-search="partnership groq partners with u.s. department of energy to advance ai inference and next-generation computing infrastructure december 18, 2025 groq blog a groq firmou uma parceria estratégica com o departamento de energia dos eua para avançar a infraestrutura de computação e inferência de ia. o acordo visa acelerar pesquisas científicas complexas com aceleração de hardware especializada. groq lpu inference">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-28</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Groq</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Nvidia</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Hardware</span>
-                    
-                  </div>
-                </div>
-                <a href="https://groq.com/newsroom/groq-and-nvidia-enter-non-exclusive-inference-technology-licensing-agreement-to-accelerate-ai-inference-at-global-scale" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Partnership Groq and Nvidia enter non-exclusive inference technology licensing agreement to accelerate AI inference at global scale December 24, 2025 &rarr;
-                </a>
-              </header>
-              <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Groq e a Nvidia firmaram um acordo de licenciamento de tecnologia de inferência não exclusivo. A parceria visa impulsionar a velocidade de processamento e a escalabilidade de workloads de IA em datacenters globais.</p>
-                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Representa uma colaboração estratégica de peso no mercado de hardware para acelerar a inferência de LLMs em escala global.
-                </p>
-              </div>
-            </article>
-            
-            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
-              data-block="Ecossistema"
-              data-source="Baseten Blog"
-              data-tags="Ecossistema,Baseten,GPU,Reinforcement Learning"
-              data-search="how many gpus does reinforcement learning take? baseten blog a baseten detalhou os requisitos computacionais e o dimensionamento de gpus necessários para conduzir processos de reinforcement learning eficientes. o post analisa gargalos de infraestrutura e estratégias para alocação de recursos em pipelines de alinhamento. baseten gpu reinforcement learning">
-              <header class="flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Baseten Blog • 2026-12-24</span>
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Baseten</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">GPU</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Reinforcement Learning</span>
-                    
-                  </div>
-                </div>
-                <a href="https://www.baseten.co/blog/how-many-gpus-does-reinforcement-learning-take/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  How many GPUs does reinforcement learning take? &rarr;
-                </a>
-              </header>
-              <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Baseten detalhou os requisitos computacionais e o dimensionamento de GPUs necessários para conduzir processos de Reinforcement Learning eficientes. O post analisa gargalos de infraestrutura e estratégias para alocação de recursos em pipelines de alinhamento.</p>
-                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Fornece diretrizes práticas de dimensionamento de hardware para engenheiros que executam loops de Reinforcement Learning em escala de produção.
-                </p>
-              </div>
-            </article>
-            
-            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
-              data-block="Ecossistema"
-              data-source="Together AI Blog"
-              data-tags="Ecossistema,Together AI,Inference,Cloud Architecture"
-              data-search="company what is an ai native cloud? ai-native companies need infrastructure built for models, not legacy workloads. learn what defines an ai native cloud and why it matters for the next platform shift. together ai blog a together ai publicou um artigo definindo o conceito de ai native cloud, enfatizando a necessidade de uma infraestrutura construída nativamente para modelos de ia em vez de workloads legados. o material explora os pilares arquiteturais para a próxima onda de plataformas de machine learning. together ai inference cloud architecture">
-              <header class="flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Together AI Blog • 2026-12-24</span>
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Together AI</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">LPU</span>
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Cloud Architecture</span>
-                    
                   </div>
                 </div>
-                <a href="https://www.together.ai/blog/what-is-an-ai-native-cloud" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Company What is an AI Native Cloud? AI-native companies need infrastructure built for models, not legacy workloads. Learn what defines an AI Native Cloud and why it matters for the next platform shift. &rarr;
+                <a href="https://groq.com/newsroom/groq-partners-with-us-department-of-energy-to-advance-ai-inference-and-next-generation-computing-infrastructure" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Partnership Groq partners with U.S. Department of Energy to advance AI inference and next-generation computing infrastructure December 18, 2025 &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Together AI publicou um artigo definindo o conceito de AI Native Cloud, enfatizando a necessidade de uma infraestrutura construída nativamente para modelos de IA em vez de workloads legados. O material explora os pilares arquiteturais para a próxima onda de plataformas de Machine Learning.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Groq firmou uma parceria estratégica com o Departamento de Energia dos EUA para avançar a infraestrutura de computação e inferência de IA. O acordo visa acelerar pesquisas científicas complexas com aceleração de hardware especializada.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Redefine os requisitos arquiteturais de infraestrutura voltados especificamente para alta performance em inferência e treinamento de modelos de linguagem.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Valida a arquitetura LPU da Groq em supercomputação governamental e em iniciativas de pesquisa em larga escala nos EUA.
                 </p>
               </div>
             </article>
             
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
-              data-source="Anyscale Blog"
-              data-tags="Ecossistema,Anyscale,Ray,Distributed Training"
-              data-search="ray training anyscale blog a anyscale destacou novas capacidades e documentações para o ray training, facilitando a execução de jobs de treinamento e fine-tuning distribuídos em múltiplos nós de gpu com alta tolerância a falhas. anyscale ray distributed training">
+              data-source="Anthropic News"
+              data-tags="Ecossistema,Anthropic,Claude,LLMs"
+              data-search="introducing claude opus 5.6 and claude sonnet 5.6 anthropic news a anthropic anunciou oficialmente os novos modelos claude opus 5.6 e claude sonnet 5.6, ampliando o desempenho em tarefas de raciocínio profundo e automação de código. anthropic claude llms">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Anyscale Blog • 2026-12-24</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Anthropic News • 2026-12-28</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Anyscale</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Anthropic</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Ray</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Claude</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Distributed Training</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">LLMs</span>
                     
                   </div>
                 </div>
-                <a href="https://www.anyscale.com/training" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Ray Training &rarr;
+                <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Introducing Claude Opus 5.6 and Claude Sonnet 5.6 &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Anyscale destacou novas capacidades e documentações para o Ray Training, facilitando a execução de jobs de treinamento e fine-tuning distribuídos em múltiplos nós de GPU com alta tolerância a falhas.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Anthropic anunciou oficialmente os novos modelos Claude Opus 5.6 e Claude Sonnet 5.6, ampliando o desempenho em tarefas de raciocínio profundo e automação de código.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Otimiza a orquestração de treinamento distribuído para clusters de grande porte usando o ecossistema Ray.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Introduz novos patamares de capacidade em modelos de linguagem avançados para fluxos de engenharia e raciocínio complexo.
+                </p>
+              </div>
+            </article>
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Groq Blog"
+              data-tags="Ecossistema,Groq,Data Center,Latency"
+              data-search="company groq expands to asia-pacific with sydney data center to power the next generation of ai inference november 17, 2025 groq blog a groq expandiu sua pegada global ao inaugurar um novo data center em sydney, direcionado a acelerar a inferência de ia na região da ásia-pacífico. groq data center latency">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-28</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Groq</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Data Center</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Latency</span>
+                    
+                  </div>
+                </div>
+                <a href="https://groq.com/newsroom/groq-expands-to-asia-pacific-with-sydney-data-center-to-power-the-next-generation-of-ai-inference" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Company Groq expands to Asia-Pacific with Sydney data center to power the next generation of AI inference November 17, 2025 &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Groq expandiu sua pegada global ao inaugurar um novo data center em Sydney, direcionado a acelerar a inferência de IA na região da Ásia-Pacífico.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Reduz drasticamente a latência de rede para aplicações de inferência em tempo real na região da Ásia-Pacífico.
                 </p>
               </div>
             </article>
             
           
             
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Open-Source"
+              data-source="vLLM Releases"
+              data-tags="Open-Source,vLLM,Quantization,Model Serving,FP8"
+              data-search="vllm releases: v0.36.0 vllm releases a versão v0.36.0 do vllm traz mais de 1055 commits, incluindo suporte otimizado ao qwen4 moe para nvidia, amd rocm e intel xpu, receitas de quantização redhat nvfp4 e hopper mxfp4xblockfp8, além de melhorias no decode especializado para arquiteturas amazon-fmr ergo. vllm quantization model serving fp8">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">vLLM Releases • 2026-12-28</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">vLLM</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Quantization</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Serving</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">FP8</span>
+                    
+                  </div>
+                </div>
+                <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  vLLM Releases: v0.36.0 &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A versão v0.36.0 do vLLM traz mais de 1055 commits, incluindo suporte otimizado ao Qwen4 MoE para NVIDIA, AMD ROCm e Intel XPU, receitas de quantização RedHat NVFP4 e Hopper MXFP4xBlockFP8, além de melhorias no decode especializado para arquiteturas Amazon-FMR Ergo.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Expande significativamente o suporte a hardwares heterogêneos e otimizações de quantização avançada para novos modelos multimodais e de mistura de especialistas (MoE).
+                </p>
+              </div>
+            </article>
             
           
 
@@ -560,11 +672,21 @@
           
           
           
-          <a href="editions/2026-12-24.html"
+          <a href="editions/2026-12-28.html"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-primary bg-light-primary-container text-light-on-primary-container">
-            <span class="font-label text-label-md tabular-nums">2026-12-24</span>
+            <span class="font-label text-label-md tabular-nums">2026-12-28</span>
             <span class="font-body text-body-sm opacity-80">
               Edição exibida
+            </span>
+          </a>
+          
+          
+          
+          <a href="editions/2026-12-24.html"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-24</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
             </span>
           </a>
           
@@ -675,7 +797,7 @@
         } catch (_err) {
           archiveCache = cards.map(function (c) {
             return {
-              edition_date: "2026-12-24",
+              edition_date: "2026-12-28",
               block_tag: c.getAttribute("data-block") || "",
               title: (c.querySelector("a") ? c.querySelector("a").textContent.replace(/\s*→\s*$/, "") : ""),
               url: (c.querySelector("a") ? c.querySelector("a").getAttribute("href") : "#"),

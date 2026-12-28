@@ -354,6 +354,61 @@
       "url": "https://www.anyscale.com/training",
       "edition_date": "2026-12-24",
       "recorded_at": "2026-12-24T15:33:21.949844+00:00"
+    },
+    "389e577095550bbb4c6cefe7dd45f7fe070dcfe5259e4d19ef82f8250d3acc1a": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "3c33f2b9afafb96a0d7a4d3d6e0565e1c32acb9efd6ad7e968a5a5e4478b9766": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "9cb4c76707996db4c26f73b2773f80876d8122ec16486ec6713ae6c89c8323fd": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "5d9ac9548a57a0decb41b9fc08b15718f95e9586323a3b7011dd6ab48779bb4f": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "949588d0b378808ca973010e29958d801e9506696666245d835a9fd4a2e7a8dc": {
+      "url": "https://docs.databricks.com/aws/en/release-notes/product/2026/october",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "f5132685c23983fb2bf7ea508e96c50d055029d4242d298d171e5acea0e7e40d": {
+      "url": "https://github.com/aws/sagemaker-python-sdk/releases/tag/v2.257.10",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "52d1cbf6a031690cec600f26105c3a3e2650b237f583a30c172367ee3fb40782": {
+      "url": "https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "357c274b0e06cb8a384d0c95807faf7f3a37db79513452b10def2372675ccb63": {
+      "url": "https://groq.com/newsroom/groq-partners-with-us-department-of-energy-to-advance-ai-inference-and-next-generation-computing-infrastructure",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "5685e97eef09b169923c7dd91b70557bc246f9ea3eb0b4e2e927f17abd6bc98e": {
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "583f0c14a1dea85be3334f886f324a807ae0622d4954210932f8bd53fb06bfb7": {
+      "url": "https://groq.com/newsroom/groq-expands-to-asia-pacific-with-sydney-data-center-to-power-the-next-generation-of-ai-inference",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
+    },
+    "c65fdced01abb5267a566f1d38da22b5812c2e5cb68a269d436b7685064162a1": {
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "edition_date": "2026-12-28",
+      "recorded_at": "2026-12-28T13:18:44.372103+00:00"
     }
   }
 }

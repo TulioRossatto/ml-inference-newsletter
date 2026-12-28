@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Machine Learning em Foco - 2026-12-28</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#0f172a;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f1f5f9;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="640" cellspacing="0" cellpadding="0" style="max-width:640px;width:100%;background-color:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #e2e8f0;">
+          <!-- Editorial Clean Header -->
+          <tr>
+            <td style="padding:28px 32px 22px 32px;border-bottom:1px solid #e2e8f0;background-color:#ffffff;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="left" style="font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#0369a1;">
+                    &#9679; ML EM FOCO
+                  </td>
+                  <td align="right" style="font-size:12px;color:#64748b;">
+                    Edição Semanal • 2026-12-28
+                  </td>
+                </tr>
+              </table>
+              <h1 style="margin:10px 0 0 0;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-0.4px;color:#020617;">
+                Machine Learning em Foco
+              </h1>
+              
+              <p style="margin:6px 0 0 0;font-size:14px;line-height:1.5;color:#475569;">
+                Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.
+              </p>
+              
+              
+              <p style="margin:14px 0 0 0;">
+                
+                <span style="display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;background-color:#f8fafc;color:#334155;border:1px solid #cbd5e1;">Core Stack</span>
+                
+                <span style="display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;background-color:#f8fafc;color:#334155;border:1px solid #cbd5e1;">Inferência</span>
+                
+                <span style="display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;background-color:#f8fafc;color:#334155;border:1px solid #cbd5e1;">Feature Store</span>
+                
+                <span style="display:inline-block;margin:0 6px 6px 0;padding:3px 9px;border-radius:6px;font-size:11px;font-weight:600;background-color:#f8fafc;color:#334155;border:1px solid #cbd5e1;">Treinamento</span>
+                
+              </p>
+              
+            </td>
+          </tr>
+
+          <!-- Nesta Edição (Summary + Block Counts) -->
+          <tr>
+            <td style="padding:18px 32px;background-color:#f8fafc;border-bottom:1px solid #e2e8f0;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="margin-bottom:8px;">
+                <tr>
+                  <td align="left" style="font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#0369a1;">
+                    Nesta edição
+                  </td>
+                  <td align="right" style="font-size:11px;color:#64748b;">
+                    Resumo do conteúdo
+                  </td>
+                </tr>
+              </table>
+              
+              <p style="margin:0 0 14px 0;font-size:13px;line-height:1.6;color:#334155;">
+                Esta edição destaca as mais recentes atualizações de infraestrutura em nuvem, incluindo novidades na AWS e Databricks, além de grandes lançamentos open-source no vLLM e iniciativas de inferência no ecossistema.
+              </p>
+              
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  
+                  <td width="33%" valign="top" style="padding-right:8px;">
+                    <div style="background-color:#ffffff;border:1px solid #fcd34d;border-radius:8px;padding:10px 12px;">
+                      <div style="font-size:11px;font-weight:700;color:#92400e;">
+                        &#9733; Core Stack em Destaque
+                      </div>
+                      <div style="font-size:12px;color:#64748b;margin-top:3px;">
+                        6 destaque(s)
+                      </div>
+                    </div>
+                  </td>
+                  
+                  <td width="33%" valign="top" style="padding-right:8px;">
+                    <div style="background-color:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;">
+                      <div style="font-size:11px;font-weight:700;color:#0f172a;">
+                        Ecossistema & Disciplinas
+                      </div>
+                      <div style="font-size:12px;color:#64748b;margin-top:3px;">
+                        4 destaque(s)
+                      </div>
+                    </div>
+                  </td>
+                  
+                  <td width="33%" valign="top" style="padding-right:0;">
+                    <div style="background-color:#ffffff;border:1px solid #e2e8f0;border-radius:8px;padding:10px 12px;">
+                      <div style="font-size:11px;font-weight:700;color:#0f172a;">
+                        Engines & Ferramentas Open-Source
+                      </div>
+                      <div style="font-size:12px;color:#64748b;margin-top:3px;">
+                        1 destaque(s)
+                      </div>
+                    </div>
+                  </td>
+                  
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Editorial Blocks -->
+          
+          <tr>
+            <td style="padding:20px 32px 6px 32px;">
+              
+              <div style="background-color:#fffbeb;border:1px solid #fcd34d;border-left:4px solid #f59e0b;border-radius:10px;padding:18px 20px;">
+                <p style="margin:0 0 4px 0;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#b45309;">
+                  &#9733; Core Stack em Destaque
+                </p>
+                <h2 style="margin:0 0 4px 0;font-size:18px;font-weight:700;color:#0f172a;">Core Stack em Destaque • AWS & Databricks</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#64748b;">Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #fde68a;">
+                    <a href="https://aws.amazon.com/blogs/machine-learning/how-sap-post-trained-amazon-nova-for-abap-and-proprietary-enterprise-code-with-amazon-nova-forge/" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      How SAP post-trained Amazon Nova for ABAP and proprietary enterprise code with Amazon Nova Forge &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      AWS Machine Learning Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Fine-Tuning</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Distributed Training</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">AWS</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      Este post detalha um projeto conjunto entre AWS e SAP para adaptar o Amazon Nova 2 Lite para a linguagem ABAP e bases de código SAP Ariba. Utilizou-se uma abordagem de treinamento em duas etapas com avaliação de execução em sistemas SAP reais.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Demonstra uma receita prática de continued pre-training e fine-tuning para adaptar LLMs de propósito geral a linguagens proprietárias de nicho.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #fde68a;">
+                    <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-voyager-program-gpt-ada-amazon-bedrock/" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      OpenAI Voyager program is now available to AWS customers in gated preview &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      AWS What's New
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">AWS</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Amazon Bedrock</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">OpenAI</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      O programa Voyager da OpenAI foi disponibilizado para clientes da AWS em visualização restrita, oferecendo acesso antecipado a modelos de fronteira. O GPT-Ada é o primeiro modelo do programa a ser integrado ao Amazon Bedrock.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Permite que empresas elegíveis utilizem capacidades de ponta da OpenAI diretamente no Amazon Bedrock com controles de segurança nativos da AWS.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #fde68a;">
+                    <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-cyber-6-2-amazon-bedrock/" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Daybreak Red: GPT-6.2 Cyber from OpenAI is now available on Amazon Bedrock &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      AWS What's New
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">AWS</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Cybersecurity</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Model Serving</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      O modelo GPT-6.2 Cyber, voltado para defesa cibernética, foi disponibilizado no Amazon Bedrock para ajudar equipes a priorizarem a remediação de vulnerabilidades reais. O modelo supera versões anteriores em benchmarks de exploração de vulnerabilidades e engenharia reversa binária.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Acelera tarefas avançadas de segurança cibernética e triagem de vulnerabilidades em ambientes corporativos integrados ao Bedrock.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #fde68a;">
+                    <a href="https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Open source local AI for text, speech, and LLMs with memory on macOS &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      AWS Machine Learning Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Edge AI</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">macOS</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Amazon Bedrock</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      O app nativo cross-app-local-ai para macOS traz recursos locais de texto, conversão de fala e memória persistente para qualquer aplicação através de um atalho de teclado. Toda a execução pode ocorrer on-device com opção de integração ao Amazon Bedrock.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Facilita o desenvolvimento e testes locais de aplicações de IA multimodal com suporte opcional a inferência em nuvem via Bedrock.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #fde68a;">
+                    <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/october#serverless-gpu-for-clean-room-notebooks-is-now-generally-available" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Serverless GPU for clean room notebooks is now generally available &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      Databricks Release Notes
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Databricks</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Serverless GPU</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Model Serving</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      O recurso de GPUs serverless para notebooks em clean rooms passou a ter disponibilidade geral (GA), simplificando a execução de cargas de IA sem gestão direta de instâncias.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Elimina o provisionamento manual de infraestrutura para cargas de trabalho aceleradas por GPU em ambientes de análise colaborativa segura.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v2.257.10" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      AWS SageMaker Python SDK: v2.257.10 &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      AWS SageMaker Python SDK
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">AWS SageMaker</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">SDK</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Bug Fix</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      A versão v2.257.10 do SDK Python do SageMaker traz correções de bugs essenciais para o parsing de parâmetros remotos em pipelines e ajustes na serialização de saídas JSON.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Corrige falhas críticas no parsing de parâmetros de pipeline em funções remotas do SageMaker.
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding:20px 32px 6px 32px;">
+              
+              <div style="border-top:1px solid #e2e8f0;padding-top:18px;">
+                <h2 style="margin:0 0 4px 0;font-size:18px;font-weight:700;color:#0f172a;">Ecossistema & Disciplinas</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#64748b;">Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #f1f5f9;">
+                    <a href="https://modal.com/blog/what-happens-to-political-censorship-inside-an-agent-harness" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Modal-Bench: measuring coding agent performance on production cloud workloads &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      Modal Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Modal</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Benchmarks</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Agents</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      A Modal lançou o Modal-Bench, um benchmark open-source focado em medir o desempenho de agentes de codificação ao construir, implantar e operar cargas de trabalho em nuvem. A pesquisa também analisa o impacto de harnesses de agentes na moderação de conteúdo em modelos open-weight.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Fornece um benchmark padronizado para avaliar a capacidade de agentes de IA operarem fluxos de infraestrutura cloud em produção.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #f1f5f9;">
+                    <a href="https://groq.com/newsroom/groq-partners-with-us-department-of-energy-to-advance-ai-inference-and-next-generation-computing-infrastructure" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Partnership Groq partners with U.S. Department of Energy to advance AI inference and next-generation computing infrastructure December 18, 2025 &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      Groq Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Groq</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">LPU</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Inference</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      A Groq firmou uma parceria estratégica com o Departamento de Energia dos EUA para avançar a infraestrutura de computação e inferência de IA. O acordo visa acelerar pesquisas científicas complexas com aceleração de hardware especializada.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Valida a arquitetura LPU da Groq em supercomputação governamental e em iniciativas de pesquisa em larga escala nos EUA.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid #f1f5f9;">
+                    <a href="https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Introducing Claude Opus 5.6 and Claude Sonnet 5.6 &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      Anthropic News
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Anthropic</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Claude</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">LLMs</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      A Anthropic anunciou oficialmente os novos modelos Claude Opus 5.6 e Claude Sonnet 5.6, ampliando o desempenho em tarefas de raciocínio profundo e automação de código.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Introduz novos patamares de capacidade em modelos de linguagem avançados para fluxos de engenharia e raciocínio complexo.
+                    </p>
+                  </div>
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://groq.com/newsroom/groq-expands-to-asia-pacific-with-sydney-data-center-to-power-the-next-generation-of-ai-inference" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      Company Groq expands to Asia-Pacific with Sydney data center to power the next generation of AI inference November 17, 2025 &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      Groq Blog
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Groq</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Data Center</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Latency</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      A Groq expandiu sua pegada global ao inaugurar um novo data center em Sydney, direcionado a acelerar a inferência de IA na região da Ásia-Pacífico.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Reduz drasticamente a latência de rede para aplicações de inferência em tempo real na região da Ásia-Pacífico.
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+          <tr>
+            <td style="padding:20px 32px 6px 32px;">
+              
+              <div style="border-top:1px solid #e2e8f0;padding-top:18px;">
+                <h2 style="margin:0 0 4px 0;font-size:18px;font-weight:700;color:#0f172a;">Engines & Ferramentas Open-Source</h2>
+              
+                
+                <p style="margin:0 0 14px 0;font-size:13px;color:#64748b;">Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.</p>
+                
+
+                
+                  
+                  <div style="margin-bottom:16px;padding-bottom:14px;">
+                    <a href="https://github.com/vllm-project/vllm/releases/tag/v0.36.0" style="font-size:15px;font-weight:700;color:#0369a1;text-decoration:none;line-height:1.4;">
+                      vLLM Releases: v0.36.0 &rarr;
+                    </a>
+                    <p style="margin:4px 0 6px 0;font-size:12px;color:#64748b;">
+                      vLLM Releases
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">vLLM</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Quantization</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">Model Serving</span>
+                      
+                        <span style="display:inline-block;background-color:#e0f2fe;color:#0369a1;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600;margin-left:4px;">FP8</span>
+                      
+                    </p>
+                    <p style="margin:0 0 6px 0;font-size:13px;line-height:1.55;color:#334155;">
+                      A versão v0.36.0 do vLLM traz mais de 1055 commits, incluindo suporte otimizado ao Qwen4 MoE para NVIDIA, AMD ROCm e Intel XPU, receitas de quantização RedHat NVFP4 e Hopper MXFP4xBlockFP8, além de melhorias no decode especializado para arquiteturas Amazon-FMR Ergo.
+                    </p>
+                    <p style="margin:0;font-size:13px;line-height:1.45;color:#0f172a;">
+                      <strong>Por que importa:</strong> Expande significativamente o suporte a hardwares heterogêneos e otimizações de quantização avançada para novos modelos multimodais e de mistura de especialistas (MoE).
+                    </p>
+                  </div>
+                  
+                
+              </div>
+            </td>
+          </tr>
+          
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:18px 32px 24px 32px;background-color:#f8fafc;border-top:1px solid #e2e8f0;text-align:center;">
+              <p style="margin:0;font-size:12px;color:#64748b;">
+                Generated by <strong>Machine Learning em Foco</strong> • OTuliaO<!--UNSUBSCRIBE_LINK-->
+              </p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
