@@ -75,12 +75,14 @@ def publish_static_edition(
         key=lambda p: p.stem,
         reverse=True,
     )
+    loaded_editions: list[tuple[Path, NewsletterEdition]] = []
     for jf in json_files:
         try:
             ed = NewsletterEdition.model_validate_json(jf.read_text(encoding="utf-8"))
         except Exception as exc:  # noqa: BLE001
             logger.warning("Skipping invalid edition JSON %s: %s", jf, exc)
             continue
+        loaded_editions.append((jf, ed))
         for block in ed.blocks:
             block_tag = (
                 "Core Stack"
@@ -105,6 +107,21 @@ def publish_static_edition(
         json.dumps({"items": archive_items}, indent=2, ensure_ascii=False) + "\n",
         encoding="utf-8",
     )
+
+    # Re-render all past edition HTML pages so every page shares the latest template & full edition list.
+    for jf, past_ed in loaded_editions:
+        if jf.stem == stem:
+            continue
+        (editions_dir / f"{jf.stem}.html").write_text(
+            render_web_edition_html(
+                past_ed,
+                templates_dir=templates_dir,
+                editions_meta=editions_meta,
+                is_index=False,
+                api_base_url=api_base_url,
+            ),
+            encoding="utf-8",
+        )
     md_path.write_text(
         render_pr_markdown(edition, report=report) + "\n",
         encoding="utf-8",

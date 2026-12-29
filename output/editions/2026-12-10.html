@@ -1,231 +1,1050 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ML Inference Weekly — 2026-12-10</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'accent-sky': '#E7F2FF',
+            'accent-amber': '#FFEDE3',
+            'amber-border': '#FFB77D',
+            'light-primary': '#006194',
+            'light-on-primary': '#FFFFFF',
+            'light-primary-container': '#E7F2FF',
+            'light-on-primary-container': '#003351',
+            'light-secondary': '#904D00',
+            'light-on-secondary': '#FFFFFF',
+            'light-secondary-container': '#FFEDE3',
+            'light-on-secondary-container': '#4D2600',
+            'light-tertiary': '#004B73',
+            'light-surface': '#FFFFFF',
+            'light-surface-container-lowest': '#FFFFFF',
+            'light-surface-container-low': '#F8FAFC',
+            'light-surface-container': '#F1F5F9',
+            'light-on-surface': '#131B2E',
+            'light-on-surface-variant': '#3F4850',
+            'light-outline-variant': '#DCE3EC',
+          },
+          fontFamily: {
+            'display': ['"Wix Madefor Display"', 'sans-serif'],
+            'headline': ['"Wix Madefor Display"', 'sans-serif'],
+            'title': ['"Instrument Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Spline Sans Mono"', 'monospace'],
+          },
+          fontSize: {
+            'display-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-md': ['19px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+            'title-sm': ['15px', { lineHeight: '22px', fontWeight: '600' }],
+            'body-md': ['15px', { lineHeight: '24px', fontWeight: '400' }],
+            'body-sm': ['13px', { lineHeight: '20px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <style>
-    :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --border: #1f2937;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-      --accent: #38bdf8;
-      --spotlight-bg: #1c1917;
-      --spotlight-border: #f59e0b;
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; vertical-align: middle;
     }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-    }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 40px 20px;
-    }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-    }
-    .meta {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    h1 { margin: 6px 0; font-size: 32px; }
-    .subtitle { color: var(--muted); margin: 0; }
-    .intro {
-      background: var(--card);
-      border-left: 4px solid var(--accent);
-      padding: 14px 18px;
-      border-radius: 6px;
-      margin-bottom: 28px;
-    }
-    .block {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 22px 24px;
-      margin-bottom: 24px;
-    }
-    .block.featured {
-      background: var(--spotlight-bg);
-      border-color: var(--spotlight-border);
-      border-left-width: 5px;
-    }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #fbbf24;
-      margin-bottom: 4px;
-    }
-    .item {
-      padding: 14px 0;
-      border-top: 1px solid var(--border);
-    }
-    .item:first-of-type { border-top: none; }
-    .item a {
-      color: var(--accent);
-      font-size: 18px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .item a:hover { text-decoration: underline; }
-    .source { color: var(--muted); font-size: 13px; margin: 4px 0 8px; }
-    .tag {
-      background: #1e293b;
-      color: #7dd3fc;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      margin-left: 6px;
-    }
-    .back { color: var(--accent); text-decoration: none; font-size: 14px; }
+    .honeypot { position: absolute; left: -9999px; opacity: 0; }
+    [hidden] { display: none !important; }
   </style>
 </head>
-<body>
-  <div class="container">
-    <p><a class="back" href="../index.html">← All Editions</a></p>
-    <header>
-      <div class="meta">Weekly Edition • 2026-12-10</div>
-      <h1>ML Inference Weekly</h1>
-      <p class="subtitle">AWS SageMaker, Databricks & the Frontier of Model Serving</p>
-    </header>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
 
-    
-    <div class="intro">Esta edição traz atualizações essenciais sobre otimizações de infraestrutura em nuvem, novos recursos de Model Serving na AWS e Databricks, e avanços em motores de inferência de código aberto. Destacam-se também importantes lançamentos e atualizações de produtos de empresas líderes em IA e inferência.</div>
-    
+  <!-- 1. Top Company Bar (Single-line Spotlight + Overflow Menu) -->
+  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface relative z-30">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 flex-nowrap">
+      <div class="flex items-center gap-2 flex-nowrap min-w-0">
+        <!-- Fixed Spotlight: AWS & Databricks -->
+        <button type="button" data-company="AWS" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>AWS</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-    
-    <section class="block featured">
-      <div class="badge">★ Core Stack Spotlight</div>
-      <h2 style="margin:0 0 6px;">Core Stack Spotlight: AWS & Databricks</h2>
-      <p class="subtitle" style="margin-bottom:14px;">Daily-driver platforms — SageMaker, AWS Batch, Neuron/Bedrock, and Databricks Model Serving / Mosaic AI.</p>
+        <button type="button" data-company="Databricks" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>Databricks</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-      
+        <!-- Primary ecosystem chips on desktop (single line) -->
+        <span class="hidden lg:inline-block h-4 w-px bg-light-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
         
-        <article class="item">
-          <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/" target="_blank" rel="noopener noreferrer">GLM 5.4 by Z.ai is now generally available on Amazon Bedrock</a>
-          <div class="source">
-            AWS What's New
-            <span class="tag">Amazon Bedrock</span><span class="tag">Model Serving</span><span class="tag">Loop Transformer</span>
-          </div>
-          <p>O Amazon Bedrock agora oferece suporte geral ao modelo GLM 5.4 da Z.ai, expandindo capacidades para código, criação de jogos e modelagem 3D. O modelo combina uma arquitetura Loop Transformer e uma janela de contexto de 1 milhão de tokens.</p>
-          <p><strong>Why it matters:</strong> Permite raciocínio profundo e geração complexa em escala de 750B utilizando uma arquitetura Loop Transformer sem adicionar parâmetros adicionais.</p>
-        </article>
+        <button type="button" data-company="Together AI"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Together AI</span>
+        </button>
         
-        <article class="item">
-          <a href="https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/" target="_blank" rel="noopener noreferrer">Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio</a>
-          <div class="source">
-            AWS Machine Learning Blog
-            <span class="tag">AWS SageMaker</span><span class="tag">Kubernetes</span><span class="tag">Observability</span>
-          </div>
-          <p>O Amazon SageMaker HyperPod integrou submissão de jobs de treinamento, deploy de modelos e observabilidade diretamente no SageMaker Studio. Cientistas de dados podem executar cargas de trabalho PyTorch e Ray utilizando interfaces simplificadas.</p>
-          <p><strong>Why it matters:</strong> Elimina a necessidade de gerenciar manifests complexos do Kubernetes para submissão de jobs em clusters de treinamento e inferência.</p>
-        </article>
+        <button type="button" data-company="Fireworks AI"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Fireworks AI</span>
+        </button>
         
-        <article class="item">
-          <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.32.0" target="_blank" rel="noopener noreferrer">AWS SageMaker Python SDK: v3.32.0</a>
-          <div class="source">
-            AWS SageMaker Python SDK
-            <span class="tag">AWS SageMaker</span><span class="tag">TEI</span><span class="tag">Python SDK</span>
-          </div>
-          <p>A versão v3.32.0 do SDK traz configs atualizadas para imagens do Text Embeddings Inference (TEI) 1.9 e corrige o versionamento padrão para manter a autodetecção operacional. Também foram adicionados controles de orçamento para jobs de treinamento e AgentRFT.</p>
-          <p><strong>Why it matters:</strong> Garante estabilidade no deploy automático de Text Embeddings Inference (TEI) e adiciona novos controles de orçamento para pipelines.</p>
-        </article>
+        <button type="button" data-company="Baseten"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Baseten</span>
+        </button>
         
-        <article class="item">
-          <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#rtx-pro-6000-gpus-are-generally-available-on-ai-runtime" target="_blank" rel="noopener noreferrer">RTX PRO 6000 GPUs are generally available on AI Runtime</a>
-          <div class="source">
-            Databricks Release Notes
-            <span class="tag">Databricks</span><span class="tag">GPU</span><span class="tag">Model Serving</span>
-          </div>
-          <p>As GPUs RTX PRO 6000 estão agora disponíveis de forma geral no AI Runtime da Databricks. Essa adição expande a capacidade de computação para processamento acelerado e Model Serving.</p>
-          <p><strong>Why it matters:</strong> Oferece nova opção de hardware acelerado para cargas de trabalho de inferência e notebooks gerenciados diretamente na plataforma.</p>
-        </article>
+        <button type="button" data-company="Modal"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Modal</span>
+        </button>
         
-      
-    </section>
-    
-    <section class="block ">
-      
-      <h2 style="margin:0 0 6px;">Market Benchmark: Inference Unicorns & AI Labs</h2>
-      <p class="subtitle" style="margin-bottom:14px;">Product launches, benchmarks, and release notes from leading Silicon Valley inference platforms and foundation model labs.</p>
+        <button type="button" data-company="Groq"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Groq</span>
+        </button>
+        
+      </div>
 
-      
-        
-        <article class="item">
-          <a href="https://www.together.ai/blog/kimi-k3-guide" target="_blank" rel="noopener noreferrer">Model Library Kimi K3: the complete developer guide Kimi K3 is the first open 3T-class model. See how it benchmarks, what it costs, and how to call it on the Together AI API, with copy-paste code examples.</a>
-          <div class="source">
-            Together AI Blog
-            <span class="tag">Together AI</span><span class="tag">Model Serving</span><span class="tag">Open-Weight</span>
-          </div>
-          <p>A Together AI publicou um guia completo para desenvolvedores sobre o Kimi K3, o primeiro modelo open-weight da classe de 3T parâmetros. O material inclui benchmarks de performance, custos de API e exemplos de código prontos.</p>
-          <p><strong>Why it matters:</strong> Facilita a adoção em produção de modelos open-weight na classe de 3T parâmetros com exemplos prontos de integração via API.</p>
-        </article>
-        
-        <article class="item">
-          <a href="https://www.anthropic.com/claude-haiku-5-5" target="_blank" rel="noopener noreferrer">Introducing Claude Haiku 5.5 Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use.</a>
-          <div class="source">
-            Anthropic News
-            <span class="tag">Anthropic</span><span class="tag">Latency</span><span class="tag">Model Release</span>
-          </div>
-          <p>A Anthropic lançou o Claude Haiku 5.5, focado em tarefas de alta volumetria como sumarização e execução de subagentes. O modelo foi otimizado para entregar alta performance com latência reduzida.</p>
-          <p><strong>Why it matters:</strong> Aumenta a eficiência para fluxos de trabalho de alto volume onde TTFT e throughput por dólar são métricas críticas.</p>
-        </article>
-        
-        <article class="item">
-          <a href="https://www.together.ai/blog/kimi-k3-1-pro-api" target="_blank" rel="noopener noreferrer">Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code Kimi K3.1 Pro API on Together AI: $2.00 per 1M input tokens, $10.00 per 1M output, 1M-token context. Job costs, tested API code and fine-tuning options.</a>
-          <div class="source">
-            Together AI Blog
-            <span class="tag">Together AI</span><span class="tag">Pricing</span><span class="tag">Fine-Tuning</span>
-          </div>
-          <p>A Together AI detalhou os custos e opções de fine-tuning para a API do Kimi K3.1 Pro, estabelecendo preços por token e suportando uma janela de contexto de 1M de tokens para cargas de trabalho complexas.</p>
-          <p><strong>Why it matters:</strong> Apresenta métricas de precificação competitivas para inferência de modelos com suporte a janelas massivas de 1 milhão de tokens.</p>
-        </article>
-        
-        <article class="item">
-          <a href="https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud" target="_blank" rel="noopener noreferrer">Partnership Meta's Muse Spark open-weight release is now in limited preview on GroqCloud October 15, 2026</a>
-          <div class="source">
-            Groq Blog
-            <span class="tag">Groq</span><span class="tag">LPU</span><span class="tag">Inference</span>
-          </div>
-          <p>A Groq anunciou o lançamento do modelo open-weight Muse Spark da Meta em preview limitado na plataforma GroqCloud. A integração visa otimizar a velocidade de inferência para aplicações em tempo real.</p>
-          <p><strong>Why it matters:</strong> Demonstra a capacidade de entrega de baixíssima latência para novos modelos open-weight utilizando hardware LPU especializado.</p>
-        </article>
-        
-      
-    </section>
-    
-    <section class="block ">
-      
-      <h2 style="margin:0 0 6px;">Open-Source Inference Engines</h2>
-      <p class="subtitle" style="margin-bottom:14px;">Notable releases from core serving frameworks and runtimes.</p>
+      <!-- Overflow / Mobile Company Menu -->
+      <div class="relative shrink-0">
+        <button type="button" id="company-menu-btn" aria-expanded="false" aria-haspopup="true"
+          class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
+          <span id="company-menu-label" class="lg:hidden">Mais empresas</span>
+          <span id="company-menu-label-desktop" class="hidden lg:inline">Mais</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+        </button>
 
-      
-        
-        <article class="item">
-          <a href="https://github.com/ray-project/ray/releases/tag/ray-2.61.0" target="_blank" rel="noopener noreferrer">Ray Releases: Ray-2.61.0</a>
-          <div class="source">
-            Ray Releases
-            <span class="tag">Ray</span><span class="tag">Batch Processing</span><span class="tag">Security</span>
+        <div id="company-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md border border-light-outline-variant bg-light-surface shadow-lg py-1.5 z-40 max-h-80 overflow-y-auto">
+          
+          <button type="button" data-company="Together AI"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Together AI
+          </button>
+          
+          <button type="button" data-company="Fireworks AI"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Fireworks AI
+          </button>
+          
+          <button type="button" data-company="Baseten"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Baseten
+          </button>
+          
+          <button type="button" data-company="Modal"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Modal
+          </button>
+          
+          <button type="button" data-company="Groq"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Groq
+          </button>
+          
+          
+          <button type="button" data-company="Anyscale"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Anyscale
+          </button>
+          
+          <button type="button" data-company="PyTorch"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            PyTorch
+          </button>
+          
+          <button type="button" data-company="Hugging Face"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Hugging Face
+          </button>
+          
+          <button type="button" data-company="OpenAI"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            OpenAI
+          </button>
+          
+          <button type="button" data-company="Anthropic"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Anthropic
+          </button>
+          
+          <button type="button" data-company="vLLM"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            vLLM
+          </button>
+          
+          <button type="button" data-company="SGLang"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            SGLang
+          </button>
+          
+          <button type="button" data-company="Feast"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Feast
+          </button>
+          
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. Brand Header & Subscribe Box -->
+  <header class="w-full border-b border-light-outline-variant bg-light-surface">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+      <!-- Brand Identity -->
+      <div class="flex items-start sm:items-center gap-4">
+        <a href="../index.html" class="w-12 h-12 rounded-md border border-light-outline-variant bg-light-surface-container-low flex items-center justify-center shrink-0" aria-label="ML Inference Weekly">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="3" width="9" height="9" rx="1.5" stroke="#006194" stroke-width="2"/>
+            <rect x="16" y="3" width="9" height="9" rx="1.5" fill="#006194"/>
+            <rect x="3" y="16" width="9" height="9" rx="1.5" fill="#D97707"/>
+            <path d="M16 20.5H25M20.5 16V25" stroke="#131B2E" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </a>
+        <div class="flex flex-col gap-1">
+          <div class="flex items-center gap-3">
+            <span class="font-label text-label-sm text-light-primary uppercase tracking-wider">&#9679; ML EM FOCO</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant">ml.otuliao.com.br</span>
           </div>
-          <p>O Ray lançou a versão 2.61.0 ativando autenticação por token por padrão em novos clusters e endpoints de métricas Prometheus. Além disso, a atualização traz recursos experimentais de reconstrução de linhagem para o Ray Data.</p>
-          <p><strong>Why it matters:</strong> Reforça a segurança padrão em clusters distribuídos e introduz recuperação de linhagem experimental para pipelines de dados em larga escala.</p>
-        </article>
+          <h1 class="font-display text-display-lg text-light-on-surface">
+            ML Inference Weekly
+          </h1>
+          
+          <p class="font-body text-body-md text-light-on-surface-variant">
+            AWS SageMaker, Databricks & the Frontier of Model Serving
+          </p>
+          
+        </div>
+      </div>
+
+      <!-- Inline Email Subscription Form -->
+      <form id="subscribe-form" class="flex flex-col gap-2 p-4 rounded-md border border-light-outline-variant bg-light-surface-container-low w-full lg:w-auto lg:min-w-[390px]">
+        <label for="sub-email" class="font-label text-label-md text-light-on-surface">
+          Receba Seg, Qua e Sex no seu e-mail
+        </label>
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1 flex items-center">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+            <input id="sub-email" type="email" required placeholder="seu@email.com.br" inputmode="email"
+              class="w-full pl-9 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-sm placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+            <input id="sub-website" type="text" class="honeypot" tabindex="-1" autocomplete="off" />
+          </div>
+          <button type="submit" id="sub-btn"
+            class="inline-flex items-center justify-center px-5 py-2 rounded bg-light-primary text-light-on-primary font-body text-label-lg hover:bg-light-tertiary transition-colors cursor-pointer whitespace-nowrap">
+            <span>Assinar</span>
+          </button>
+        </div>
+        <p id="sub-msg" class="font-body text-body-sm hidden"></p>
+        <p class="font-body text-[12px] text-light-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">lock</span>
+          <span>Seu e-mail é armazenado criptografado • Cancele quando quiser.</span>
+        </p>
+      </form>
+    </div>
+  </header>
+
+  <!-- 3. 3-Column Editorial Body -->
+  <main class="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-8 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)_240px] gap-8 items-start">
+
+      <!-- Left Column: Sticky Discipline / Tag Menu -->
+      <aside aria-label="Menu de disciplinas" class="lg:sticky lg:top-6 flex flex-col gap-3">
+        <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase px-3">Disciplinas</h2>
+        <nav class="flex flex-row lg:flex-col gap-1 overflow-x-auto pb-1 lg:pb-0" id="tag-menu">
+          
+          
+          <button type="button" data-tag="Todas" aria-pressed="true"
+            class="tag-btn flex items-center justify-between gap-2 px-3 py-2 rounded border font-body text-label-lg transition-colors cursor-pointer text-left whitespace-nowrap border-light-primary bg-light-primary-container text-light-on-primary-container">
+            <span>Todas</span>
+          </button>
+          
+          <button type="button" data-tag="Core Stack" aria-pressed="false"
+            class="tag-btn flex items-center justify-between gap-2 px-3 py-2 rounded border font-body text-label-lg transition-colors cursor-pointer text-left whitespace-nowrap border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span>Core Stack</span>
+          </button>
+          
+          <button type="button" data-tag="Inferência" aria-pressed="false"
+            class="tag-btn flex items-center justify-between gap-2 px-3 py-2 rounded border font-body text-label-lg transition-colors cursor-pointer text-left whitespace-nowrap border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span>Inferência</span>
+          </button>
+          
+          <button type="button" data-tag="Treinamento" aria-pressed="false"
+            class="tag-btn flex items-center justify-between gap-2 px-3 py-2 rounded border font-body text-label-lg transition-colors cursor-pointer text-left whitespace-nowrap border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span>Treinamento</span>
+          </button>
+          
+          <button type="button" data-tag="Feature Store" aria-pressed="false"
+            class="tag-btn flex items-center justify-between gap-2 px-3 py-2 rounded border font-body text-label-lg transition-colors cursor-pointer text-left whitespace-nowrap border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span>Feature Store</span>
+          </button>
+          
+          <button type="button" data-tag="Open-Source" aria-pressed="false"
+            class="tag-btn flex items-center justify-between gap-2 px-3 py-2 rounded border font-body text-label-lg transition-colors cursor-pointer text-left whitespace-nowrap border-transparent text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface">
+            <span>Open-Source</span>
+          </button>
+          
+        </nav>
+
+        <div id="active-filter-bar" class="hidden mt-2 px-3 py-2 rounded border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-1.5">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Filtro ativo:</span>
+          <button type="button" id="clear-filters" class="inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline cursor-pointer text-left">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">close</span>
+            <span id="active-filter-label">Limpar filtros</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
+      <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
+
         
-      
-    </section>
-    
-  </div>
+        <div class="flex items-center justify-between gap-2">
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-primary hover:border-light-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Voltar para a edição atual</span>
+          </a>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Arquivo • 2026-12-10</span>
+        </div>
+        
+
+        <!-- Open Keyword Search Bar (Desktop: top of feed | Mobile: above feed) -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="portal-search-input" type="search"
+            placeholder="Buscar notícias, modelos ou empresas..."
+            aria-label="Buscar notícias"
+            class="w-full pl-10 pr-20 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+          <button type="button" id="portal-search-clear" class="hidden absolute right-10 text-light-on-surface-variant hover:text-light-on-surface p-1 cursor-pointer" aria-label="Limpar busca">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant absolute right-3 pointer-events-none">/</kbd>
+        </div>
+
+        <!-- Cross-Edition Filtered Results (10 per page, newest first) -->
+        <div id="archive-results" class="hidden flex flex-col gap-4">
+          <div class="p-4 rounded-md border border-light-primary bg-light-primary-container flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-label text-label-md text-light-on-primary-container uppercase" id="archive-heading">Todas as edições</span>
+              <p class="font-body text-body-sm text-light-on-primary-container opacity-90" id="archive-count"></p>
+            </div>
+            <button type="button" id="archive-reset-btn" class="px-3 py-1 rounded border border-light-primary bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer">
+              Voltar à edição
+            </button>
+          </div>
+          <div id="archive-cards" class="flex flex-col gap-4"></div>
+          <div id="archive-pagination" class="hidden flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+            <button type="button" id="prev-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              &larr; Anterior
+            </button>
+            <span id="page-indicator" class="font-label text-label-sm text-light-on-surface-variant tabular-nums"></span>
+            <button type="button" id="next-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              Próxima &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div id="edition-default-view" class="flex flex-col gap-6">
+
+        <!-- Compact "Nesta edição" Summary Box -->
+        <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-label text-label-md text-light-primary uppercase">
+              Nesta edição
+            </span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026-12-10</span>
+          </div>
+          
+          <p class="font-body text-body-md text-light-on-surface">Esta edição traz atualizações essenciais sobre otimizações de infraestrutura em nuvem, novos recursos de Model Serving na AWS e Databricks, e avanços em motores de inferência de código aberto. Destacam-se também importantes lançamentos e atualizações de produtos de empresas líderes em IA e inferência.</p>
+          
+        </div>
+
+        <!-- Core Stack Spotlight (Featured Block) -->
+        
+        <div class="p-5 rounded-md border border-amber-border bg-light-secondary-container flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[18px] text-light-secondary" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">bolt</span>
+              <span class="font-label text-label-md text-light-on-secondary-container uppercase">Core Stack Spotlight: AWS & Databricks</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-surface text-light-on-secondary-container border border-amber-border font-label text-label-sm">Spotlight</span>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="AWS What's New"
+              data-tags="Core Stack,Amazon Bedrock,Model Serving,Loop Transformer"
+              data-search="glm 5.4 by z.ai is now generally available on amazon bedrock aws what's new o amazon bedrock agora oferece suporte geral ao modelo glm 5.4 da z.ai, expandindo capacidades para código, criação de jogos e modelagem 3d. o modelo combina uma arquitetura loop transformer e uma janela de contexto de 1 milhão de tokens. amazon bedrock model serving loop transformer">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Amazon Bedrock</span>
+                
+              </div>
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                GLM 5.4 by Z.ai is now generally available on Amazon Bedrock &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O Amazon Bedrock agora oferece suporte geral ao modelo GLM 5.4 da Z.ai, expandindo capacidades para código, criação de jogos e modelagem 3D. O modelo combina uma arquitetura Loop Transformer e uma janela de contexto de 1 milhão de tokens.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Permite raciocínio profundo e geração complexa em escala de 750B utilizando uma arquitetura Loop Transformer sem adicionar parâmetros adicionais.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="AWS Machine Learning Blog"
+              data-tags="Core Stack,AWS SageMaker,Kubernetes,Observability"
+              data-search="introducing training, model deployment, and observability capabilities for sagemaker hyperpod eks in sagemaker studio aws machine learning blog o amazon sagemaker hyperpod integrou submissão de jobs de treinamento, deploy de modelos e observabilidade diretamente no sagemaker studio. cientistas de dados podem executar cargas de trabalho pytorch e ray utilizando interfaces simplificadas. aws sagemaker kubernetes observability">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">AWS Machine Learning Blog</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS SageMaker</span>
+                
+              </div>
+              <a href="https://aws.amazon.com/blogs/machine-learning/introducing-training-model-deployment-and-observability-capabilities-for-sagemaker-hyperpod-eks-in-sagemaker-studio/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Introducing training, model deployment, and observability capabilities for SageMaker HyperPod EKS in SageMaker Studio &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O Amazon SageMaker HyperPod integrou submissão de jobs de treinamento, deploy de modelos e observabilidade diretamente no SageMaker Studio. Cientistas de dados podem executar cargas de trabalho PyTorch e Ray utilizando interfaces simplificadas.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Elimina a necessidade de gerenciar manifests complexos do Kubernetes para submissão de jobs em clusters de treinamento e inferência.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="AWS SageMaker Python SDK"
+              data-tags="Core Stack,AWS SageMaker,TEI,Python SDK"
+              data-search="aws sagemaker python sdk: v3.32.0 aws sagemaker python sdk a versão v3.32.0 do sdk traz configs atualizadas para imagens do text embeddings inference (tei) 1.9 e corrige o versionamento padrão para manter a autodetecção operacional. também foram adicionados controles de orçamento para jobs de treinamento e agentrft. aws sagemaker tei python sdk">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">AWS SageMaker Python SDK</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">AWS SageMaker</span>
+                
+              </div>
+              <a href="https://github.com/aws/sagemaker-python-sdk/releases/tag/v3.32.0" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                AWS SageMaker Python SDK: v3.32.0 &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">A versão v3.32.0 do SDK traz configs atualizadas para imagens do Text Embeddings Inference (TEI) 1.9 e corrige o versionamento padrão para manter a autodetecção operacional. Também foram adicionados controles de orçamento para jobs de treinamento e AgentRFT.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Garante estabilidade no deploy automático de Text Embeddings Inference (TEI) e adiciona novos controles de orçamento para pipelines.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="Databricks Release Notes"
+              data-tags="Core Stack,Databricks,GPU,Model Serving"
+              data-search="rtx pro 6000 gpus are generally available on ai runtime databricks release notes as gpus rtx pro 6000 estão agora disponíveis de forma geral no ai runtime da databricks. essa adição expande a capacidade de computação para processamento acelerado e model serving. databricks gpu model serving">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">Databricks Release Notes</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Databricks</span>
+                
+              </div>
+              <a href="https://docs.databricks.com/aws/en/release-notes/product/2026/december#rtx-pro-6000-gpus-are-generally-available-on-ai-runtime" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                RTX PRO 6000 GPUs are generally available on AI Runtime &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">As GPUs RTX PRO 6000 estão agora disponíveis de forma geral no AI Runtime da Databricks. Essa adição expande a capacidade de computação para processamento acelerado e Model Serving.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Oferece nova opção de hardware acelerado para cargas de trabalho de inferência e notebooks gerenciados diretamente na plataforma.
+              </p>
+            </article>
+            
+          </div>
+          
+        </div>
+        
+
+        <!-- Sequential News Cards for Non-Featured Blocks -->
+        <div id="news-feed" class="flex flex-col gap-4">
+          
+            
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Together AI Blog"
+              data-tags="Ecossistema,Together AI,Model Serving,Open-Weight"
+              data-search="model library kimi k3: the complete developer guide kimi k3 is the first open 3t-class model. see how it benchmarks, what it costs, and how to call it on the together ai api, with copy-paste code examples. together ai blog a together ai publicou um guia completo para desenvolvedores sobre o kimi k3, o primeiro modelo open-weight da classe de 3t parâmetros. o material inclui benchmarks de performance, custos de api e exemplos de código prontos. together ai model serving open-weight">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Together AI Blog • 2026-12-10</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Together AI</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Serving</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Open-Weight</span>
+                    
+                  </div>
+                </div>
+                <a href="https://www.together.ai/blog/kimi-k3-guide" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Model Library Kimi K3: the complete developer guide Kimi K3 is the first open 3T-class model. See how it benchmarks, what it costs, and how to call it on the Together AI API, with copy-paste code examples. &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Together AI publicou um guia completo para desenvolvedores sobre o Kimi K3, o primeiro modelo open-weight da classe de 3T parâmetros. O material inclui benchmarks de performance, custos de API e exemplos de código prontos.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Facilita a adoção em produção de modelos open-weight na classe de 3T parâmetros com exemplos prontos de integração via API.
+                </p>
+              </div>
+            </article>
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Anthropic News"
+              data-tags="Ecossistema,Anthropic,Latency,Model Release"
+              data-search="introducing claude haiku 5.5 claude haiku 5.5 is our fastest, most capable small model. built for high-volume work like summarization, subagents, and browser use. anthropic news a anthropic lançou o claude haiku 5.5, focado em tarefas de alta volumetria como sumarização e execução de subagentes. o modelo foi otimizado para entregar alta performance com latência reduzida. anthropic latency model release">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Anthropic News • 2026-12-10</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Anthropic</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Latency</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Release</span>
+                    
+                  </div>
+                </div>
+                <a href="https://www.anthropic.com/claude-haiku-5-5" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Introducing Claude Haiku 5.5 Claude Haiku 5.5 is our fastest, most capable small model. Built for high-volume work like summarization, subagents, and browser use. &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Anthropic lançou o Claude Haiku 5.5, focado em tarefas de alta volumetria como sumarização e execução de subagentes. O modelo foi otimizado para entregar alta performance com latência reduzida.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Aumenta a eficiência para fluxos de trabalho de alto volume onde TTFT e throughput por dólar são métricas críticas.
+                </p>
+              </div>
+            </article>
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Together AI Blog"
+              data-tags="Ecossistema,Together AI,Pricing,Fine-Tuning"
+              data-search="moonshot kimi k3.1 pro api: pricing, fine-tuning and code kimi k3.1 pro api on together ai: $2.00 per 1m input tokens, $10.00 per 1m output, 1m-token context. job costs, tested api code and fine-tuning options. together ai blog a together ai detalhou os custos e opções de fine-tuning para a api do kimi k3.1 pro, estabelecendo preços por token e suportando uma janela de contexto de 1m de tokens para cargas de trabalho complexas. together ai pricing fine-tuning">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Together AI Blog • 2026-12-10</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Together AI</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Pricing</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Fine-Tuning</span>
+                    
+                  </div>
+                </div>
+                <a href="https://www.together.ai/blog/kimi-k3-1-pro-api" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Moonshot Kimi K3.1 Pro API: pricing, fine-tuning and code Kimi K3.1 Pro API on Together AI: $2.00 per 1M input tokens, $10.00 per 1M output, 1M-token context. Job costs, tested API code and fine-tuning options. &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Together AI detalhou os custos e opções de fine-tuning para a API do Kimi K3.1 Pro, estabelecendo preços por token e suportando uma janela de contexto de 1M de tokens para cargas de trabalho complexas.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Apresenta métricas de precificação competitivas para inferência de modelos com suporte a janelas massivas de 1 milhão de tokens.
+                </p>
+              </div>
+            </article>
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Ecossistema"
+              data-source="Groq Blog"
+              data-tags="Ecossistema,Groq,LPU,Inference"
+              data-search="partnership meta's muse spark open-weight release is now in limited preview on groqcloud october 15, 2026 groq blog a groq anunciou o lançamento do modelo open-weight muse spark da meta em preview limitado na plataforma groqcloud. a integração visa otimizar a velocidade de inferência para aplicações em tempo real. groq lpu inference">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-10</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Groq</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">LPU</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference</span>
+                    
+                  </div>
+                </div>
+                <a href="https://groq.com/blog/meta-s-muse-spark-open-release-is-now-in-limited-preview-on-groqcloud" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Partnership Meta's Muse Spark open-weight release is now in limited preview on GroqCloud October 15, 2026 &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">A Groq anunciou o lançamento do modelo open-weight Muse Spark da Meta em preview limitado na plataforma GroqCloud. A integração visa otimizar a velocidade de inferência para aplicações em tempo real.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Demonstra a capacidade de entrega de baixíssima latência para novos modelos open-weight utilizando hardware LPU especializado.
+                </p>
+              </div>
+            </article>
+            
+          
+            
+            
+            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
+              data-block="Open-Source"
+              data-source="Ray Releases"
+              data-tags="Open-Source,Ray,Batch Processing,Security"
+              data-search="ray releases: ray-2.61.0 ray releases o ray lançou a versão 2.61.0 ativando autenticação por token por padrão em novos clusters e endpoints de métricas prometheus. além disso, a atualização traz recursos experimentais de reconstrução de linhagem para o ray data. ray batch processing security">
+              <header class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                  <span class="font-label text-label-md text-light-on-surface-variant">Ray Releases • 2026-12-10</span>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Ray</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Batch Processing</span>
+                    
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Security</span>
+                    
+                  </div>
+                </div>
+                <a href="https://github.com/ray-project/ray/releases/tag/ray-2.61.0" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Ray Releases: Ray-2.61.0 &rarr;
+                </a>
+              </header>
+              <div class="flex flex-col gap-3">
+                <p class="font-body text-body-md text-light-on-surface-variant">O Ray lançou a versão 2.61.0 ativando autenticação por token por padrão em novos clusters e endpoints de métricas Prometheus. Além disso, a atualização traz recursos experimentais de reconstrução de linhagem para o Ray Data.</p>
+                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Reforça a segurança padrão em clusters distribuídos e introduz recuperação de linhagem experimental para pipelines de dados em larga escala.
+                </p>
+              </div>
+            </article>
+            
+          
+
+          <div id="empty-filter-state" class="hidden p-8 rounded-md border border-light-outline-variant bg-light-surface text-center flex flex-col items-center gap-2">
+            <p class="font-title text-title-sm text-light-on-surface">Nenhuma notícia encontrada para este filtro nesta edição.</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Tente selecionar outra disciplina ou limpar o filtro de empresa.</p>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- Right Column: Edition Date Selector Sidebar -->
+      <aside aria-label="Seletor de edições" class="lg:sticky lg:top-6 flex flex-col gap-3">
+        <h2 class="font-label text-label-sm text-light-on-surface-variant uppercase">Edições (Seg • Qua • Sex)</h2>
+        <div class="flex flex-col gap-2">
+          
+          
+          
+          <a href="2026-12-28.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-28</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
+          <a href="2026-12-24.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-24</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
+          <a href="2026-12-21.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-21</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
+          <a href="2026-12-17.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-17</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
+          <a href="2026-12-13.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-13</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
+          <a href="2026-12-11.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-11</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
+          <a href="2026-12-10.html"
+            
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-primary bg-light-primary-container text-light-on-primary-container">
+            <span class="font-label text-label-md tabular-nums">2026-12-10</span>
+            <span class="font-body text-body-sm opacity-80">
+              Edição exibida
+            </span>
+          </a>
+          
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 4. Footer -->
+  <footer class="w-full border-t border-light-outline-variant bg-light-surface mt-auto">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6 flex items-center justify-center text-center">
+      <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
+        Generated by <strong>ML Inference Weekly</strong> • OTuliaO
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      let currentTag = "Todas";
+      let currentCompany = null;
+      let currentSearch = "";
+
+      const PAGE_SIZE = 10;
+      const ARCHIVE_URL = "/editions/archive.json";
+      const FALLBACK_ARCHIVE_URL = "archive.json";
+      let currentPage = 1;
+      let archiveCache = null;
+
+      const cards = Array.from(document.querySelectorAll(".news-card"));
+      const defaultView = document.getElementById("edition-default-view");
+      const archiveResults = document.getElementById("archive-results");
+      const archiveCards = document.getElementById("archive-cards");
+      const archiveHeading = document.getElementById("archive-heading");
+      const archiveCount = document.getElementById("archive-count");
+      const paginationEl = document.getElementById("archive-pagination");
+      const prevBtn = document.getElementById("prev-page-btn");
+      const nextBtn = document.getElementById("next-page-btn");
+      const pageIndicator = document.getElementById("page-indicator");
+      const filterBar = document.getElementById("active-filter-bar");
+      const filterLabel = document.getElementById("active-filter-label");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function loadArchiveItems() {
+        if (archiveCache !== null) return archiveCache;
+        for (const url of [ARCHIVE_URL, FALLBACK_ARCHIVE_URL]) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            archiveCache = data.items || [];
+            return archiveCache;
+          } catch (_err) {
+            // Try next URL
+          }
+        }
+        archiveCache = cards.map(function (c) {
+            return {
+              edition_date: "2026-12-10",
+              block_tag: c.getAttribute("data-block") || "",
+              title: (c.querySelector("a") ? c.querySelector("a").textContent.replace(/\s*→\s*$/, "") : ""),
+              url: (c.querySelector("a") ? c.querySelector("a").getAttribute("href") : "#"),
+              source_name: c.getAttribute("data-source") || "",
+              summary: "",
+              why_it_matters: "",
+              tags: (c.getAttribute("data-tags") || "").split(",").filter(Boolean),
+              _search: c.getAttribute("data-search") || "",
+            };
+          });
+        return archiveCache;
+      }
+
+      const searchInput = document.getElementById("portal-search-input");
+      const searchClearBtn = document.getElementById("portal-search-clear");
+
+      async function applyFilters() {
+        const hasFilter = currentTag !== "Todas" || currentCompany !== null || currentSearch !== "";
+
+        if (!hasFilter) {
+          defaultView.classList.remove("hidden");
+          archiveResults.classList.add("hidden");
+          filterBar.classList.add("hidden");
+          return;
+        }
+
+        defaultView.classList.add("hidden");
+        archiveResults.classList.remove("hidden");
+        filterBar.classList.remove("hidden");
+
+        const parts = [];
+        if (currentCompany) parts.push(currentCompany);
+        if (currentTag !== "Todas") parts.push(currentTag);
+        if (currentSearch) parts.push('"' + currentSearch + '"');
+        const label = parts.join(" • ");
+        filterLabel.textContent = label + " (limpar)";
+        archiveHeading.textContent = "Todas as edições • " + label;
+
+        const TAG_ALIASES = {
+          "core stack": ["core stack", "aws", "sagemaker", "databricks"],
+          "inferência": ["inferência", "inferencia", "inference", "serving", "ttft", "vllm", "sglang", "kv cache"],
+          "treinamento": ["treinamento", "training", "fine-tuning", "finetuning", "fsdp", "trl", "hyperpod"],
+          "feature store": ["feature store", "online tables", "feature serving", "feast"],
+          "open-source": ["open-source", "open source", "vllm", "sglang", "tensorrt", "ray", "feast", "trl"],
+        };
+
+        const allItems = await loadArchiveItems();
+        const filtered = allItems.filter(function (item) {
+          const tagsStr = ([item.block_tag || ""].concat(item.tags || [])).join(",").toLowerCase();
+          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.why_it_matters || "") + " " + (item.tags || []).join(" "))).toLowerCase();
+          const combined = tagsStr + " " + searchStr;
+          const tagKey = currentTag.toLowerCase();
+          const aliases = TAG_ALIASES[tagKey] || [tagKey];
+          const matchTag = currentTag === "Todas" || aliases.some(function (kw) {
+            return combined.indexOf(kw) !== -1;
+          });
+          const matchCompany = !currentCompany || searchStr.indexOf(currentCompany.toLowerCase()) !== -1;
+          const matchSearch = !currentSearch || combined.indexOf(currentSearch.toLowerCase()) !== -1;
+          return matchTag && matchCompany && matchSearch;
+        });
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        archiveCount.textContent = total === 0
+          ? "Nenhuma notícia encontrada em todo o histórico."
+          : "Mostrando " + (start + 1) + "–" + (start + pageItems.length) + " de " + total + " notícia(s) (mais recentes primeiro)";
+
+        if (pageItems.length === 0) {
+          archiveCards.innerHTML =
+            '<div class="p-8 rounded-md border border-light-outline-variant bg-light-surface text-center">' +
+            '<p class="font-title text-title-sm text-light-on-surface">Nenhuma notícia encontrada para este filtro.</p>' +
+            '</div>';
+        } else {
+          archiveCards.innerHTML = pageItems.map(function (item) {
+            const badges = (item.tags || []).map(function (t) {
+              return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">' + escapeHtml(t) + '</span>';
+            }).join(" ");
+            return (
+              '<article class="p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors">' +
+                '<div class="flex items-center justify-between gap-3 flex-wrap">' +
+                  '<span class="font-label text-label-md text-light-on-surface-variant">' + escapeHtml(item.source_name) + ' • ' + escapeHtml(item.edition_date) + '</span>' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' + badges + '</div>' +
+                '</div>' +
+                '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">' +
+                  escapeHtml(item.title) + ' &rarr;' +
+                '</a>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(item.summary) + '</p>' +
+                '<p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">' +
+                  '<strong class="font-semibold text-light-primary">Por que importa:</strong> ' + escapeHtml(item.why_it_matters) +
+                '</p>' +
+              '</article>'
+            );
+          }).join("");
+        }
+
+        if (total > PAGE_SIZE) {
+          paginationEl.classList.remove("hidden");
+          prevBtn.disabled = currentPage <= 1;
+          nextBtn.disabled = currentPage >= totalPages;
+          pageIndicator.textContent = "Página " + currentPage + " de " + totalPages;
+        } else {
+          paginationEl.classList.add("hidden");
+        }
+      }
+
+      const companyMenuBtn = document.getElementById("company-menu-btn");
+      const companyDropdown = document.getElementById("company-dropdown");
+      if (companyMenuBtn && companyDropdown) {
+        companyMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isHidden = companyDropdown.classList.toggle("hidden");
+          companyMenuBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        });
+        document.addEventListener("click", function (e) {
+          if (!companyDropdown.contains(e.target) && !companyMenuBtn.contains(e.target)) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      document.querySelectorAll(".company-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const comp = btn.getAttribute("data-company");
+          currentCompany = (currentCompany === comp) ? null : comp;
+          currentPage = 1;
+          if (companyDropdown) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
+          document.querySelectorAll(".company-pill").forEach(function (b) {
+            const active = b.getAttribute("data-company") === currentCompany;
+            if (b.getAttribute("data-spotlight") === "true") {
+              b.classList.toggle("ring-2", active);
+              b.classList.toggle("ring-light-secondary", active);
+            } else {
+              b.classList.toggle("bg-light-primary-container", active);
+              b.classList.toggle("text-light-on-primary-container", active);
+              b.classList.toggle("border-light-primary", active);
+            }
+          });
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll("#tag-menu .tag-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentTag = btn.getAttribute("data-tag");
+          currentPage = 1;
+          document.querySelectorAll("#tag-menu .tag-btn").forEach(function (b) {
+            const active = b === btn;
+            b.setAttribute("aria-pressed", active ? "true" : "false");
+            b.classList.toggle("border-light-primary", active);
+            b.classList.toggle("bg-light-primary-container", active);
+            b.classList.toggle("text-light-on-primary-container", active);
+            b.classList.toggle("border-transparent", !active);
+            b.classList.toggle("text-light-on-surface-variant", !active);
+          });
+          applyFilters();
+        });
+      });
+
+      if (searchInput) {
+        let debounceTimer = null;
+        searchInput.addEventListener("input", function () {
+          currentSearch = searchInput.value.trim();
+          currentPage = 1;
+          if (searchClearBtn) searchClearBtn.classList.toggle("hidden", currentSearch === "");
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(applyFilters, 180);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+      }
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener("click", function () {
+          searchInput.value = "";
+          currentSearch = "";
+          currentPage = 1;
+          searchClearBtn.classList.add("hidden");
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
+      function resetAllFilters() {
+        currentCompany = null;
+        currentTag = "Todas";
+        currentSearch = "";
+        currentPage = 1;
+        if (searchInput) searchInput.value = "";
+        if (searchClearBtn) searchClearBtn.classList.add("hidden");
+        document.querySelectorAll(".company-pill").forEach(function (b) {
+          b.classList.remove("ring-2", "ring-light-secondary", "bg-light-primary-container", "text-light-on-primary-container", "border-light-primary");
+        });
+        document.querySelectorAll("#tag-menu .tag-btn").forEach(function (b) {
+          const active = b.getAttribute("data-tag") === "Todas";
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+          b.classList.toggle("border-light-primary", active);
+          b.classList.toggle("bg-light-primary-container", active);
+          b.classList.toggle("text-light-on-primary-container", active);
+          b.classList.toggle("border-transparent", !active);
+          b.classList.toggle("text-light-on-surface-variant", !active);
+        });
+        applyFilters();
+      }
+
+      document.getElementById("clear-filters").addEventListener("click", resetAllFilters);
+      document.getElementById("archive-reset-btn").addEventListener("click", resetAllFilters);
+      prevBtn.addEventListener("click", function () {
+        if (currentPage > 1) {
+          currentPage--;
+          applyFilters();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      nextBtn.addEventListener("click", function () {
+        currentPage++;
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      const form = document.getElementById("subscribe-form");
+      const emailInput = document.getElementById("sub-email");
+      const websiteInput = document.getElementById("sub-website");
+      const subBtn = document.getElementById("sub-btn");
+      const subMsg = document.getElementById("sub-msg");
+
+      if (form) {
+        form.addEventListener("submit", async function (e) {
+          e.preventDefault();
+          subBtn.disabled = true;
+          subMsg.classList.remove("hidden");
+          subMsg.style.color = "#475569";
+          subMsg.textContent = "Enviando...";
+          try {
+            const res = await fetch("https://ml-em-foco-api-v2bdbxi5vq-rj.a.run.app/api/subscribe", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                email: emailInput.value.trim(),
+                website: websiteInput.value.trim(),
+              }),
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.detail || "Não foi possível concluir a inscrição.");
+            subMsg.style.color = "#047857";
+            subMsg.textContent = data.message;
+            emailInput.value = "";
+          } catch (err) {
+            subMsg.style.color = "#BA1A1A";
+            subMsg.textContent = err.message || "Erro ao enviar. Tente novamente.";
+          } finally {
+            subBtn.disabled = false;
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>

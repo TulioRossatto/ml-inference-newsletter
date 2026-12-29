@@ -206,6 +206,16 @@
       <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
       <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
 
+        {% if not is_index %}
+        <div class="flex items-center justify-between gap-2">
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-primary hover:border-light-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Voltar para a edição atual</span>
+          </a>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Arquivo • {{ edition.edition_date }}</span>
+        </div>
+        {% endif %}
+
         <!-- Open Keyword Search Bar (Desktop: top of feed | Mobile: above feed) -->
         <div class="relative flex items-center">
           <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
@@ -346,6 +356,7 @@
           {% set href_prefix = 'editions/' if is_index else '' %}
           {% set is_current = (ed.date == edition.edition_date) %}
           <a href="{{ href_prefix }}{{ ed.filename }}"
+            {% if not is_current %}target="_blank" rel="noopener noreferrer"{% endif %}
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors {{ 'border-light-primary bg-light-primary-container text-light-on-primary-container' if is_current else 'border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface' }}">
             <span class="font-label text-label-md tabular-nums">{{ ed.date }}</span>
             <span class="font-body text-body-sm opacity-80">
@@ -380,7 +391,8 @@
       let currentSearch = "";
 
       const PAGE_SIZE = 10;
-      const ARCHIVE_URL = "{{ 'editions/archive.json' if is_index else 'archive.json' }}";
+      const ARCHIVE_URL = "/editions/archive.json";
+      const FALLBACK_ARCHIVE_URL = "{{ 'editions/archive.json' if is_index else 'archive.json' }}";
       let currentPage = 1;
       let archiveCache = null;
 
@@ -407,13 +419,18 @@
 
       async function loadArchiveItems() {
         if (archiveCache !== null) return archiveCache;
-        try {
-          const res = await fetch(ARCHIVE_URL);
-          if (!res.ok) throw new Error("archive fetch failed");
-          const data = await res.json();
-          archiveCache = data.items || [];
-        } catch (_err) {
-          archiveCache = cards.map(function (c) {
+        for (const url of [ARCHIVE_URL, FALLBACK_ARCHIVE_URL]) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            archiveCache = data.items || [];
+            return archiveCache;
+          } catch (_err) {
+            // Try next URL
+          }
+        }
+        archiveCache = cards.map(function (c) {
             return {
               edition_date: "{{ edition.edition_date }}",
               block_tag: c.getAttribute("data-block") || "",
@@ -426,7 +443,6 @@
               _search: c.getAttribute("data-search") || "",
             };
           });
-        }
         return archiveCache;
       }
 

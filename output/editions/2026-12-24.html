@@ -306,6 +306,16 @@
       <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
       <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
 
+        
+        <div class="flex items-center justify-between gap-2">
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-primary hover:border-light-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Voltar para a edição atual</span>
+          </a>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Arquivo • 2026-12-24</span>
+        </div>
+        
+
         <!-- Open Keyword Search Bar (Desktop: top of feed | Mobile: above feed) -->
         <div class="relative flex items-center">
           <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
@@ -560,7 +570,19 @@
           
           
           
+          <a href="2026-12-28.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-28</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
           <a href="2026-12-24.html"
+            
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-primary bg-light-primary-container text-light-on-primary-container">
             <span class="font-label text-label-md tabular-nums">2026-12-24</span>
             <span class="font-body text-body-sm opacity-80">
@@ -571,6 +593,7 @@
           
           
           <a href="2026-12-21.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-21</span>
             <span class="font-body text-body-sm opacity-80">
@@ -581,6 +604,7 @@
           
           
           <a href="2026-12-17.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-17</span>
             <span class="font-body text-body-sm opacity-80">
@@ -591,6 +615,7 @@
           
           
           <a href="2026-12-13.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-13</span>
             <span class="font-body text-body-sm opacity-80">
@@ -601,6 +626,7 @@
           
           
           <a href="2026-12-11.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-11</span>
             <span class="font-body text-body-sm opacity-80">
@@ -611,6 +637,7 @@
           
           
           <a href="2026-12-10.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-10</span>
             <span class="font-body text-body-sm opacity-80">
@@ -640,7 +667,8 @@
       let currentSearch = "";
 
       const PAGE_SIZE = 10;
-      const ARCHIVE_URL = "archive.json";
+      const ARCHIVE_URL = "/editions/archive.json";
+      const FALLBACK_ARCHIVE_URL = "archive.json";
       let currentPage = 1;
       let archiveCache = null;
 
@@ -667,13 +695,18 @@
 
       async function loadArchiveItems() {
         if (archiveCache !== null) return archiveCache;
-        try {
-          const res = await fetch(ARCHIVE_URL);
-          if (!res.ok) throw new Error("archive fetch failed");
-          const data = await res.json();
-          archiveCache = data.items || [];
-        } catch (_err) {
-          archiveCache = cards.map(function (c) {
+        for (const url of [ARCHIVE_URL, FALLBACK_ARCHIVE_URL]) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            archiveCache = data.items || [];
+            return archiveCache;
+          } catch (_err) {
+            // Try next URL
+          }
+        }
+        archiveCache = cards.map(function (c) {
             return {
               edition_date: "2026-12-24",
               block_tag: c.getAttribute("data-block") || "",
@@ -686,7 +719,6 @@
               _search: c.getAttribute("data-search") || "",
             };
           });
-        }
         return archiveCache;
       }
 

@@ -66,94 +66,134 @@
 </head>
 <body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased flex flex-col">
 
-  <!-- 1. Top Company Bar -->
-  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-3 flex items-center gap-2 flex-wrap">
-      <span class="font-label text-label-sm text-light-on-surface-variant uppercase mr-1 whitespace-nowrap">Empresas:</span>
+  <!-- 1. Top Company Bar (Single-line Spotlight + Overflow Menu) -->
+  <nav aria-label="Filtro por empresa" class="w-full border-b border-light-outline-variant bg-light-surface relative z-30">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-2.5 flex items-center justify-between gap-2 flex-nowrap">
+      <div class="flex items-center gap-2 flex-nowrap min-w-0">
+        <!-- Fixed Spotlight: AWS & Databricks -->
+        <button type="button" data-company="AWS" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>AWS</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-      <!-- Spotlight: AWS & Databricks -->
-      <button type="button" data-company="AWS" data-spotlight="true"
-        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
-        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
-        <span>AWS</span>
-        <span class="font-label text-label-sm opacity-80">Spotlight</span>
-      </button>
+        <button type="button" data-company="Databricks" data-spotlight="true"
+          class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
+          <span>Databricks</span>
+          <span class="hidden sm:inline font-label text-label-sm opacity-80">Spotlight</span>
+        </button>
 
-      <button type="button" data-company="Databricks" data-spotlight="true"
-        class="company-pill inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-border bg-light-secondary-container text-light-on-secondary-container font-label text-label-md hover:bg-accent-amber transition-colors cursor-pointer whitespace-nowrap">
-        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">star</span>
-        <span>Databricks</span>
-        <span class="font-label text-label-sm opacity-80">Spotlight</span>
-      </button>
+        <!-- Primary ecosystem chips on desktop (single line) -->
+        <span class="hidden lg:inline-block h-4 w-px bg-light-outline-variant mx-1 shrink-0" aria-hidden="true"></span>
+        
+        <button type="button" data-company="Together AI"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Together AI</span>
+        </button>
+        
+        <button type="button" data-company="Fireworks AI"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Fireworks AI</span>
+        </button>
+        
+        <button type="button" data-company="Baseten"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Baseten</span>
+        </button>
+        
+        <button type="button" data-company="Modal"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Modal</span>
+        </button>
+        
+        <button type="button" data-company="Groq"
+          class="company-pill hidden lg:inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          <span>Groq</span>
+        </button>
+        
+      </div>
 
-      <span class="h-4 w-px bg-light-outline-variant mx-1 hidden sm:inline-block" aria-hidden="true"></span>
+      <!-- Overflow / Mobile Company Menu -->
+      <div class="relative shrink-0">
+        <button type="button" id="company-menu-btn" aria-expanded="false" aria-haspopup="true"
+          class="inline-flex items-center gap-1 px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface-container-low text-light-on-surface font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
+          <span id="company-menu-label" class="lg:hidden">Mais empresas</span>
+          <span id="company-menu-label-desktop" class="hidden lg:inline">Mais</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">expand_more</span>
+        </button>
 
-      
-      <button type="button" data-company="Together AI"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Together AI</span>
-      </button>
-      
-      <button type="button" data-company="Fireworks AI"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Fireworks AI</span>
-      </button>
-      
-      <button type="button" data-company="Baseten"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Baseten</span>
-      </button>
-      
-      <button type="button" data-company="Modal"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Modal</span>
-      </button>
-      
-      <button type="button" data-company="Groq"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Groq</span>
-      </button>
-      
-      <button type="button" data-company="Anyscale"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Anyscale</span>
-      </button>
-      
-      <button type="button" data-company="PyTorch"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>PyTorch</span>
-      </button>
-      
-      <button type="button" data-company="Hugging Face"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Hugging Face</span>
-      </button>
-      
-      <button type="button" data-company="OpenAI"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>OpenAI</span>
-      </button>
-      
-      <button type="button" data-company="Anthropic"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Anthropic</span>
-      </button>
-      
-      <button type="button" data-company="vLLM"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>vLLM</span>
-      </button>
-      
-      <button type="button" data-company="SGLang"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>SGLang</span>
-      </button>
-      
-      <button type="button" data-company="Feast"
-        class="company-pill inline-flex items-center px-3 py-1 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant font-label text-label-md hover:border-light-primary hover:text-light-primary transition-colors cursor-pointer whitespace-nowrap">
-        <span>Feast</span>
-      </button>
-      
+        <div id="company-dropdown" class="hidden absolute right-0 mt-2 w-56 rounded-md border border-light-outline-variant bg-light-surface shadow-lg py-1.5 z-40 max-h-80 overflow-y-auto">
+          
+          <button type="button" data-company="Together AI"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Together AI
+          </button>
+          
+          <button type="button" data-company="Fireworks AI"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Fireworks AI
+          </button>
+          
+          <button type="button" data-company="Baseten"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Baseten
+          </button>
+          
+          <button type="button" data-company="Modal"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Modal
+          </button>
+          
+          <button type="button" data-company="Groq"
+            class="company-pill lg:hidden w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Groq
+          </button>
+          
+          
+          <button type="button" data-company="Anyscale"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Anyscale
+          </button>
+          
+          <button type="button" data-company="PyTorch"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            PyTorch
+          </button>
+          
+          <button type="button" data-company="Hugging Face"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Hugging Face
+          </button>
+          
+          <button type="button" data-company="OpenAI"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            OpenAI
+          </button>
+          
+          <button type="button" data-company="Anthropic"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Anthropic
+          </button>
+          
+          <button type="button" data-company="vLLM"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            vLLM
+          </button>
+          
+          <button type="button" data-company="SGLang"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            SGLang
+          </button>
+          
+          <button type="button" data-company="Feast"
+            class="company-pill w-full text-left px-3.5 py-2 font-label text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-primary transition-colors cursor-pointer">
+            Feast
+          </button>
+          
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -204,6 +244,10 @@
           </button>
         </div>
         <p id="sub-msg" class="font-body text-body-sm hidden"></p>
+        <p class="font-body text-[12px] text-light-on-surface-variant flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[14px] text-light-primary" aria-hidden="true">lock</span>
+          <span>Seu e-mail é armazenado criptografado • Cancele quando quiser.</span>
+        </p>
       </form>
     </div>
   </header>
@@ -261,6 +305,54 @@
 
       <!-- Center Column: Main Content - Vertical Scrollable News Feed -->
       <section aria-label="Feed de notícias" class="flex flex-col gap-6 min-w-0">
+
+        
+        <div class="flex items-center justify-between gap-2">
+          <a href="../index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md border border-light-outline-variant bg-light-surface-container-low font-label text-label-md text-light-primary hover:border-light-primary transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+            <span>Voltar para a edição atual</span>
+          </a>
+          <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">Arquivo • 2026-12-21</span>
+        </div>
+        
+
+        <!-- Open Keyword Search Bar (Desktop: top of feed | Mobile: above feed) -->
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3.5 pointer-events-none" aria-hidden="true">search</span>
+          <input id="portal-search-input" type="search"
+            placeholder="Buscar notícias, modelos ou empresas..."
+            aria-label="Buscar notícias"
+            class="w-full pl-10 pr-20 py-2.5 rounded-md border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary" />
+          <button type="button" id="portal-search-clear" class="hidden absolute right-10 text-light-on-surface-variant hover:text-light-on-surface p-1 cursor-pointer" aria-label="Limpar busca">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+          <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded border border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant absolute right-3 pointer-events-none">/</kbd>
+        </div>
+
+        <!-- Cross-Edition Filtered Results (10 per page, newest first) -->
+        <div id="archive-results" class="hidden flex flex-col gap-4">
+          <div class="p-4 rounded-md border border-light-primary bg-light-primary-container flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-label text-label-md text-light-on-primary-container uppercase" id="archive-heading">Todas as edições</span>
+              <p class="font-body text-body-sm text-light-on-primary-container opacity-90" id="archive-count"></p>
+            </div>
+            <button type="button" id="archive-reset-btn" class="px-3 py-1 rounded border border-light-primary bg-light-surface text-light-primary font-label text-label-sm hover:bg-light-surface-container-low cursor-pointer">
+              Voltar à edição
+            </button>
+          </div>
+          <div id="archive-cards" class="flex flex-col gap-4"></div>
+          <div id="archive-pagination" class="hidden flex items-center justify-between gap-3 pt-2 border-t border-light-outline-variant">
+            <button type="button" id="prev-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              &larr; Anterior
+            </button>
+            <span id="page-indicator" class="font-label text-label-sm text-light-on-surface-variant tabular-nums"></span>
+            <button type="button" id="next-page-btn" class="px-3.5 py-2 rounded border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-light-primary disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+              Próxima &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div id="edition-default-view" class="flex flex-col gap-6">
 
         <!-- Compact "Nesta edição" Summary Box -->
         <div class="p-5 rounded-md border border-light-outline-variant bg-light-surface-container-low flex flex-col gap-2">
@@ -458,6 +550,7 @@
             <p class="font-body text-body-sm text-light-on-surface-variant">Tente selecionar outra disciplina ou limpar o filtro de empresa.</p>
           </div>
         </div>
+        </div>
       </section>
 
       <!-- Right Column: Edition Date Selector Sidebar -->
@@ -467,7 +560,30 @@
           
           
           
+          <a href="2026-12-28.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-28</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
+          <a href="2026-12-24.html"
+            target="_blank" rel="noopener noreferrer"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-24</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
+            </span>
+          </a>
+          
+          
+          
           <a href="2026-12-21.html"
+            
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-primary bg-light-primary-container text-light-on-primary-container">
             <span class="font-label text-label-md tabular-nums">2026-12-21</span>
             <span class="font-body text-body-sm opacity-80">
@@ -478,6 +594,7 @@
           
           
           <a href="2026-12-17.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-17</span>
             <span class="font-body text-body-sm opacity-80">
@@ -488,6 +605,7 @@
           
           
           <a href="2026-12-13.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-13</span>
             <span class="font-body text-body-sm opacity-80">
@@ -498,6 +616,7 @@
           
           
           <a href="2026-12-11.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-11</span>
             <span class="font-body text-body-sm opacity-80">
@@ -508,6 +627,7 @@
           
           
           <a href="2026-12-10.html"
+            target="_blank" rel="noopener noreferrer"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
             <span class="font-label text-label-md tabular-nums">2026-12-10</span>
             <span class="font-body text-body-sm opacity-80">
@@ -523,12 +643,9 @@
 
   <!-- 4. Footer -->
   <footer class="w-full border-t border-light-outline-variant bg-light-surface mt-auto">
-    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2">
-      <span class="font-label text-label-sm text-light-on-surface-variant">
+    <div class="max-w-[1360px] mx-auto px-4 sm:px-8 py-6 flex items-center justify-center text-center">
+      <span class="font-label text-label-sm text-light-on-surface-variant whitespace-nowrap">
         Generated by <strong>Machine Learning em Foco</strong> • OTuliaO
-      </span>
-      <span class="font-label text-label-sm text-light-on-surface-variant">
-        ml.otuliao.com.br • Seg, Qua e Sex
       </span>
     </div>
   </footer>
@@ -537,43 +654,185 @@
     (function () {
       let currentTag = "Todas";
       let currentCompany = null;
+      let currentSearch = "";
+
+      const PAGE_SIZE = 10;
+      const ARCHIVE_URL = "/editions/archive.json";
+      const FALLBACK_ARCHIVE_URL = "archive.json";
+      let currentPage = 1;
+      let archiveCache = null;
 
       const cards = Array.from(document.querySelectorAll(".news-card"));
-      const emptyState = document.getElementById("empty-filter-state");
+      const defaultView = document.getElementById("edition-default-view");
+      const archiveResults = document.getElementById("archive-results");
+      const archiveCards = document.getElementById("archive-cards");
+      const archiveHeading = document.getElementById("archive-heading");
+      const archiveCount = document.getElementById("archive-count");
+      const paginationEl = document.getElementById("archive-pagination");
+      const prevBtn = document.getElementById("prev-page-btn");
+      const nextBtn = document.getElementById("next-page-btn");
+      const pageIndicator = document.getElementById("page-indicator");
       const filterBar = document.getElementById("active-filter-bar");
       const filterLabel = document.getElementById("active-filter-label");
 
-      function applyFilters() {
-        let visibleCount = 0;
-        cards.forEach(function (card) {
-          const tags = (card.getAttribute("data-tags") || "").toLowerCase();
-          const search = card.getAttribute("data-search") || "";
-          const matchTag = currentTag === "Todas" || tags.indexOf(currentTag.toLowerCase()) !== -1;
-          const matchCompany = !currentCompany || search.indexOf(currentCompany.toLowerCase()) !== -1;
-          const show = matchTag && matchCompany;
-          card.hidden = !show;
-          if (show) visibleCount++;
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      async function loadArchiveItems() {
+        if (archiveCache !== null) return archiveCache;
+        for (const url of [ARCHIVE_URL, FALLBACK_ARCHIVE_URL]) {
+          try {
+            const res = await fetch(url);
+            if (!res.ok) continue;
+            const data = await res.json();
+            archiveCache = data.items || [];
+            return archiveCache;
+          } catch (_err) {
+            // Try next URL
+          }
+        }
+        archiveCache = cards.map(function (c) {
+            return {
+              edition_date: "2026-12-21",
+              block_tag: c.getAttribute("data-block") || "",
+              title: (c.querySelector("a") ? c.querySelector("a").textContent.replace(/\s*→\s*$/, "") : ""),
+              url: (c.querySelector("a") ? c.querySelector("a").getAttribute("href") : "#"),
+              source_name: c.getAttribute("data-source") || "",
+              summary: "",
+              why_it_matters: "",
+              tags: (c.getAttribute("data-tags") || "").split(",").filter(Boolean),
+              _search: c.getAttribute("data-search") || "",
+            };
+          });
+        return archiveCache;
+      }
+
+      const searchInput = document.getElementById("portal-search-input");
+      const searchClearBtn = document.getElementById("portal-search-clear");
+
+      async function applyFilters() {
+        const hasFilter = currentTag !== "Todas" || currentCompany !== null || currentSearch !== "";
+
+        if (!hasFilter) {
+          defaultView.classList.remove("hidden");
+          archiveResults.classList.add("hidden");
+          filterBar.classList.add("hidden");
+          return;
+        }
+
+        defaultView.classList.add("hidden");
+        archiveResults.classList.remove("hidden");
+        filterBar.classList.remove("hidden");
+
+        const parts = [];
+        if (currentCompany) parts.push(currentCompany);
+        if (currentTag !== "Todas") parts.push(currentTag);
+        if (currentSearch) parts.push('"' + currentSearch + '"');
+        const label = parts.join(" • ");
+        filterLabel.textContent = label + " (limpar)";
+        archiveHeading.textContent = "Todas as edições • " + label;
+
+        const TAG_ALIASES = {
+          "core stack": ["core stack", "aws", "sagemaker", "databricks"],
+          "inferência": ["inferência", "inferencia", "inference", "serving", "ttft", "vllm", "sglang", "kv cache"],
+          "treinamento": ["treinamento", "training", "fine-tuning", "finetuning", "fsdp", "trl", "hyperpod"],
+          "feature store": ["feature store", "online tables", "feature serving", "feast"],
+          "open-source": ["open-source", "open source", "vllm", "sglang", "tensorrt", "ray", "feast", "trl"],
+        };
+
+        const allItems = await loadArchiveItems();
+        const filtered = allItems.filter(function (item) {
+          const tagsStr = ([item.block_tag || ""].concat(item.tags || [])).join(",").toLowerCase();
+          const searchStr = (item._search || (item.title + " " + item.source_name + " " + item.summary + " " + (item.why_it_matters || "") + " " + (item.tags || []).join(" "))).toLowerCase();
+          const combined = tagsStr + " " + searchStr;
+          const tagKey = currentTag.toLowerCase();
+          const aliases = TAG_ALIASES[tagKey] || [tagKey];
+          const matchTag = currentTag === "Todas" || aliases.some(function (kw) {
+            return combined.indexOf(kw) !== -1;
+          });
+          const matchCompany = !currentCompany || searchStr.indexOf(currentCompany.toLowerCase()) !== -1;
+          const matchSearch = !currentSearch || combined.indexOf(currentSearch.toLowerCase()) !== -1;
+          return matchTag && matchCompany && matchSearch;
         });
 
-        if (emptyState) {
-          emptyState.classList.toggle("hidden", visibleCount > 0);
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (currentPage > totalPages) currentPage = totalPages;
+        const start = (currentPage - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        archiveCount.textContent = total === 0
+          ? "Nenhuma notícia encontrada em todo o histórico."
+          : "Mostrando " + (start + 1) + "–" + (start + pageItems.length) + " de " + total + " notícia(s) (mais recentes primeiro)";
+
+        if (pageItems.length === 0) {
+          archiveCards.innerHTML =
+            '<div class="p-8 rounded-md border border-light-outline-variant bg-light-surface text-center">' +
+            '<p class="font-title text-title-sm text-light-on-surface">Nenhuma notícia encontrada para este filtro.</p>' +
+            '</div>';
+        } else {
+          archiveCards.innerHTML = pageItems.map(function (item) {
+            const badges = (item.tags || []).map(function (t) {
+              return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">' + escapeHtml(t) + '</span>';
+            }).join(" ");
+            return (
+              '<article class="p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors">' +
+                '<div class="flex items-center justify-between gap-3 flex-wrap">' +
+                  '<span class="font-label text-label-md text-light-on-surface-variant">' + escapeHtml(item.source_name) + ' • ' + escapeHtml(item.edition_date) + '</span>' +
+                  '<div class="flex items-center gap-1.5 flex-wrap">' + badges + '</div>' +
+                '</div>' +
+                '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">' +
+                  escapeHtml(item.title) + ' &rarr;' +
+                '</a>' +
+                '<p class="font-body text-body-md text-light-on-surface-variant">' + escapeHtml(item.summary) + '</p>' +
+                '<p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">' +
+                  '<strong class="font-semibold text-light-primary">Por que importa:</strong> ' + escapeHtml(item.why_it_matters) +
+                '</p>' +
+              '</article>'
+            );
+          }).join("");
         }
 
-        if (currentTag !== "Todas" || currentCompany) {
-          filterBar.classList.remove("hidden");
-          const parts = [];
-          if (currentCompany) parts.push(currentCompany);
-          if (currentTag !== "Todas") parts.push(currentTag);
-          filterLabel.textContent = parts.join(" • ") + " (limpar)";
+        if (total > PAGE_SIZE) {
+          paginationEl.classList.remove("hidden");
+          prevBtn.disabled = currentPage <= 1;
+          nextBtn.disabled = currentPage >= totalPages;
+          pageIndicator.textContent = "Página " + currentPage + " de " + totalPages;
         } else {
-          filterBar.classList.add("hidden");
+          paginationEl.classList.add("hidden");
         }
+      }
+
+      const companyMenuBtn = document.getElementById("company-menu-btn");
+      const companyDropdown = document.getElementById("company-dropdown");
+      if (companyMenuBtn && companyDropdown) {
+        companyMenuBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          const isHidden = companyDropdown.classList.toggle("hidden");
+          companyMenuBtn.setAttribute("aria-expanded", isHidden ? "false" : "true");
+        });
+        document.addEventListener("click", function (e) {
+          if (!companyDropdown.contains(e.target) && !companyMenuBtn.contains(e.target)) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
+        });
       }
 
       document.querySelectorAll(".company-pill").forEach(function (btn) {
         btn.addEventListener("click", function () {
           const comp = btn.getAttribute("data-company");
           currentCompany = (currentCompany === comp) ? null : comp;
+          currentPage = 1;
+          if (companyDropdown) {
+            companyDropdown.classList.add("hidden");
+            companyMenuBtn.setAttribute("aria-expanded", "false");
+          }
           document.querySelectorAll(".company-pill").forEach(function (b) {
             const active = b.getAttribute("data-company") === currentCompany;
             if (b.getAttribute("data-spotlight") === "true") {
@@ -592,6 +851,7 @@
       document.querySelectorAll("#tag-menu .tag-btn").forEach(function (btn) {
         btn.addEventListener("click", function () {
           currentTag = btn.getAttribute("data-tag");
+          currentPage = 1;
           document.querySelectorAll("#tag-menu .tag-btn").forEach(function (b) {
             const active = b === btn;
             b.setAttribute("aria-pressed", active ? "true" : "false");
@@ -605,9 +865,40 @@
         });
       });
 
-      document.getElementById("clear-filters").addEventListener("click", function () {
+      if (searchInput) {
+        let debounceTimer = null;
+        searchInput.addEventListener("input", function () {
+          currentSearch = searchInput.value.trim();
+          currentPage = 1;
+          if (searchClearBtn) searchClearBtn.classList.toggle("hidden", currentSearch === "");
+          clearTimeout(debounceTimer);
+          debounceTimer = setTimeout(applyFilters, 180);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
+            e.preventDefault();
+            searchInput.focus();
+          }
+        });
+      }
+      if (searchClearBtn) {
+        searchClearBtn.addEventListener("click", function () {
+          searchInput.value = "";
+          currentSearch = "";
+          currentPage = 1;
+          searchClearBtn.classList.add("hidden");
+          applyFilters();
+          searchInput.focus();
+        });
+      }
+
+      function resetAllFilters() {
         currentCompany = null;
         currentTag = "Todas";
+        currentSearch = "";
+        currentPage = 1;
+        if (searchInput) searchInput.value = "";
+        if (searchClearBtn) searchClearBtn.classList.add("hidden");
         document.querySelectorAll(".company-pill").forEach(function (b) {
           b.classList.remove("ring-2", "ring-light-secondary", "bg-light-primary-container", "text-light-on-primary-container", "border-light-primary");
         });
@@ -621,6 +912,21 @@
           b.classList.toggle("text-light-on-surface-variant", !active);
         });
         applyFilters();
+      }
+
+      document.getElementById("clear-filters").addEventListener("click", resetAllFilters);
+      document.getElementById("archive-reset-btn").addEventListener("click", resetAllFilters);
+      prevBtn.addEventListener("click", function () {
+        if (currentPage > 1) {
+          currentPage--;
+          applyFilters();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+      nextBtn.addEventListener("click", function () {
+        currentPage++;
+        applyFilters();
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
       const form = document.getElementById("subscribe-form");
@@ -637,7 +943,7 @@
           subMsg.style.color = "#475569";
           subMsg.textContent = "Enviando...";
           try {
-            const res = await fetch("/api/subscribe", {
+            const res = await fetch("https://ml-em-foco-api-v2bdbxi5vq-rj.a.run.app/api/subscribe", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
