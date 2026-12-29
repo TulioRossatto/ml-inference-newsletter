@@ -356,7 +356,6 @@
           {% set href_prefix = 'editions/' if is_index else '' %}
           {% set is_current = (ed.date == edition.edition_date) %}
           <a href="{{ href_prefix }}{{ ed.filename }}"
-            {% if not is_current %}target="_blank" rel="noopener noreferrer"{% endif %}
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors {{ 'border-light-primary bg-light-primary-container text-light-on-primary-container' if is_current else 'border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface' }}">
             <span class="font-label text-label-md tabular-nums">{{ ed.date }}</span>
             <span class="font-body text-body-sm opacity-80">
