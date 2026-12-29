@@ -53,6 +53,36 @@ sources:
     url: "https://aws.amazon.com/blogs/machine-learning/feed/"
     keywords: ["sagemaker", "inference", "batch", "serving", "endpoint", "neuron", "vllm", "triton", "quantization", "feature store", "training", "hyperpod", "fine-tuning"]
 
+  - name: "AWS News Blog"
+    block: core_stack
+    type: rss
+    url: "https://aws.amazon.com/blogs/aws/feed/"
+    keywords: ["sagemaker", "aws batch", "inferentia", "trainium", "neuron", "bedrock", "inference", "hyperpod", "feature store", "gpu"]
+
+  - name: "AWS Compute Blog"
+    block: core_stack
+    type: rss
+    url: "https://aws.amazon.com/blogs/compute/feed/"
+    keywords: ["aws batch", "batch", "sagemaker", "inference", "gpu", "trainium", "inferentia", "spot", "training"]
+
+  - name: "AWS Containers Blog"
+    block: core_stack
+    type: rss
+    url: "https://aws.amazon.com/blogs/containers/feed/"
+    keywords: ["vllm", "ray", "inference", "sagemaker", "gpu", "karpenter", "triton", "llm", "serving"]
+
+  - name: "AWS Architecture Blog"
+    block: core_stack
+    type: rss
+    url: "https://aws.amazon.com/blogs/architecture/feed/"
+    keywords: ["sagemaker", "inference", "bedrock", "feature store", "batch", "llm", "serving", "training"]
+
+  - name: "AWS Big Data Blog"
+    block: core_stack
+    type: rss
+    url: "https://aws.amazon.com/blogs/big-data/feed/"
+    keywords: ["sagemaker", "feature store", "inference", "training", "ml", "databricks", "bedrock"]
+
   - name: "AWS SageMaker Python SDK"
     block: core_stack
     type: github_releases
