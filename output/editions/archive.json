@@ -1,6 +1,81 @@
 {
   "items": [
     {
+      "edition_date": "2026-12-30",
+      "block_id": "core_stack",
+      "block_tag": "Core Stack",
+      "title": "Governed model access with Amazon Bedrock AgentCore",
+      "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+      "source_name": "AWS Machine Learning Blog",
+      "summary": "Agentes de código agora podem operar sem intervenção humana usando identidades de máquina de curta duração e acesso governado a modelos através dos alvos de inferência do gateway Amazon Bedrock AgentCore, utilizando o grant de credenciais de cliente OAuth 2.0.",
+      "why_it_matters": "Permite que agentes autônomos operem de forma segura e automatizada sem dependência de autenticação humana em browser.",
+      "tags": [
+        "Amazon Bedrock",
+        "Model Serving",
+        "Security"
+      ]
+    },
+    {
+      "edition_date": "2026-12-30",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Batch processing with GroqCloud™ for AI inference workloads",
+      "url": "https://groq.com/blog/batch-processing-with-groqcloud-for-ai-inference-workloads",
+      "source_name": "Groq Blog",
+      "summary": "O GroqCloud introduziu processamento em lote (Batch Inference) para cargas de trabalho de IA, permitindo maior vazão em tarefas assíncronas. A solução aproveita a arquitetura de LPU para acelerar grandes volumes de requisições de forma econômica.",
+      "why_it_matters": "Otimiza pipelines de Batch Inference com alta vazão e eficiência de custos usando unidades LPU dedicadas.",
+      "tags": [
+        "Groq",
+        "Batch Inference",
+        "LPU"
+      ]
+    },
+    {
+      "edition_date": "2026-12-30",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "Making always-on intelligence affordable with Flex and Spot inference",
+      "url": "https://fireworks.ai/blog/flex-spot-generally-available/",
+      "source_name": "Fireworks AI Blog",
+      "summary": "A Fireworks AI anunciou a disponibilidade geral de Flex e Spot inference para baratear a inteligência sempre ativa em aplicações de IA. A novidade foca na otimização de custos de inferência para cargas não estritamente síncronas.",
+      "why_it_matters": "Reduz drasticamente os custos operacionais de Model Serving mantendo inteligência contínua acessível para cargas de trabalho de produção.",
+      "tags": [
+        "Fireworks AI",
+        "Cost Optimization",
+        "Inference"
+      ]
+    },
+    {
+      "edition_date": "2026-12-30",
+      "block_id": "benchmark",
+      "block_tag": "Ecossistema",
+      "title": "MiniMax M4 brings strong price-performance for professional work to Fireworks",
+      "url": "https://fireworks.ai/blog/minimax-m4-fireworks/",
+      "source_name": "Fireworks AI Blog",
+      "summary": "O modelo MiniMax M4 foi integrado à plataforma Fireworks AI, trazendo uma performance competitiva para tarefas profissionais de agentes. Ele se destaca na execução de fluxos longos de trabalho onde outros modelos falham.",
+      "why_it_matters": "Oferece uma opção de alto desempenho com excelente relação custo-benefício para tarefas profissionais complexas em agentes.",
+      "tags": [
+        "Fireworks AI",
+        "Model Release",
+        "Price-Performance"
+      ]
+    },
+    {
+      "edition_date": "2026-12-30",
+      "block_id": "opensource",
+      "block_tag": "Open-Source",
+      "title": "Hugging Face TRL Releases: v1.21.0",
+      "url": "https://github.com/huggingface/trl/releases/tag/v1.21.0",
+      "source_name": "Hugging Face TRL Releases",
+      "summary": "A versão v1.21.0 do TRL introduz a árvore de atenção assíncrona (AsyncGRPO), que agrupa amostras com prefixo compartilhado em uma única árvore. Isso reduz drasticamente o tempo de processamento e o pico de memória em rollouts complexos de agentes.",
+      "why_it_matters": "Reduz pela metade o uso de memória e acelera rollouts de agentes em frameworks de treinamento por reforço (GRPO).",
+      "tags": [
+        "Hugging Face",
+        "Distributed Training",
+        "Attention"
+      ]
+    },
+    {
       "edition_date": "2026-12-28",
       "block_id": "core_stack",
       "block_tag": "Core Stack",

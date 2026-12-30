@@ -434,6 +434,31 @@
       "url": "https://groq.com/newsroom/groq-partners-with-aljammaz-technologies-to-power-ai-inference-across-mena",
       "edition_date": "2026-12-28",
       "recorded_at": "2026-12-28T19:11:16.267756+00:00"
+    },
+    "e305072f15d9569e80581765e2cb06da6fa94a9bd5a4b7a4b41b2de2636a3b46": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore",
+      "edition_date": "2026-12-30",
+      "recorded_at": "2026-12-30T16:57:04.610070+00:00"
+    },
+    "1ce7f6c5cd0a47e53fa8d454903c0dbbcdd3fa97bdddd3e0cc0ea8b3813a11f9": {
+      "url": "https://groq.com/blog/batch-processing-with-groqcloud-for-ai-inference-workloads",
+      "edition_date": "2026-12-30",
+      "recorded_at": "2026-12-30T16:57:04.610070+00:00"
+    },
+    "fa0368a63c910172c0561214ea29be1abb3196ae6e6e26295e5fe74bd74d9fb6": {
+      "url": "https://fireworks.ai/blog/flex-spot-generally-available",
+      "edition_date": "2026-12-30",
+      "recorded_at": "2026-12-30T16:57:04.610070+00:00"
+    },
+    "766da4ed16252984f6c2bff07d842db0b93661ace6bfada81d543084cd202d22": {
+      "url": "https://fireworks.ai/blog/minimax-m4-fireworks",
+      "edition_date": "2026-12-30",
+      "recorded_at": "2026-12-30T16:57:04.610070+00:00"
+    },
+    "47aba6036242674e2d1a9c9f388c3c9f3eb0cd10c476a013cabbc593bf4d4157": {
+      "url": "https://github.com/huggingface/trl/releases/tag/v1.21.0",
+      "edition_date": "2026-12-30",
+      "recorded_at": "2026-12-30T16:57:04.610070+00:00"
     }
   }
 }
