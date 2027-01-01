@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Machine Learning em Foco — 2026-12-30</title>
+  <title>Machine Learning em Foco — 2027-01-01</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script>
     tailwind.config = {
@@ -352,10 +352,10 @@
             <span class="font-label text-label-md text-light-primary uppercase">
               Nesta edição
             </span>
-            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2026-12-30</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums">2027-01-01</span>
           </div>
           
-          <p class="font-body text-body-md text-light-on-surface">Esta edição traz atualizações essenciais de infraestrutura de ML, destacando novas opções de governança e endpoints no ecossistema AWS e Databricks. Além disso, cobrimos avanços de inferência e eficiência de modelos abertos no mercado de IA em São Paulo e Vale do Silício.</p>
+          <p class="font-body text-body-md text-light-on-surface">Nesta edição, destacamos as novas integrações de modelos na AWS e atualizações em clusters HyperPod, além de novidades no ecossistema de inference de empresas do Vale do Silício. As melhorias visam otimizar a infraestrutura de ML e acelerar a adoção de IA em produção.</p>
           
         </div>
 
@@ -374,21 +374,41 @@
             
             <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
               data-block="Core Stack"
-              data-source="AWS Machine Learning Blog"
-              data-tags="Core Stack,Amazon Bedrock,Model Serving,Security"
-              data-search="governed model access with amazon bedrock agentcore aws machine learning blog agentes de código agora podem operar sem intervenção humana usando identidades de máquina de curta duração e acesso governado a modelos através dos alvos de inferência do gateway amazon bedrock agentcore, utilizando o grant de credenciais de cliente oauth 2.0. amazon bedrock model serving security">
+              data-source="AWS What's New"
+              data-tags="Core Stack,Amazon Bedrock,Model Serving,Multimodal"
+              data-search="kimi k3.2 flash now available on amazon bedrock aws what's new o kimi k3.2 flash da moonshot ai agora está disponível no amazon bedrock. o modelo nativamente multimodal oferece suporte a entradas de imagem e vídeo com uma janela de contexto de 1 milhão de tokens, voltado para tarefas de extração de informação e coding agentic. amazon bedrock model serving multimodal">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-label text-label-sm text-light-secondary">AWS Machine Learning Blog</span>
+                <span class="font-label text-label-sm text-light-secondary">AWS What's New</span>
                 
                 <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">Amazon Bedrock</span>
                 
               </div>
-              <a href="https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
-                Governed model access with Amazon Bedrock AgentCore &rarr;
+              <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Kimi K3.2 Flash now available on Amazon Bedrock &rarr;
               </a>
-              <p class="font-body text-body-sm text-light-on-surface-variant">Agentes de código agora podem operar sem intervenção humana usando identidades de máquina de curta duração e acesso governado a modelos através dos alvos de inferência do gateway Amazon Bedrock AgentCore, utilizando o grant de credenciais de cliente OAuth 2.0.</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">O Kimi K3.2 Flash da Moonshot AI agora está disponível no Amazon Bedrock. O modelo nativamente multimodal oferece suporte a entradas de imagem e vídeo com uma janela de contexto de 1 milhão de tokens, voltado para tarefas de extração de informação e coding agentic.</p>
               <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
-                <strong>Por que importa:</strong> Permite que agentes autônomos operem de forma segura e automatizada sem dependência de autenticação humana em browser.
+                <strong>Por que importa:</strong> Permite executar workloads de alta volumetria e sensíveis à latência em um modelo multimodal com janela de contexto ampla e alta eficiência de custos.
+              </p>
+            </article>
+            
+            <article class="news-card p-4 rounded bg-light-surface border border-amber-border flex flex-col gap-1.5"
+              data-block="Core Stack"
+              data-source="AWS Machine Learning Blog"
+              data-tags="Core Stack,SageMaker,HyperPod,Inference"
+              data-search="amazon sagemaker optimized generative ai inference recommendations are now available on your amazon sagemaker hyperpod clusters aws machine learning blog as recomendações de inference otimizadas do sagemaker ai agora executam diretamente em clusters do amazon sagemaker hyperpod. o serviço testa configurações candidatas contra o tráfego real do cliente e retorna manifests prontos para deploy. sagemaker hyperpod inference">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-sm text-light-secondary">AWS Machine Learning Blog</span>
+                
+                <span class="px-2 py-0.5 rounded-full bg-accent-amber text-light-on-secondary-container font-label text-label-sm">SageMaker</span>
+                
+              </div>
+              <a href="https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/" target="_blank" rel="noopener noreferrer" class="font-title text-title-sm text-light-on-surface hover:text-light-primary hover:underline">
+                Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters &rarr;
+              </a>
+              <p class="font-body text-body-sm text-light-on-surface-variant">As recomendações de inference otimizadas do SageMaker AI agora executam diretamente em clusters do Amazon SageMaker HyperPod. O serviço testa configurações candidatas contra o tráfego real do cliente e retorna manifests prontos para deploy.</p>
+              <p class="font-body text-body-sm text-light-on-surface mt-auto pt-1">
+                <strong>Por que importa:</strong> Automatiza o processo de benchmarking e tuning de configurações de serving diretamente em clusters gerenciados, reduzindo o esforço de engenharia.
               </p>
             </article>
             
@@ -404,30 +424,30 @@
             
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
-              data-source="Groq Blog"
-              data-tags="Ecossistema,Groq,Batch Inference,LPU"
-              data-search="batch processing with groqcloud™ for ai inference workloads groq blog o groqcloud introduziu processamento em lote (batch inference) para cargas de trabalho de ia, permitindo maior vazão em tarefas assíncronas. a solução aproveita a arquitetura de lpu para acelerar grandes volumes de requisições de forma econômica. groq batch inference lpu">
+              data-source="Fireworks AI Blog"
+              data-tags="Ecossistema,Fireworks AI,Fine-Tuning,Serverless"
+              data-search="no-gpu: train and serve your own models, pay per token 9 dec, 2026 announcement fireworks ai blog a fireworks ai lançou um modelo de cobrança 'no-gpu', permitindo que equipes treinem e sirvam seus próprios modelos pagando estritamente por token consumido. isso simplifica a adoção de modelos customizados sem a necessidade de provisionar instâncias de gpu dedicadas. fireworks ai fine-tuning serverless">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Groq Blog • 2026-12-30</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Fireworks AI Blog • 2027-01-01</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Groq</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Fireworks AI</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Batch Inference</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Fine-Tuning</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">LPU</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Serverless</span>
                     
                   </div>
                 </div>
-                <a href="https://groq.com/blog/batch-processing-with-groqcloud-for-ai-inference-workloads" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Batch processing with GroqCloud™ for AI inference workloads &rarr;
+                <a href="https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  No-GPU: Train and serve your own models, pay per token 9 DEC, 2026 Announcement &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">O GroqCloud introduziu processamento em lote (Batch Inference) para cargas de trabalho de IA, permitindo maior vazão em tarefas assíncronas. A solução aproveita a arquitetura de LPU para acelerar grandes volumes de requisições de forma econômica.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Fireworks AI lançou um modelo de cobrança 'No-GPU', permitindo que equipes treinem e sirvam seus próprios modelos pagando estritamente por token consumido. Isso simplifica a adoção de modelos customizados sem a necessidade de provisionar instâncias de GPU dedicadas.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Otimiza pipelines de Batch Inference com alta vazão e eficiência de custos usando unidades LPU dedicadas.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Elimina a barreira de custo e complexidade operacional de gerenciar hardware dedicado para fine-tuning e serving de modelos customizados.
                 </p>
               </div>
             </article>
@@ -435,95 +455,65 @@
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
               data-source="Fireworks AI Blog"
-              data-tags="Ecossistema,Fireworks AI,Cost Optimization,Inference"
-              data-search="making always-on intelligence affordable with flex and spot inference fireworks ai blog a fireworks ai anunciou a disponibilidade geral de flex e spot inference para baratear a inteligência sempre ativa em aplicações de ia. a novidade foca na otimização de custos de inferência para cargas não estritamente síncronas. fireworks ai cost optimization inference">
+              data-tags="Ecossistema,Fireworks AI,Model Serving,Inference"
+              data-search="kimi k3.2 flash on fireworks: moonshot ai’s first flash model for professional work 30 dec, 2026 model release fireworks ai blog a fireworks ai adicionou o modelo kimi k3.2 flash em sua plataforma, oferecendo alta performance em tarefas profissionais e de agentes. a integração foca em entregar inferência de baixa latência para modelos de grande contexto. fireworks ai model serving inference">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Fireworks AI Blog • 2026-12-30</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Fireworks AI Blog • 2027-01-01</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Fireworks AI</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Cost Optimization</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Serving</span>
                     
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Inference</span>
                     
                   </div>
                 </div>
-                <a href="https://fireworks.ai/blog/flex-spot-generally-available/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Making always-on intelligence affordable with Flex and Spot inference &rarr;
+                <a href="https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work 30 DEC, 2026 Model release &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A Fireworks AI anunciou a disponibilidade geral de Flex e Spot inference para baratear a inteligência sempre ativa em aplicações de IA. A novidade foca na otimização de custos de inferência para cargas não estritamente síncronas.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">A Fireworks AI adicionou o modelo Kimi K3.2 Flash em sua plataforma, oferecendo alta performance em tarefas profissionais e de agentes. A integração foca em entregar inferência de baixa latência para modelos de grande contexto.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Reduz drasticamente os custos operacionais de Model Serving mantendo inteligência contínua acessível para cargas de trabalho de produção.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Garante acesso rápido e de alta performance a modelos avançados otimizados para produtividade e tarefas complexas de agentes.
                 </p>
               </div>
             </article>
             
             <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
               data-block="Ecossistema"
-              data-source="Fireworks AI Blog"
-              data-tags="Ecossistema,Fireworks AI,Model Release,Price-Performance"
-              data-search="minimax m4 brings strong price-performance for professional work to fireworks fireworks ai blog o modelo minimax m4 foi integrado à plataforma fireworks ai, trazendo uma performance competitiva para tarefas profissionais de agentes. ele se destaca na execução de fluxos longos de trabalho onde outros modelos falham. fireworks ai model release price-performance">
+              data-source="Modal Blog"
+              data-tags="Ecossistema,Modal,Serverless,Scaling"
+              data-search="how modal powered 250,000 lovable app creations in a weekend modal blog um estudo de caso detalha como a plataforma modal sustentou a criação de 250.000 aplicativos em um único fim de semana para a lovable. a infraestrutura serverless lidou com a carga sem gargalos de provisionamento ou cold starts excessivos. modal serverless scaling">
               <header class="flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Fireworks AI Blog • 2026-12-30</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant">Modal Blog • 2027-01-01</span>
                   <div class="flex items-center gap-1.5 flex-wrap">
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Fireworks AI</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Modal</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Model Release</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Serverless</span>
                     
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Price-Performance</span>
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Scaling</span>
                     
                   </div>
                 </div>
-                <a href="https://fireworks.ai/blog/minimax-m4-fireworks/" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  MiniMax M4 brings strong price-performance for professional work to Fireworks &rarr;
+                <a href="https://modal.com/customers/lovable-case-study" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
+                  How Modal powered 250,000 Lovable app creations in a weekend &rarr;
                 </a>
               </header>
               <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">O modelo MiniMax M4 foi integrado à plataforma Fireworks AI, trazendo uma performance competitiva para tarefas profissionais de agentes. Ele se destaca na execução de fluxos longos de trabalho onde outros modelos falham.</p>
+                <p class="font-body text-body-md text-light-on-surface-variant">Um estudo de caso detalha como a plataforma Modal sustentou a criação de 250.000 aplicativos em um único fim de semana para a Lovable. A infraestrutura serverless lidou com a carga sem gargalos de provisionamento ou cold starts excessivos.</p>
                 <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Oferece uma opção de alto desempenho com excelente relação custo-benefício para tarefas profissionais complexas em agentes.
+                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Demonstra a escalabilidade extrema de infraestruturas serverless para lidar com picos massivos de tráfego em aplicações de IA generativa.
                 </p>
               </div>
             </article>
             
           
             
-            
-            <article class="news-card p-6 rounded-md border border-light-outline-variant bg-light-surface-container-lowest flex flex-col gap-3 hover:border-light-primary transition-colors"
-              data-block="Open-Source"
-              data-source="Hugging Face TRL Releases"
-              data-tags="Open-Source,Hugging Face,Distributed Training,Attention"
-              data-search="hugging face trl releases: v1.21.0 hugging face trl releases a versão v1.21.0 do trl introduz a árvore de atenção assíncrona (asyncgrpo), que agrupa amostras com prefixo compartilhado em uma única árvore. isso reduz drasticamente o tempo de processamento e o pico de memória em rollouts complexos de agentes. hugging face distributed training attention">
-              <header class="flex flex-col gap-2">
-                <div class="flex items-center justify-between gap-3 flex-wrap">
-                  <span class="font-label text-label-md text-light-on-surface-variant">Hugging Face TRL Releases • 2026-12-30</span>
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Hugging Face</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Distributed Training</span>
-                    
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm whitespace-nowrap">Attention</span>
-                    
-                  </div>
-                </div>
-                <a href="https://github.com/huggingface/trl/releases/tag/v1.21.0" target="_blank" rel="noopener noreferrer" class="font-headline text-headline-md text-light-on-surface hover:text-light-primary hover:underline">
-                  Hugging Face TRL Releases: v1.21.0 &rarr;
-                </a>
-              </header>
-              <div class="flex flex-col gap-3">
-                <p class="font-body text-body-md text-light-on-surface-variant">A versão v1.21.0 do TRL introduz a árvore de atenção assíncrona (AsyncGRPO), que agrupa amostras com prefixo compartilhado em uma única árvore. Isso reduz drasticamente o tempo de processamento e o pico de memória em rollouts complexos de agentes.</p>
-                <p class="font-body text-body-sm text-light-on-surface bg-light-surface-container-low px-3.5 py-2.5 rounded border border-light-outline-variant">
-                  <strong class="font-semibold text-light-primary">Por que importa:</strong> Reduz pela metade o uso de memória e acelera rollouts de agentes em frameworks de treinamento por reforço (GRPO).
-                </p>
-              </div>
-            </article>
             
           
 
@@ -542,11 +532,21 @@
           
           
           
-          <a href="editions/2026-12-30.html"
+          <a href="editions/2027-01-01.html"
             class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-primary bg-light-primary-container text-light-on-primary-container">
-            <span class="font-label text-label-md tabular-nums">2026-12-30</span>
+            <span class="font-label text-label-md tabular-nums">2027-01-01</span>
             <span class="font-body text-body-sm opacity-80">
               Edição exibida
+            </span>
+          </a>
+          
+          
+          
+          <a href="editions/2026-12-30.html"
+            class="p-3.5 rounded-md border text-left flex flex-col gap-1 transition-colors border-light-outline-variant bg-light-surface hover:border-light-primary text-light-on-surface">
+            <span class="font-label text-label-md tabular-nums">2026-12-30</span>
+            <span class="font-body text-body-sm opacity-80">
+              Ler edição →
             </span>
           </a>
           
@@ -683,7 +683,7 @@
         }
         archiveCache = cards.map(function (c) {
             return {
-              edition_date: "2026-12-30",
+              edition_date: "2027-01-01",
               block_tag: c.getAttribute("data-block") || "",
               title: (c.querySelector("a") ? c.querySelector("a").textContent.replace(/\s*→\s*$/, "") : ""),
               url: (c.querySelector("a") ? c.querySelector("a").getAttribute("href") : "#"),

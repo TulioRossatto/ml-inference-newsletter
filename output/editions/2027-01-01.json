@@ -1,0 +1,109 @@
+{
+  "theme_id": "ml-inference",
+  "brand_tag": "ML EM FOCO",
+  "title": "Machine Learning em Foco",
+  "subtitle": "Sua pausa semanal para acompanhar lançamentos de Engenharia de ML, Plataformas e IA.",
+  "disciplines": [
+    "Core Stack",
+    "Inferência",
+    "Feature Store",
+    "Treinamento"
+  ],
+  "edition_date": "2027-01-01",
+  "language_mode": "pt-br",
+  "intro_note": "Nesta edição, destacamos as novas integrações de modelos na AWS e atualizações em clusters HyperPod, além de novidades no ecossistema de inference de empresas do Vale do Silício. As melhorias visam otimizar a infraestrutura de ML e acelerar a adoção de IA em produção.",
+  "blocks": [
+    {
+      "id": "core_stack",
+      "title": "Core Stack em Destaque • AWS & Databricks",
+      "description": "Plataformas do dia a dia — SageMaker, AWS Batch, Feature Store, Training e Databricks Mosaic AI.",
+      "featured": true,
+      "empty_message": "Nenhuma atualização relevante de AWS ou Databricks detectada esta semana.",
+      "items": [
+        {
+          "title": "Kimi K3.2 Flash now available on Amazon Bedrock",
+          "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock/",
+          "source_name": "AWS What's New",
+          "why_it_matters": "Permite executar workloads de alta volumetria e sensíveis à latência em um modelo multimodal com janela de contexto ampla e alta eficiência de custos.",
+          "summary": "O Kimi K3.2 Flash da Moonshot AI agora está disponível no Amazon Bedrock. O modelo nativamente multimodal oferece suporte a entradas de imagem e vídeo com uma janela de contexto de 1 milhão de tokens, voltado para tarefas de extração de informação e coding agentic.",
+          "tags": [
+            "Amazon Bedrock",
+            "Model Serving",
+            "Multimodal"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
+          "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters/",
+          "source_name": "AWS Machine Learning Blog",
+          "why_it_matters": "Automatiza o processo de benchmarking e tuning de configurações de serving diretamente em clusters gerenciados, reduzindo o esforço de engenharia.",
+          "summary": "As recomendações de inference otimizadas do SageMaker AI agora executam diretamente em clusters do Amazon SageMaker HyperPod. O serviço testa configurações candidatas contra o tráfego real do cliente e retorna manifests prontos para deploy.",
+          "tags": [
+            "SageMaker",
+            "HyperPod",
+            "Inference"
+          ],
+          "relevance_score": 9
+        }
+      ]
+    },
+    {
+      "id": "benchmark",
+      "title": "Ecossistema & Disciplinas",
+      "description": "Lançamentos de startups do Vale do Silício, labs de modelos fundacionais, Feature Store e Treinamento.",
+      "featured": false,
+      "empty_message": "Nenhum anúncio de destaque no ecossistema esta semana.",
+      "items": [
+        {
+          "title": "No-GPU: Train and serve your own models, pay per token 9 DEC, 2026 Announcement",
+          "url": "https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models/",
+          "source_name": "Fireworks AI Blog",
+          "why_it_matters": "Elimina a barreira de custo e complexidade operacional de gerenciar hardware dedicado para fine-tuning e serving de modelos customizados.",
+          "summary": "A Fireworks AI lançou um modelo de cobrança 'No-GPU', permitindo que equipes treinem e sirvam seus próprios modelos pagando estritamente por token consumido. Isso simplifica a adoção de modelos customizados sem a necessidade de provisionar instâncias de GPU dedicadas.",
+          "tags": [
+            "Fireworks AI",
+            "Fine-Tuning",
+            "Serverless"
+          ],
+          "relevance_score": 9
+        },
+        {
+          "title": "Kimi K3.2 Flash on Fireworks: Moonshot AI’s first Flash model for professional work 30 DEC, 2026 Model release",
+          "url": "https://fireworks.ai/blog/kimi-k3-2-flash-fireworks/",
+          "source_name": "Fireworks AI Blog",
+          "why_it_matters": "Garante acesso rápido e de alta performance a modelos avançados otimizados para produtividade e tarefas complexas de agentes.",
+          "summary": "A Fireworks AI adicionou o modelo Kimi K3.2 Flash em sua plataforma, oferecendo alta performance em tarefas profissionais e de agentes. A integração foca em entregar inferência de baixa latência para modelos de grande contexto.",
+          "tags": [
+            "Fireworks AI",
+            "Model Serving",
+            "Inference"
+          ],
+          "relevance_score": 8
+        },
+        {
+          "title": "How Modal powered 250,000 Lovable app creations in a weekend",
+          "url": "https://modal.com/customers/lovable-case-study",
+          "source_name": "Modal Blog",
+          "why_it_matters": "Demonstra a escalabilidade extrema de infraestruturas serverless para lidar com picos massivos de tráfego em aplicações de IA generativa.",
+          "summary": "Um estudo de caso detalha como a plataforma Modal sustentou a criação de 250.000 aplicativos em um único fim de semana para a Lovable. A infraestrutura serverless lidou com a carga sem gargalos de provisionamento ou cold starts excessivos.",
+          "tags": [
+            "Modal",
+            "Serverless",
+            "Scaling"
+          ],
+          "relevance_score": 8
+        }
+      ]
+    },
+    {
+      "id": "opensource",
+      "title": "Engines & Ferramentas Open-Source",
+      "description": "Releases relevantes de runtimes de inferência, feature stores e frameworks de treinamento.",
+      "featured": false,
+      "empty_message": "Nenhuma release open-source de destaque esta semana.",
+      "items": []
+    }
+  ],
+  "generated_at": "2027-01-01T16:47:06.757388Z"
+}

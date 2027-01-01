@@ -459,6 +459,31 @@
       "url": "https://github.com/huggingface/trl/releases/tag/v1.21.0",
       "edition_date": "2026-12-30",
       "recorded_at": "2026-12-30T16:57:04.610070+00:00"
+    },
+    "c68bc10a0a3a8ca30ed1b33bad592dd5d5e4716b1d9f7f03dad78cf03484a3a9": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock",
+      "edition_date": "2027-01-01",
+      "recorded_at": "2027-01-01T16:47:09.835424+00:00"
+    },
+    "7383b16ce4cbe0b32e7ad2a5545b2ae00ba00246433943f4fef29e0ec357fe28": {
+      "url": "https://aws.amazon.com/blogs/machine-learning/amazon-sagemaker-optimized-generative-ai-inference-recommendations-are-now-available-on-your-amazon-sagemaker-hyperpod-clusters",
+      "edition_date": "2027-01-01",
+      "recorded_at": "2027-01-01T16:47:09.835424+00:00"
+    },
+    "4b41faf15a9195839e3835f4a39d3eb5321b9aa0e23ce30f9cc061b410dc5272": {
+      "url": "https://fireworks.ai/blog/no-gpu-train-and-serve-your-own-models",
+      "edition_date": "2027-01-01",
+      "recorded_at": "2027-01-01T16:47:09.835424+00:00"
+    },
+    "65d06d92f0a0473e1904742ffd7d6b1d40e37a15ee4ff9d5e7aba16b108a0643": {
+      "url": "https://fireworks.ai/blog/kimi-k3-2-flash-fireworks",
+      "edition_date": "2027-01-01",
+      "recorded_at": "2027-01-01T16:47:09.835424+00:00"
+    },
+    "a18d896d8a5bc7722b37a002fa9a5966268a109ea839a6d083a48aa63fec6c96": {
+      "url": "https://modal.com/customers/lovable-case-study",
+      "edition_date": "2027-01-01",
+      "recorded_at": "2027-01-01T16:47:09.835424+00:00"
     }
   }
 }
